@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Meta Tags Dasar -->
+  <title>M Farid Ikrom — Portofolio Pribadi & Mahasiswa Ilmu Komputer</title>
+  <meta name="description" content="Portofolio resmi M Farid Ikrom, mahasiswa S1 Ilmu Komputer Universitas Bumigora. Menampilkan profil, keahlian front-end web, dan proyek teknologi.">
+  <meta name="author" content="M Farid Ikrom">
+  <meta name="keywords" content="M Farid Ikrom, Farid, Portofolio, Ilmu Komputer, Universitas Bumigora, Front-End Developer, Web Design, Mataram">
+  <meta name="theme-color" content="#4A0E1C">
+
+  <!-- Open Graph / Meta Berbagi Sosial -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="M Farid Ikrom — Portofolio Pribadi">
+  <meta property="og:description" content="Portofolio resmi M Farid Ikrom, mahasiswa S1 Ilmu Komputer Universitas Bumigora. Eksplorasi profil, skill, dan karya digital.">
+  <meta property="og:image" content="assets/images/profile-placeholder.svg">
+
+  <!-- Google Fonts: Playfair Display (Serif Elegan) & Plus Jakarta Sans (Modern Clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 (CDN untuk Ikon Vektor) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet Utama (Path Relatif untuk GitHub Pages) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dekorasi Latar Organik (Ambient Blobs) -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ========================================================================
+       1. NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <!-- Logo / Inisial -->
+      <a href="#beranda" class="logo" aria-label="Beranda M Farid Ikrom">
+        Farid<span class="logo-dot"></span>
+      </a>
+
+      <!-- Menu Navigasi (Desktop & Mobile Drawer) -->
+      <nav id="nav-menu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+        <a href="#skill" class="nav-link">Skill</a>
+        <a href="#proyek" class="nav-link">Proyek</a>
+        <a href="#kontak" class="nav-link">Kontak</a>
+      </nav>
+
+      <!-- Aksi Navigasi (Toggle Mode & Hamburger Mobile) -->
+      <div class="nav-actions">
+        <!-- Tombol Toggle Tema (Burgundy Gelap / Krem Terang) -->
+        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Beralih ke tema terang" title="Ganti Tema">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Buka navigasi menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section class="hero-section" id="beranda" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Konten Teks Hero -->
+          <div class="hero-content reveal">
+            <span class="hero-greeting">Halo, saya Farid 👋</span>
+            <h1 class="hero-name" id="hero-title">M Farid Ikrom</h1>
+            
+            <!-- Efek Ketik Dinamis (Typing Effect) -->
+            <div class="hero-role-wrapper">
+              <span class="typing-prefix">Fokus pada:</span>
+              <span id="typing-text" class="typing-target"></span>
+              <span class="typing-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-bio">
+              Mahasiswa S1 <strong>Ilmu Komputer</strong> di <strong>Universitas Bumigora</strong> yang gemar merancang website interaktif, ramah pengguna, dan berorientasi pada pengalaman visual yang menyenangkan.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#proyek" class="btn btn-primary">
+                <span>Lihat Proyek</span>
+                <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+              </a>
+              <a href="#kontak" class="btn btn-secondary">
+                <span>Hubungi Saya</span>
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Area Foto Profil Organik -->
+          <div class="hero-visual reveal delay-1">
+            <div class="avatar-wrapper">
+              <!-- Aura Glow Bergerak -->
+              <div class="avatar-aura" aria-hidden="true"></div>
+
+              <!-- Bingkai Organik dengan Aksen Emas -->
+              <div class="avatar-frame">
+                <!-- TODO: Ganti src gambar di bawah dengan foto profil aslimu (contoh: assets/images/foto-farid.jpg) -->
+                <img src="assets/images/profile-placeholder.svg" alt="Foto Profil M Farid Ikrom" class="avatar-img" width="330" height="330" loading="eager">
+              </div>
+
+              <!-- Floating Badges Dekoratif -->
+              <div class="hero-floating-badge badge-pos-1">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>Univ. Bumigora</span>
+              </div>
+              <div class="hero-floating-badge badge-pos-2">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                <span>Ilmu Komputer</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. TENTANG SAYA
+         ====================================================================== -->
+    <section class="section section-alt" id="tentang" aria-labelledby="about-title">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="badge-tag">Profil Diri</span>
+          <h2 class="section-title" id="about-title">
+            Mengenal Saya <span class="title-gold-gradient">Lebih Dekat</span>
+          </h2>
+          <p class="section-subtitle">
+            Sekilas latar belakang, tempat saya menimba ilmu, dan antusiasme saya di dunia digital.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Narasi Tentang Diri -->
+          <div class="about-story reveal">
+            <p>
+              Halo lagi! Saya adalah mahasiswa aktif program studi <strong>S1 Ilmu Komputer</strong> di <strong>Universitas Bumigora</strong>, berdomisili di Mataram, Nusa Tenggara Barat.
+            </p>
+            <p>
+              Ketertarikan saya berpusat pada pengembangan front-end website dan antarmuka modern (UI/UX). Saya menikmati proses mengubah ide desain dan baris kode sederhana menjadi antarmuka yang hidup, cepat, dan mudah dipahami oleh siapa pun.
+            </p>
+            <div class="about-highlight-box">
+              <p>
+                "Bagi saya, setiap baris kode adalah kesempatan untuk menyederhanakan masalah nyata menjadi solusi digital yang estetis dan berdaya guna."
+              </p>
+            </div>
+          </div>
+
+          <!-- Kartu Fakta Singkat (Quick Facts) -->
+          <div class="facts-grid">
+            <!-- Fakta 1: Kampus -->
+            <div class="fact-card reveal delay-1">
+              <div class="fact-icon-wrapper">
+                <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+              </div>
+              <span class="fact-label">Kampus</span>
+              <span class="fact-value">Univ. Bumigora</span>
+              <span class="fact-subtext">Mataram, NTB</span>
+            </div>
+
+            <!-- Fakta 2: Jurusan -->
+            <div class="fact-card reveal delay-2">
+              <div class="fact-icon-wrapper">
+                <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+              </div>
+              <span class="fact-label">Program Studi</span>
+              <span class="fact-value">Ilmu Komputer</span>
+              <span class="fact-subtext">Jenjang S1 (Mahasiswa)</span>
+            </div>
+
+            <!-- Fakta 3: Fokus Belajar -->
+            <div class="fact-card reveal delay-3">
+              <div class="fact-icon-wrapper">
+                <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
+              </div>
+              <span class="fact-label">Fokus Minat</span>
+              <span class="fact-value">Web & UI/UX</span>
+              <span class="fact-subtext">Front-End Development</span>
+            </div>
+
+            <!-- Fakta 4: Domisili -->
+            <div class="fact-card reveal delay-4">
+              <div class="fact-icon-wrapper">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              </div>
+              <span class="fact-label">Domisili</span>
+              <span class="fact-value">Mataram</span>
+              <span class="fact-subtext">Nusa Tenggara Barat</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SKILL & KEAHLIAN
+         ====================================================================== -->
+    <section class="section" id="skill" aria-labelledby="skill-title">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="badge-tag">Keahlian & Pengetahuan</span>
+          <h2 class="section-title" id="skill-title">
+            Teknologi & <span class="title-gold-gradient">Tools Favorit</span>
+          </h2>
+          <p class="section-subtitle">
+            Teknologi yang sedang dan terus saya kembangkan selama perkuliahan dan eksplorasi mandiri.
+          </p>
+        </div>
+
+        <div class="skills-container">
+          <!-- Kategori: Pengembangan Web -->
+          <div class="skills-category-group">
+            <h3 class="skill-category-title reveal">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              <span>Fondasi Web & Pemrograman</span>
+            </h3>
+
+            <div class="skills-grid">
+              <!-- Skill: HTML5 -->
+              <div class="skill-card reveal delay-1">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-html5" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">HTML5</span>
+                  <span class="skill-desc">Struktur semantik & aksesibilitas</span>
+                </div>
+              </div>
+
+              <!-- Skill: CSS3 -->
+              <div class="skill-card reveal delay-2">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">CSS3</span>
+                  <span class="skill-desc">Flexbox, Grid & animasi modern</span>
+                </div>
+              </div>
+
+              <!-- Skill: JavaScript -->
+              <div class="skill-card reveal delay-3">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-js" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">JavaScript</span>
+                  <span class="skill-desc">ES6+, DOM & interaktivitas</span>
+                </div>
+              </div>
+
+              <!-- Skill: Python -->
+              <div class="skill-card reveal delay-4">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-python" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">Python</span>
+                  <span class="skill-desc">Logika pemrograman & algoritma</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kategori: Alat & Praktik Kerja -->
+          <div class="skills-category-group">
+            <h3 class="skill-category-title reveal">
+              <i class="fa-solid fa-toolbox" aria-hidden="true"></i>
+              <span>Alat & Alur Kerja</span>
+            </h3>
+
+            <div class="skills-grid">
+              <!-- Skill: Git & GitHub -->
+              <div class="skill-card reveal delay-1">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">Git & GitHub</span>
+                  <span class="skill-desc">Version control & kolaborasi repositori</span>
+                </div>
+              </div>
+
+              <!-- Skill: Responsive Web Design -->
+              <div class="skill-card reveal delay-2">
+                <div class="skill-icon">
+                  <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">Responsive Design</span>
+                  <span class="skill-desc">Mobile-first & multi-screen support</span>
+                </div>
+              </div>
+
+              <!-- Skill: UI/UX & Prototyping -->
+              <div class="skill-card reveal delay-3">
+                <div class="skill-icon">
+                  <i class="fa-brands fa-figma" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">UI/UX & Figma</span>
+                  <span class="skill-desc">Wireframing, mockup, & visual hierarchy</span>
+                </div>
+              </div>
+
+              <!-- Skill: REST API & Fetch -->
+              <div class="skill-card reveal delay-4">
+                <div class="skill-icon">
+                  <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                </div>
+                <div class="skill-info">
+                  <span class="skill-name">REST API Basics</span>
+                  <span class="skill-desc">Integrasi endpoint & manipulasi data JSON</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. PROYEK
+         ====================================================================== -->
+    <section class="section section-alt" id="proyek" aria-labelledby="project-title">
+      <div class="container">
+        
+        <div class="section-header reveal">
+          <span class="badge-tag">Koleksi Karya</span>
+          <h2 class="section-title" id="project-title">
+            Proyek Pilihan <span class="title-gold-gradient">Terbaru</span>
+          </h2>
+          <p class="section-subtitle">
+            Eksplorasi proyek yang saya rancang selama masa studi dan latihan mandiri.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- ==========================================
+               KARTU PROYEK 1
+               TODO: Ganti gambar, judul, deskripsi, tag, dan link dengan proyek aslimu
+               ========================================== -->
+          <article class="project-card reveal delay-1">
+            <div class="project-media">
+              <!-- TODO: Ganti src dengan screenshot proyek aslimu (contoh: assets/images/proyek1.png) -->
+              <img src="assets/images/project-1.svg" alt="Preview EduPortal Bumigora" class="project-img" width="400" height="250" loading="lazy">
+              <span class="project-category-badge">Web Design</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">EduPortal Bumigora</h3>
+              <p class="project-desc">
+                Konsep perancangan ulang portal informasi kampus yang bersih, menyajikan pengumuman akademik, jadwal kuliah, dan direktori jurusan secara intuitif.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Responsive</span>
+              </div>
+
+              <div class="project-actions">
+                <!-- TODO: Ganti href="#" dengan link demo langsung (misal: https://ridzyy.github.io/eduportal) -->
+                <a href="#" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Lihat Demo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <!-- TODO: Ganti href="#" dengan tautan repository GitHub proyek -->
+                <a href="#" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Kode</span>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               KARTU PROYEK 2
+               TODO: Ganti gambar, judul, deskripsi, tag, dan link dengan proyek aslimu
+               ========================================== -->
+          <article class="project-card reveal delay-2">
+            <div class="project-media">
+              <!-- TODO: Ganti src dengan screenshot proyek aslimu -->
+              <img src="assets/images/project-2.svg" alt="Preview Aplikasi TaskFlow Mahasiswa" class="project-img" width="400" height="250" loading="lazy">
+              <span class="project-category-badge">Web Application</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">TaskFlow Mahasiswa</h3>
+              <p class="project-desc">
+                Aplikasi pencatat tugas kuliah berbasis web dengan sistem drag-and-drop kanban board, filter deadline, dan penyimpanan data lokal via LocalStorage.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">LocalStorage</span>
+                <span class="tech-tag">CSS Flex/Grid</span>
+                <span class="tech-tag">Vanilla JS</span>
+              </div>
+
+              <div class="project-actions">
+                <!-- TODO: Ganti href="#" dengan link demo langsung -->
+                <a href="#" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Lihat Demo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <!-- TODO: Ganti href="#" dengan tautan repository GitHub proyek -->
+                <a href="#" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Kode</span>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==========================================
+               KARTU PROYEK 3
+               TODO: Ganti gambar, judul, deskripsi, tag, dan link dengan proyek aslimu
+               ========================================== -->
+          <article class="project-card reveal delay-3">
+            <div class="project-media">
+              <!-- TODO: Ganti src dengan screenshot proyek aslimu -->
+              <img src="assets/images/project-3.svg" alt="Preview Dashboard Mini Analytics" class="project-img" width="400" height="250" loading="lazy">
+              <span class="project-category-badge">Data & UI</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Mini Analytics Dashboard</h3>
+              <p class="project-desc">
+                Eksperimen visualisasi data interaktif untuk memantau performa nilai akademik mahasiswa, statistik mata kuliah, dan grafik ringkasan semester.
+              </p>
+
+              <div class="project-tags">
+                <span class="tech-tag">HTML/CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Chart.js</span>
+                <span class="tech-tag">Python Script</span>
+              </div>
+
+              <div class="project-actions">
+                <!-- TODO: Ganti href="#" dengan link demo langsung -->
+                <a href="#" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Lihat Demo</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+                <!-- TODO: Ganti href="#" dengan tautan repository GitHub proyek -->
+                <a href="#" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <span>Kode</span>
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. KONTAK
+         ====================================================================== -->
+    <section class="section" id="kontak" aria-labelledby="contact-title">
+      <div class="container">
+        
+        <div class="contact-wrapper reveal">
+          <span class="badge-tag">Terhubung</span>
+          <h2 class="contact-intro-title" id="contact-title">
+            Mari Bertukar Pikiran & <span class="title-gold-gradient">Berkolaborasi</span>
+          </h2>
+          <p class="contact-intro-desc">
+            Punya ide proyek menarik, pertanyaan tentang perkuliahan, atau sekadar ingin saling sapa? Silakan hubungi saya melalui saluran di bawah ini.
+          </p>
+
+          <!-- Grid Tombol Kontak & Sosial Media -->
+          <div class="social-links-grid">
+            
+            <!-- TODO: Ganti email di href="mailto:..." dengan email aktifmu -->
+            <a href="mailto:mfarid.ikrom@example.com" class="social-card" title="Kirim Email ke M Farid Ikrom">
+              <div class="social-card-icon">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              </div>
+              <div class="social-card-info">
+                <span class="social-card-name">Email</span>
+                <span class="social-card-handle">mfarid.ikrom@example.com</span>
+              </div>
+            </a>
+
+            <!-- TODO: Ganti nomor WA di href="https://wa.me/..." dengan nomor WhatsApp kamu -->
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="social-card" title="Chat WhatsApp">
+              <div class="social-card-icon">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              </div>
+              <div class="social-card-info">
+                <span class="social-card-name">WhatsApp</span>
+                <span class="social-card-handle">+62 812-3456-7890</span>
+              </div>
+            </a>
+
+            <!-- TODO: Ganti username GitHub dengan profil kamu -->
+            <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="social-card" title="Kunjungi Profil GitHub">
+              <div class="social-card-icon">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </div>
+              <div class="social-card-info">
+                <span class="social-card-name">GitHub</span>
+                <span class="social-card-handle">@username</span>
+              </div>
+            </a>
+
+            <!-- TODO: Ganti username LinkedIn dengan profil kamu -->
+            <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" class="social-card" title="Kunjungi Profil LinkedIn">
+              <div class="social-card-icon">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              </div>
+              <div class="social-card-info">
+                <span class="social-card-name">LinkedIn</span>
+                <span class="social-card-handle">M Farid Ikrom</span>
+              </div>
+            </a>
+
+            <!-- TODO: Ganti username Instagram dengan profil kamu -->
+            <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="social-card" title="Kunjungi Akun Instagram">
+              <div class="social-card-icon">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </div>
+              <div class="social-card-info">
+                <span class="social-card-name">Instagram</span>
+                <span class="social-card-handle">@username</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER
+       ======================================================================== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-copy">
+        <p>&copy; 2026 <strong>M Farid Ikrom</strong> &bull; Mahasiswa Ilmu Komputer Universitas Bumigora.</p>
+      </div>
+
+      <!-- Tombol Kembali ke Atas -->
+      <button id="back-to-top" class="back-to-top-btn" type="button" aria-label="Kembali ke bagian paling atas halaman">
+        <span>Kembali ke Atas</span>
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Script Logika Interaktif (Vanilla JS Murni) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+
