@@ -1,24 +1,71 @@
-# 🌟 Portofolio Pribadi — M Farid Ikrom
+# ⚡ Portofolio Network Engineer — M Farid Ikrom
 
-Website portofolio pribadi modern, hangat, dan interaktif yang dibangun menggunakan **HTML5, CSS3, dan JavaScript murni (Vanilla)** tanpa dependensi build tools atau framework. Dirancang khusus untuk mahasiswa Ilmu Komputer di **Universitas Bumigora**, dengan perpaduan tema warna elegan **Burgundy & Emas**.
+Website portofolio pribadi bertema **Dark Minimalist & Metallic Silver** untuk **M Farid Ikrom**, mahasiswa S1 Ilmu Komputer di **Universitas Bumigora**, Mataram, dengan fokus bidang **Network Engineer (Jaringan Komputer)**.
+
+Dibangun dengan **100% Vanilla HTML5, CSS3, dan JavaScript murni** tanpa framework, tanpa build step, dan siap di-hosting langsung di **GitHub Pages**.
 
 ---
 
-## 📁 Struktur Folder Proyek
+## 🎨 Karakter Desain & Palet Warna
+
+- **Palet Warna Monokrom Gelap & Perak**:
+  - `--bg: #12151B` (Latar utama gelap)
+  - `--bg-elev: #1B1F27` (Latar panel kaca elevasi 1)
+  - `--bg-elev-2: #232833` (Latar panel elevasi 2 / tile tools)
+  - `--border: rgba(255,255,255,0.08)` (Border halus)
+  - `--border-strong: rgba(255,255,255,0.18)` (Border highlight)
+  - `--text: #E8EAEE` (Teks utama bersih)
+  - `--muted: #9AA0AB` (Teks sekunder)
+  - `--silver-gradient: linear-gradient(135deg, #FFFFFF 0%, #C9CDD4 45%, #8A909B 100%)` (Aksen metalik perak)
+- **Tipografi Kontras Tinggi**:
+  - `Bebas Neue` untuk headline raksasa bertekstur perak metalik (`background-clip: text`).
+  - `Plus Jakarta Sans` untuk teks isi, label kapital berjarak (*wide letter-spacing*), dan angka statistik tipis berukuran besar.
+- **Glassmorphism Elegan**:
+  - Panel kaca semi-transparan dengan `backdrop-filter: blur(16px)` dan sudut membulat 14–20px.
+- **Toggle Mode Terang**:
+  - Tersedia tombol toggle di pojok kanan atas untuk beralih ke mode terang (latar `#F2F3F5`, panel putih, teks gelap), dengan status tersimpan di `localStorage`.
+
+---
+
+## 🎬 15 Sistem Animasi Terintegrasi (60fps)
+
+1. **Preloader Singkat (Maks 1.1s)**: Monogram "MFI" terlukis dengan garis perak sebelum tirai terangkat membuka halaman.
+2. **Masked Headline Reveal & Shimmer**: Tulisan raksasa "NETWORK ENGINEER" terungkap dari bawah dalam mask, disusul sapuan kilau (*shimmer*) perak halus.
+3. **Hero Photo Parallax & Arc**: Foto potret fade-in zoom-out dengan parallax mouse/scroll, garis busur tipis berputar, dan bintang kecil berkedip.
+4. **Canvas Jaringan Node**: Latar belakang interaktif berupa titik node dan garis topologi perak yang melayang dan terhubung secara dinamis.
+5. **Cursor Spotlight Glow**: Lingkaran cahaya perak lembut yang mengikuti posisi kursor (hanya pada perangkat desktop).
+6. **Magnetic Button**: Tombol utama tertarik secara elastis ke arah kursor saat didekati, dilengkapi kilau sapuan saat hover.
+7. **Project Cards 3D Tilt**: Kartu karya kaca miring secara 3D mengikuti kursor, gambar zoom halus, dan tombol panah berputar 45° sambil terisi perak.
+8. **Scroll Reveal & Title Lines**: Elemen naik bertahap (*staggered fade-up*) saat di-scroll, dan garis judul section memanjang dari sisi kiri.
+9. **Statistics Count-Up**: Angka statistik berhitung naik secara halus dengan kurva *cubic easing*.
+10. **Horizontal Workflow Progress**: Garis putus-putus penghubung antar-langkah tergambar seiring scroll, dan bubble nomor menyala bergantian.
+11. **Tools Tiles Hover Glow**: Tile software & hardware terangkat 4px dengan pendaran perak saat disentuh kursor.
+12. **Scroll Progress Bar**: Garis indikator perak di puncak layar yang memanjang 0% hingga 100% mengikuti scroll halaman.
+13. **Navbar Dynamic Glass & Scrollspy**: Navbar transparan di posisi atas dan berubah menjadi panel kaca buram saat di-scroll, dengan indikator aktif yang mengikuti section.
+14. **CTA Banner Animated Gradient**: Gradasi metalik bergerak pelan (*infinite animated gradient*) pada sisi kiri banner ajakan.
+15. **Native Smooth Scroll**: Navigasi halaman yang mulus dan bebas lag tanpa *scroll-jacking*.
+
+> **Catatan Aksesibilitas**: Sistem menghormati preferensi `@media (prefers-reduced-motion: reduce)`. Jika pengguna menyalakan opsi kurangi gerakan di sistem operasi mereka, semua animasi berat otomatis dinonaktifkan dan konten langsung ditampilkan.
+
+---
+
+## 📁 Struktur File Proyek
 
 ```text
 Ridzyy/
-├── index.html                   # Halaman utama portofolio (semantic HTML5)
+├── index.html                   # Halaman portofolio utama (Semantic HTML5)
 ├── css/
-│   └── style.css                # CSS Variables, tema Burgundy/Emas, layout, animasi, & responsive
+│   └── style.css                # Variabel warna perak, layout kaca, clamp(), animasi
 ├── js/
-│   └── main.js                  # Efek ketik, dark/light theme toggle, mobile menu, scroll reveal
+│   └── main.js                  # Canvas node, preloader, count-up, tilt 3D, magnetik
 ├── assets/
 │   └── images/
-│       ├── profile-placeholder.svg # Placeholder foto profil bergaya modern
-│       ├── project-1.svg           # Mockup proyek EduPortal Kampus
-│       ├── project-2.svg           # Mockup proyek Aplikasi TaskFlow
-│       └── project-3.svg           # Mockup proyek Dashboard Mini Analytics
+│       ├── favicon.svg          # Favicon monogram MFI
+│       ├── profile.png          # Foto cutout transparan (dengan fade bawah)
+│       ├── profile-cutout.svg   # Fallback ilustrasi vektor potret
+│       ├── topology-1.svg       # Diagram simulasi jaringan kampus (Packet Tracer)
+│       ├── topology-2.svg       # Diagram konfigurasi MikroTik & Firewall
+│       └── topology-3.svg       # Blueprint subnetting VLSM & dokumentasi IP
 └── README.md                    # Dokumentasi lengkap & panduan kustomisasi
 ```
 
@@ -26,140 +73,100 @@ Ridzyy/
 
 ## 🚀 Cara Menjalankan Secara Lokal
 
-Website ini **100% statis** dan tidak memerlukan instalasi Node.js, npm, atau server backend:
+Website ini **100% statis** dan tidak memerlukan instalasi backend:
 
 1. **Buka Langsung di Browser**:
-   - Cukup klik dua kali (double-click) file `index.html` di File Explorer, dan website akan langsung terbuka di browser favorit kamu (Chrome, Edge, Firefox, dll).
-2. **Menggunakan Ekstensi VS Code (Live Server)**:
-   - Jika kamu membuka folder ini di VS Code, klik kanan `index.html` lalu pilih **"Open with Live Server"**.
+   - Di File Explorer, buka folder `D:\Ridzyy`, lalu klik dua kali pada file `index.html`.
+2. **Via Live Server (VS Code)**:
+   - Klik kanan file `index.html` → pilih **"Open with Live Server"**.
 
 ---
 
-## 🎨 Panduan Kustomisasi Konten
+## ✏️ Panduan Kustomisasi Data Asli (Daftar TODO)
 
-Semua bagian yang perlu diganti dengan data aslimu telah diberi komentar `<!-- TODO: ... -->` di file `index.html`.
+Semua bagian yang perlu kamu sesuaikan dengan data aslimu telah ditandai dengan komentar `<!-- TODO: ... -->` di dalam [index.html](file:///D:/Ridzyy/index.html):
 
-### 1. Mengganti Foto Profil
-1. Simpan foto profil aslimu ke dalam folder `assets/images/` (misalnya bernama `foto-farid.jpg`).
-2. Buka `index.html` dan cari baris:
-   ```html
-   <!-- TODO: Ganti src gambar di bawah dengan foto profil aslimu -->
-   <img src="assets/images/profile-placeholder.svg" alt="Foto Profil M Farid Ikrom" class="avatar-img" ...>
-   ```
-3. Ubah atribut `src` menjadi:
-   ```html
-   <img src="assets/images/foto-farid.jpg" alt="Foto Profil M Farid Ikrom" class="avatar-img" ...>
-   ```
+### 1. Mengganti Foto Profil Hero (Baris ~110)
+- Simpan foto potret kamu berlatar transparan (cutout PNG) di `assets/images/profile.png`.
+- Kamu bisa menghapus background foto secara gratis menggunakan tools seperti [remove.bg](https://www.remove.bg).
 
-### 2. Mengubah Efek Ketik (Typing Words)
-Buka file `js/main.js`, cari variabel `words` pada bagian hero typing effect:
-```javascript
-const words = [
-  'Mahasiswa Ilmu Komputer',
-  'Web Enthusiast',
-  'Creative Problem Solver',
-  'Front-End Explorer'
-];
+### 2. Tautan File CV (Baris ~98)
+- Simpan file CV dalam format PDF di folder `assets/` (misalnya: `assets/CV_M_Farid_Ikrom.pdf`).
+- Ubah baris:
+  ```html
+  <a href="assets/CV_M_Farid_Ikrom.pdf" download class="link-download-cv">
+  ```
+
+### 3. Angka Statistik (Baris ~135 – 175)
+Cari elemen `.stat-num-value` dan ubah atribut `data-target`:
+```html
+<span class="stat-num-value" data-target="5">0</span>  <!-- Semester kamu -->
+<span class="stat-num-value" data-target="12">0</span> <!-- Jumlah lab/simulasi -->
+<span class="stat-num-value" data-target="8">0</span>  <!-- Jumlah tools/perangkat -->
+<span class="stat-num-value" data-target="1">0</span>  <!-- Sertifikat/kursus -->
 ```
-Kamu bisa menambah, menghapus, atau mengganti teks di atas sesuai minat dan keahlianmu.
 
-### 3. Mengganti Proyek dengan Karya Asli
-Pada `index.html` di dalam `<section id="proyek">`, terdapat 3 kartu proyek (`<article class="project-card">`):
-- **Gambar**: Simpan screenshot proyekmu di `assets/images/` dan ubah tag `<img src="...">`.
-- **Judul & Deskripsi**: Edit teks di dalam `<h3 class="project-title">` dan `<p class="project-desc">`.
-- **Tag Teknologi**: Sesuaikan badge `<span class="tech-tag">HTML</span>`.
-- **Link Tombol**:
-  - Ganti `href="#"` pada tombol **Lihat Demo** dengan URL website proyekmu yang sudah online.
-  - Ganti `href="#"` pada tombol **Kode** dengan tautan repository GitHub proyek tersebut.
+### 4. Kartu Karya Simulasi Jaringan (Baris ~205 – 315)
+Pada section `01 / KARYA PILIHAN`:
+- Ganti gambar topologi `assets/images/topology-1.svg` dengan screenshot file `.pkt` (Cisco Packet Tracer) atau diagram aslimu.
+- Sesuaikan judul, deskripsi, dan tag teknologi.
+- Ganti tautan pada tombol panah bundar (`<a class="btn-circle-arrow" href="...">`) ke repositori GitHub atau dokumentasi Google Drive proyekmu.
 
-### 4. Mengganti Tautan Kontak & Media Sosial
-Di bagian `<section id="kontak">`:
-- **Email**: Ganti `mailto:mfarid.ikrom@example.com` dengan alamat email aktifmu.
-- **WhatsApp**: Ganti nomor pada `https://wa.me/6281234567890` (gunakan format kode negara tanpa tanda `+`, contoh: `6281907xxxxxx`).
-- **GitHub**: Ganti `https://github.com/username` dengan username GitHub milikmu.
-- **LinkedIn**: Ganti `https://linkedin.com/in/username` dengan profil LinkedIn kamu.
-- **Instagram**: Ganti `https://instagram.com/username` dengan handle Instagram kamu.
+### 5. Tahun Kuliah & Sertifikat (Baris ~415 – 450)
+Pada section `02 / KEMAMPUAN & TOOLS`:
+- Sesuaikan rentang tahun kuliah (contoh: `2023 — Sekarang`).
+- Pada kartu *Pendidikan & Sertifikat*, sesuaikan nama kursus/pelatihan jaringan yang pernah kamu ikuti (Dicoding, Cisco Networking Academy, Coursera, dll) atau hapus baris kedua jika belum ada.
+
+### 6. Tautan Kontak & Media Sosial (Baris ~530 – 625)
+Pada section `KONTAK` dan `FOOTER`:
+- **Email**: Ganti `href="mailto:mfarid.ikrom@example.com"` dengan email aslimu.
+- **WhatsApp**: Ganti nomor pada `https://wa.me/6281234567890` (gunakan kode negara `62`, contoh: `6281907xxxxxx`).
+- **GitHub**: Ganti `https://github.com/username` dengan username akun GitHub kamu.
+- **LinkedIn**: Ganti tautan profil LinkedIn kamu.
+- **Instagram**: Ganti tautan akun Instagram kamu.
 
 ---
 
-## 🎨 Mengubah Tema Warna (CSS Variables)
+## 🎨 Mengubah Variabel Warna (CSS Variables)
 
-Seluruh skema warna dikelola secara terpusat di awal file `css/style.css` menggunakan CSS Custom Properties:
+Jika ingin menyesuaikan nuansa warna monokrom atau perak, cukup edit variabel di awal file `css/style.css`:
 
 ```css
 :root {
-  /* Tema Utama: Burgundy & Emas */
-  --bg-primary: #4A0E1C;         /* Latar utama */
-  --bg-secondary: #2E0812;       /* Latar kartu / section selang-seling */
-  --accent-gold: #D4AF37;        /* Aksen emas utama & tombol */
-  --accent-gold-soft: #F0D98C;   /* Emas terang & gradasi */
-  --accent-secondary: #7B1E34;   /* Burgundy cerah */
-  --text-primary: #F5EBDD;       /* Teks krem hangat */
-  --text-secondary: #D8C3B0;     /* Teks deskripsi */
+  --bg: #12151B;             /* Latar utama */
+  --bg-elev: #1B1F27;        /* Panel kartu kaca */
+  --border: rgba(255,255,255,0.08);
+  --silver-gradient: linear-gradient(135deg, #FFFFFF 0%, #C9CDD4 45%, #8A909B 100%);
 }
 ```
-
-Jika kamu ingin bereksperimen dengan nuansa warna lain, cukup ubah nilai HEX di atas dan seluruh tampilan website akan berganti secara otomatis dan konsisten.
 
 ---
 
 ## 🌐 Langkah-Langkah Deploy ke GitHub Pages
 
-Karena proyek ini 100% menggunakan file statis dengan path relatif, kamu bisa langsung mempublikasikannya secara gratis melalui GitHub Pages:
+Karena proyek ini 100% statis dengan path relatif, kamu bisa langsung mempublikasikannya secara gratis di GitHub Pages:
 
-### Langkah 1: Buat Repository di GitHub
-1. Masuk ke akun [GitHub](https://github.com).
-2. Klik tombol **New Repository**.
-3. Beri nama repository (misalnya: `portofolio` atau `farid-portfolio`).
-4. Atur visibilitas menjadi **Public**.
-5. Jangan centang "Add a README file" (karena kita sudah punya README lokal).
-6. Klik **Create repository**.
-
-### Langkah 2: Upload / Push Kode dari Komputer
-Buka terminal (PowerShell atau Git Bash) di folder `Ridzyy`, lalu jalankan perintah berikut secara berurutan:
-
-```bash
-# Inisialisasi git lokal
-git init
-
-# Tambahkan semua file
-git add .
-
-# Simpan perubahan pertama
-git commit -m "feat: inisialisasi portofolio pribadi M Farid Ikrom"
-
-# Ganti nama branch utama menjadi main
-git branch -M main
-
-# Hubungkan ke repository GitHub kamu (ganti USERNAME dan REPO_NAME)
-git remote add origin https://github.com/USERNAME/REPO_NAME.git
-
-# Unggah file ke GitHub
-git push -u origin main
-```
-
-### Langkah 3: Aktifkan GitHub Pages
-1. Di halaman repository GitHub kamu, buka tab **Settings** (ikon gerigi).
-2. Di menu sebelah kiri, pilih bagian **Pages**.
-3. Di bawah judul **Build and deployment**:
-   - **Source**: Pilih **Deploy from a branch**.
-   - **Branch**: Pilih **main** dan folder **/(root)**.
-4. Klik tombol **Save**.
-5. Tunggu 1–2 menit, lalu refresh halaman. GitHub akan memberikan tautan aktif situsmu, misalnya:
-   `https://USERNAME.github.io/REPO_NAME/`
-
-Website portofolio kamu kini sudah online dan siap dibagikan ke teman, dosen, atau recruiter! 🚀
+1. **Buat Repository di GitHub**:
+   - Buka [github.com/new](https://github.com/new).
+   - Beri nama repository (misalnya: `ridzyy-portfolio` atau `network-portfolio`).
+   - Pilih visibilitas **Public**, jangan centang opsi inisialisasi README.
+2. **Push File dari Komputer**:
+   Buka terminal di folder `D:\Ridzyy`, lalu jalankan:
+   ```bash
+   git init
+   git add .
+   git commit -m "feat: rebuild total portofolio network engineer dark minimalist silver"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/REPO_NAME.git
+   git push -u origin main
+   ```
+3. **Aktifkan GitHub Pages**:
+   - Masuk ke tab **Settings** di repository GitHub kamu.
+   - Di menu sebelah kiri, klik **Pages**.
+   - Pada **Build and deployment** > **Source**, pilih **Deploy from a branch**.
+   - Branch: pilih **main** dan folder **/(root)**.
+   - Klik **Save**. Dalam 1–2 menit, portofolio kamu akan online di:
+     `https://USERNAME.github.io/REPO_NAME/`
 
 ---
-
-## 📝 Fitur Teknis Utama
-
-- **Zero-Dependency**: Cepat, ringan, dan tidak membutuhkan build process.
-- **Theme Switcher**: Mode gelap (Burgundy/Emas) & Mode terang (Krem/Burgundy) dengan penyimpanan status di `localStorage`.
-- **Responsive Mobile-First**: Tampilan optimal di smartphone (360px) hingga layar monitor widescreen (1440px+).
-- **Aksesibilitas & Motion Preference**: Mendukung navigasi keyboard (`:focus-visible`) serta preferensi pengguna `@media (prefers-reduced-motion)`.
-- **Micro-Interactions**: Hover lift dengan bayangan glow emas halus dan animasi navigasi aktif saat halaman di-scroll.
-
----
-*Dibuat dengan bangga untuk M Farid Ikrom — Mahasiswa S1 Ilmu Komputer, Universitas Bumigora.*
-
+*Dibuat untuk M Farid Ikrom — Mahasiswa S1 Ilmu Komputer, Universitas Bumigora.*
