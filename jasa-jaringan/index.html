@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Jasa setting MikroTik, WiFi, dan jaringan kos/kantor/UMKM di Mataram oleh M Farid Ikrom — mahasiswa Ilmu Komputer fokus network engineering. Konsultasi awal gratis via WhatsApp." />
+    <link rel="icon" href="data:," />
+    <title>Jasa Jaringan Mataram — M Farid Ikrom | Setting MikroTik & WiFi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #12151B;
+        --bg-raise: #1B1F27;
+        --bg-raise-2: #232833;
+        --line: rgba(232, 234, 238, 0.10);
+        --line-strong: rgba(232, 234, 238, 0.18);
+        --text: #E8EAEE;
+        --muted: #9AA0AB;
+        --silver-1: #F4F6F8;
+        --silver-2: #C9CED6;
+        --silver-3: #8A919C;
+        --wa: #25D366;
+        --wa-dark: #1DA851;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::selection { background: #C9CED6; color: #12151B; }
+      a { color: inherit; }
+      img, svg { display: block; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(18, 21, 27, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        min-height: 60px;
+      }
+      .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; min-height: 44px; align-items: center; }
+      .brand .name {
+        font-family: "Bebas Neue", sans-serif; font-size: 1.35rem; letter-spacing: 0.06em;
+        background: linear-gradient(180deg, var(--silver-1), var(--silver-3));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .brand .role { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; }
+      nav.top { display: flex; gap: 4px; align-items: center; }
+      nav.top a {
+        text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 600;
+        padding: 10px 12px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center;
+      }
+      nav.top a:hover { color: var(--text); background: var(--bg-raise); }
+      nav.top a.back { color: var(--silver-2); border: 1px solid var(--line-strong); }
+      @media (max-width: 640px) {
+        nav.top a:not(.back) { display: none; }
+        .brand .role { display: none; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        padding: 72px 0 64px;
+        border-bottom: 1px solid var(--line);
+        background:
+          radial-gradient(720px 340px at 85% -60px, rgba(201, 206, 214, 0.10), transparent 60%),
+          radial-gradient(560px 300px at 0% 110%, rgba(201, 206, 214, 0.06), transparent 60%),
+          var(--bg);
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(rgba(232,234,238,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(232,234,238,0.035) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
+      }
+      .hero-in { position: relative; z-index: 1; max-width: 780px; }
+      .hero .place {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--silver-2); border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 7px 14px; margin-bottom: 22px; background: rgba(27,31,39,0.6);
+      }
+      .hero .place .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wa); }
+      h1 {
+        font-family: "Bebas Neue", sans-serif; font-weight: 400;
+        font-size: clamp(2.9rem, 8.5vw, 5.2rem); line-height: 0.98; letter-spacing: 0.015em;
+        margin: 0 0 20px;
+      }
+      h1 .metal {
+        background: linear-gradient(100deg, #F4F6F8 10%, #9BA2AD 45%, #E8EAEE 62%, #767E8A 90%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero p.lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 14px; max-width: 640px; }
+      .hero p.lead strong { color: var(--text); font-weight: 700; }
+      .hero .honest { font-size: 0.95rem; color: var(--muted); margin: 0 0 30px; max-width: 640px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        text-decoration: none; font-weight: 700; font-size: 0.98rem;
+        padding: 13px 22px; border-radius: 12px; min-height: 50px;
+        border: 1px solid transparent; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-wa { background: var(--wa); color: #0B1F13; }
+      .btn-wa:hover { background: var(--wa-dark); color: #fff; }
+      .btn-ghost { border-color: var(--line-strong); color: var(--text); background: rgba(27,31,39,0.5); }
+      .btn-ghost:hover { background: var(--bg-raise-2); }
+      .btn svg { flex: none; }
+      .hero-facts {
+        display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 38px;
+        padding-top: 24px; border-top: 1px solid var(--line);
+        font-size: 0.9rem; color: var(--muted);
+      }
+      .hero-facts span b { color: var(--silver-2); font-weight: 700; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 68px 0; }
+      section.block.alt { background: var(--bg-raise); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .sec-head { max-width: 640px; margin-bottom: 34px; }
+      .sec-head h2 {
+        font-family: "Bebas Neue", sans-serif; font-weight: 400;
+        font-size: clamp(2rem, 5.5vw, 2.9rem); letter-spacing: 0.02em; line-height: 1.05; margin: 0 0 10px;
+      }
+      .sec-head p { color: var(--muted); margin: 0; }
+
+      /* Layanan */
+      .grid-services { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+      .card {
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 24px;
+      }
+      section.block.alt .card { background: var(--bg-raise-2); }
+      .card .icon {
+        width: 46px; height: 46px; border-radius: 12px; margin-bottom: 16px;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(160deg, #2C323E, #1B1F27);
+        border: 1px solid var(--line-strong); color: var(--silver-2);
+      }
+      .card h3 { font-size: 1.06rem; font-weight: 800; margin: 0 0 8px; line-height: 1.35; }
+      .card p { color: var(--muted); font-size: 0.94rem; margin: 0; }
+      .card ul { margin: 10px 0 0; padding: 0; list-style: none; }
+      .card ul li { color: var(--muted); font-size: 0.92rem; padding: 3px 0 3px 18px; position: relative; }
+      .card ul li::before { content: ""; position: absolute; left: 0; top: 12px; width: 7px; height: 2px; background: var(--silver-3); border-radius: 2px; }
+      .svc-a { grid-column: span 3; } .svc-b { grid-column: span 3; }
+      .svc-c { grid-column: span 2; } .svc-d { grid-column: span 2; } .svc-e { grid-column: span 2; }
+      @media (max-width: 900px) {
+        .svc-a, .svc-b, .svc-c, .svc-d, .svc-e { grid-column: span 6; }
+        .svc-c, .svc-d, .svc-e { grid-column: span 3; }
+      }
+      @media (max-width: 600px) {
+        .svc-c, .svc-d, .svc-e { grid-column: span 6; }
+      }
+
+      /* Paket */
+      .grid-paket { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+      @media (max-width: 900px) { .grid-paket { grid-template-columns: 1fr; } }
+      .paket { display: flex; flex-direction: column; }
+      .paket .tag {
+        align-self: flex-start; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+        color: #0B1F13; background: var(--wa); border-radius: 999px; padding: 4px 11px; margin-bottom: 14px;
+      }
+      .paket .tag.plain { background: var(--bg-raise-2); color: var(--silver-2); border: 1px solid var(--line-strong); }
+      section.block:not(.alt) .paket .tag.plain { background: var(--bg-raise); }
+      .paket h3 { font-size: 1.2rem; }
+      .paket .price-note {
+        margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+        background: rgba(18,21,27,0.45); border: 1px dashed var(--line-strong);
+        font-size: 0.88rem; color: var(--silver-2);
+      }
+      section.block:not(.alt) .paket .price-note { background: rgba(232,234,238,0.04); }
+      .paket .btn { margin-top: auto; justify-content: center; }
+      .paket .spacer { flex: 1; min-height: 18px; }
+      .paket-note { margin-top: 20px; color: var(--muted); font-size: 0.95rem; text-align: center; }
+      .paket-note b { color: var(--text); }
+
+      /* Cara kerja */
+      .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+      @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+      .step {
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 20px;
+      }
+      .step .num {
+        font-family: "Bebas Neue", sans-serif; font-size: 2rem; line-height: 1;
+        background: linear-gradient(180deg, var(--silver-1), var(--silver-3));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        margin-bottom: 12px;
+      }
+      .step h3 { font-size: 1rem; font-weight: 800; margin: 0 0 6px; }
+      .step p { color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+      /* Tools */
+      .grid-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      @media (max-width: 760px) { .grid-tools { grid-template-columns: 1fr; } }
+      .tool {
+        display: flex; flex-direction: column; gap: 10px; text-decoration: none;
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .tool:hover { border-color: var(--line-strong); background: var(--bg-raise-2); }
+      .tool .t-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .tool h3 { font-size: 1.15rem; font-weight: 800; margin: 0; }
+      .tool .live {
+        font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--wa); border: 1px solid rgba(37, 211, 102, 0.4); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+      }
+      .tool p { color: var(--muted); font-size: 0.94rem; margin: 0; flex: 1; }
+      .tool .go { font-weight: 700; font-size: 0.92rem; color: var(--silver-1); display: inline-flex; align-items: center; gap: 8px; }
+      .portfolio-link { margin-top: 18px; color: var(--muted); font-size: 0.95rem; }
+      .portfolio-link a { color: var(--silver-1); font-weight: 700; text-underline-offset: 3px; }
+
+      /* FAQ */
+      .faq { max-width: 780px; }
+      details.faq-item {
+        background: var(--bg-raise); border: 1px solid var(--line); border-radius: 14px;
+        margin-bottom: 10px; overflow: hidden;
+      }
+      details.faq-item summary {
+        cursor: pointer; list-style: none; font-weight: 700; font-size: 1rem;
+        padding: 16px 48px 16px 20px; position: relative; min-height: 52px;
+        display: flex; align-items: center;
+      }
+      details.faq-item summary::-webkit-details-marker { display: none; }
+      details.faq-item summary::after {
+        content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+        font-size: 1.4rem; font-weight: 400; color: var(--silver-3); line-height: 1;
+      }
+      details.faq-item[open ] summary::after { content: "–"; }
+      details.faq-item .a { padding: 0 20px 18px; color: var(--muted); font-size: 0.95rem; }
+      details.faq-item .a p { margin: 0; }
+
+      /* Kontak / CTA penutup */
+      .closing {
+        border: 1px solid var(--line-strong); border-radius: 22px;
+        background:
+          radial-gradient(560px 260px at 90% -40px, rgba(201,206,214,0.12), transparent 60%),
+          linear-gradient(170deg, var(--bg-raise-2), var(--bg-raise));
+        padding: 40px 34px;
+      }
+      .closing h2 {
+        font-family: "Bebas Neue", sans-serif; font-weight: 400;
+        font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.02; margin: 0 0 12px; letter-spacing: 0.02em;
+      }
+      .closing > p { color: var(--muted); max-width: 560px; margin: 0 0 26px; }
+      .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; }
+      @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } .closing { padding: 30px 22px; } }
+      .contact-item {
+        display: flex; align-items: center; gap: 14px; text-decoration: none;
+        background: rgba(18,21,27,0.5); border: 1px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; min-height: 64px;
+      }
+      a.contact-item:hover { border-color: var(--line-strong); }
+      .contact-item .ic {
+        width: 40px; height: 40px; flex: none; border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        background: var(--bg-raise-2); border: 1px solid var(--line-strong); color: var(--silver-2);
+      }
+      .contact-item .lbl { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
+      .contact-item .val { font-weight: 700; font-size: 0.98rem; word-break: break-word; }
+
+      footer.site {
+        border-top: 1px solid var(--line); padding: 26px 0 96px;
+        color: var(--muted); font-size: 0.88rem;
+      }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; }
+      footer.site a { color: var(--silver-2); text-decoration: none; font-weight: 600; padding: 6px 0; display: inline-block; }
+      footer.site a:hover { color: var(--text); }
+
+      /* Tombol WA melayang */
+      .wa-float {
+        position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50;
+        width: 58px; height: 58px; border-radius: 50%;
+        background: var(--wa); color: #0B1F13;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+        text-decoration: none;
+      }
+      .wa-float:hover { background: var(--wa-dark); color: #fff; }
+      @media (prefers-reduced-motion: no-preference) {
+        .wa-float { animation: wa-in 0.4s ease 0.6s both; }
+        @keyframes wa-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="site">
+      <div class="wrap header-in">
+        <a class="brand" href="https://knoxweb.biz.id/">
+          <span class="name">M Farid Ikrom</span>
+          <span class="role">— Network Engineer</span>
+        </a>
+        <nav class="top" aria-label="Navigasi">
+          <a href="#layanan">Layanan</a>
+          <a href="#paket">Paket</a>
+          <a href="#tools">Tools</a>
+          <a href="#faq">FAQ</a>
+          <a class="back" href="https://knoxweb.biz.id/">← Portofolio</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-in">
+          <span class="place"><span class="dot"></span> Mataram &amp; Sekitarnya</span>
+          <h1>Setting <span class="metal">MikroTik</span> &amp; WiFi untuk Kos, Kantor, dan UMKM</h1>
+          <p class="lead">Jaringan sering putus, WiFi tidak menjangkau semua ruangan, atau bandwidth rebutan antar pengguna? Saya bantu rapikan dari konfigurasi router sampai dokumentasi IP-nya.</p>
+          <p class="honest">Saya <strong style="color:var(--text)">M Farid Ikrom</strong>, mahasiswa S1 Ilmu Komputer Universitas Bumigora dengan fokus <strong style="color:var(--text)">network engineering</strong> — routing, switching, MikroTik, dan subnetting/VLSM. Saya terbuka untuk proyek freelance jaringan skala kos, kantor kecil, UMKM, dan lab.</p>
+          <div class="cta-row">
+            <a class="btn btn-wa" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20konsultasi%20soal%20jaringan." target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+              Konsultasi Gratis via WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="#tools">
+              Lihat Tools Saya
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+            </a>
+          </div>
+          <div class="hero-facts">
+            <span><b>Fokus:</b> MikroTik · Routing · Subnetting</span>
+            <span><b>Skala:</b> Kos, kantor kecil, UMKM, lab</span>
+            <span><b>Konsultasi awal:</b> Gratis</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYANAN -->
+      <section class="block" id="layanan">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Layanan</h2>
+            <p>Lima hal yang bisa saya kerjakan untuk jaringan Anda — dari nol sampai terdokumentasi rapi.</p>
+          </div>
+          <div class="grid-services">
+            <article class="card svc-a">
+              <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="9" rx="2"/><path d="M6 12.5h.01M9.5 12.5h.01M17.5 12.5h.01M20 12.5h.01M6 20l3.5-3M18 20l-3.5-3"/></svg>
+              </div>
+              <h3>Konfigurasi MikroTik</h3>
+              <p>Setup RouterOS dari awal sampai siap pakai, disesuaikan dengan kebutuhan lokasi Anda.</p>
+              <ul>
+                <li>Gateway &amp; koneksi WAN (DHCP / statis / PPPoE)</li>
+                <li>DHCP server &amp; NAT masquerade</li>
+                <li>Firewall dasar untuk keamanan jaringan</li>
+                <li>Hotspot &amp; voucher untuk kos / tempat usaha</li>
+                <li>Simple Queue — bagi bandwidth per pengguna</li>
+              </ul>
+            </article>
+            <article class="card svc-b">
+              <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </div>
+              <h3>Jaringan WiFi Kos / Kantor / UMKM</h3>
+              <p>Penataan WiFi supaya sinyal merata dan tidak saling tabrak antar access point.</p>
+              <ul>
+                <li>Perencanaan titik &amp; jumlah access point</li>
+                <li>Pengaturan channel dan coverage area</li>
+                <li>SSID terpisah untuk penghuni, tamu, dan operasional</li>
+                <li>Uji jangkauan sinyal di tiap ruangan</li>
+              </ul>
+            </article>
+            <article class="card svc-c">
+              <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v3.1m0 0-5.2 6.1M12 10.5l5.2 6.1M7.4 19h9.2"/></svg>
+              </div>
+              <h3>Perencanaan Topologi &amp; Subnetting</h3>
+              <p>Desain topologi dan pembagian IP dengan VLSM, lengkap dengan tabel dokumentasi IP per segmen — rapi dan mudah dikembangkan.</p>
+            </article>
+            <article class="card svc-d">
+              <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <h3>Troubleshooting Jaringan</h3>
+              <p>Pelacakan sumber masalah koneksi: ping, traceroute, pemeriksaan routing table, dan pembacaan log perangkat.</p>
+            </article>
+            <article class="card svc-e">
+              <div class="icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3h5M10.5 3v5.2L4.9 18a2.3 2.3 0 0 0 2 3.5h10.2a2.3 2.3 0 0 0 2-3.5L13.5 8.2V3"/><path d="M7.5 15h9"/></svg>
+              </div>
+              <h3>Simulasi &amp; Dokumentasi Lab</h3>
+              <p>Pembuatan simulasi jaringan di Cisco Packet Tracer untuk kebutuhan belajar, praktikum, dan dokumentasi lab.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAKET -->
+      <section class="block alt" id="paket">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Pilih Paket</h2>
+            <p>Tiga tingkat pengerjaan. Harga menyesuaikan kebutuhan dan skala jaringan — tanyakan dulu lewat WhatsApp, konsultasi awalnya gratis.</p>
+          </div>
+          <div class="grid-paket">
+            <article class="card paket">
+              <span class="tag plain">Langkah Awal</span>
+              <h3>Konsultasi &amp; Survei</h3>
+              <p>Buat Anda yang belum yakin harus mulai dari mana.</p>
+              <ul>
+                <li>Diskusi kebutuhan lewat WhatsApp / telepon</li>
+                <li>Survei lokasi &amp; perangkat yang sudah ada (area Mataram)</li>
+                <li>Rekomendasi topologi &amp; perangkat yang perlu dibeli</li>
+                <li>Estimasi biaya tertulis sebelum pengerjaan</li>
+              </ul>
+              <div class="price-note">Hubungi untuk penawaran — harga menyesuaikan kebutuhan dan skala jaringan.</div>
+              <div class="spacer"></div>
+              <a class="btn btn-wa" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20konsultasi%20%26%20survei%20jaringan%20dulu." target="_blank" rel="noopener">Tanya Paket Ini</a>
+            </article>
+            <article class="card paket">
+              <span class="tag">Paling Dibutuhkan</span>
+              <h3>Setup Jaringan Dasar</h3>
+              <p>Jaringan langsung jalan dan siap dipakai penghuni / karyawan.</p>
+              <ul>
+                <li>Konfigurasi MikroTik: gateway, DHCP, NAT, firewall dasar</li>
+                <li>Setup WiFi &amp; SSID sesuai kebutuhan</li>
+                <li>Pengujian koneksi di semua titik</li>
+                <li>Serah terima akses &amp; kredensial perangkat</li>
+              </ul>
+              <div class="price-note">Hubungi untuk penawaran — harga menyesuaikan kebutuhan dan skala jaringan.</div>
+              <div class="spacer"></div>
+              <a class="btn btn-wa" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20tanya%20paket%20Setup%20Jaringan%20Dasar." target="_blank" rel="noopener">Tanya Paket Ini</a>
+            </article>
+            <article class="card paket">
+              <span class="tag plain">Paling Lengkap</span>
+              <h3>Setup + Dokumentasi Lengkap</h3>
+              <p>Untuk jaringan yang akan terus berkembang dan mudah dirawat.</p>
+              <ul>
+                <li>Semua isi paket Setup Jaringan Dasar</li>
+                <li>Desain topologi &amp; tabel IP (VLSM) terdokumentasi</li>
+                <li>File backup konfigurasi MikroTik (.rsc / export)</li>
+                <li>Hotspot / voucher &amp; Simple Queue bila dibutuhkan</li>
+                <li>Dokumen serah terima &amp; panduan dasar pengelolaan</li>
+              </ul>
+              <div class="price-note">Hubungi untuk penawaran — harga menyesuaikan kebutuhan dan skala jaringan.</div>
+              <div class="spacer"></div>
+              <a class="btn btn-wa" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20tanya%20paket%20Setup%20%2B%20Dokumentasi%20Lengkap." target="_blank" rel="noopener">Tanya Paket Ini</a>
+            </article>
+          </div>
+          <p class="paket-note"><b>Konsultasi awal gratis via WhatsApp</b> — ceritakan dulu kebutuhan Anda, baru kita bicara penawaran.</p>
+        </div>
+      </section>
+
+      <!-- CARA KERJA -->
+      <section class="block" id="cara-kerja">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Cara Kerja</h2>
+            <p>Setiap pengerjaan mengikuti lima tahap ini, sama seperti alur yang saya pakai di proyek-proyek portofolio saya.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="num">01</div>
+              <h3>Analisis</h3>
+              <p>Mendengarkan kebutuhan, memetakan lokasi, perangkat, dan jumlah pengguna.</p>
+            </div>
+            <div class="step">
+              <div class="num">02</div>
+              <h3>Rancang</h3>
+              <p>Menyusun topologi dan rencana IP (subnetting/VLSM) sebelum perangkat disentuh.</p>
+            </div>
+            <div class="step">
+              <div class="num">03</div>
+              <h3>Konfigurasi</h3>
+              <p>Setting router, switch, dan access point sesuai rancangan yang disepakati.</p>
+            </div>
+            <div class="step">
+              <div class="num">04</div>
+              <h3>Uji</h3>
+              <p>Pengujian koneksi, jangkauan WiFi, dan pembagian bandwidth di semua titik.</p>
+            </div>
+            <div class="step">
+              <div class="num">05</div>
+              <h3>Dokumentasi</h3>
+              <p>Serah terima dokumen topologi, tabel IP, backup konfigurasi, dan kredensial.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS / BUKTI KARYA -->
+      <section class="block alt" id="tools">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Tools yang Saya Bangun</h2>
+            <p>Sebelum memesan, silakan coba langsung dua tool jaringan yang saya buat sendiri — keduanya live dan gratis dipakai.</p>
+          </div>
+          <div class="grid-tools">
+            <a class="tool" href="https://knoxweb.biz.id/subnet-calculator/" target="_blank" rel="noopener">
+              <div class="t-head">
+                <h3>Subnet &amp; VLSM Calculator</h3>
+                <span class="live">Live · Coba Langsung</span>
+              </div>
+              <p>Hitung network, broadcast, range host, dan alokasi VLSM per segmen secara otomatis — tool yang saya pakai sendiri saat merancang pembagian IP.</p>
+              <span class="go">Buka kalkulator
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </a>
+            <a class="tool" href="https://knoxweb.biz.id/mikrotik-config-generator/" target="_blank" rel="noopener">
+              <div class="t-head">
+                <h3>MikroTik Config Generator</h3>
+                <span class="live">Live · Coba Langsung</span>
+              </div>
+              <p>Isi form kebutuhan jaringan, lalu unduh script RouterOS (.rsc) siap tempel — gateway, DHCP, NAT, firewall, sampai Simple Queue.</p>
+              <span class="go">Buka generator
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </span>
+            </a>
+          </div>
+          <p class="portfolio-link">Lihat latar belakang dan proyek lengkap saya di <a href="https://knoxweb.biz.id/" target="_blank" rel="noopener">portofolio knoxweb.biz.id</a>.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="block" id="faq">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Pertanyaan Umum</h2>
+          </div>
+          <div class="faq">
+            <details class="faq-item">
+              <summary>Wilayah mana saja yang dilayani?</summary>
+              <div class="a"><p>Pengerjaan di lokasi untuk wilayah <strong>Mataram dan sekitarnya</strong>. Untuk luar area, konsultasi dan penyusunan script konfigurasi tetap bisa dilakukan secara remote — Anda yang menempelkan script-nya dengan panduan dari saya.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Perangkat apa saja yang didukung?</summary>
+              <div class="a"><p>Fokus utama saya <strong>MikroTik / RouterOS</strong>. Selain itu saya juga menangani router rumahan, managed switch, dan access point umum (TP-Link, Ruijie, Ubiquiti, dan sejenisnya) untuk kebutuhan dasar.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Saya cuma punya kos kecil / usaha kecil, apakah bisa?</summary>
+              <div class="a"><p>Bisa — justru skala kos, kantor kecil, dan UMKM adalah fokus layanan ini. Tidak ada jumlah perangkat minimum; jaringan 1 router dan 1 access point pun saya kerjakan.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Bagaimana cara memulainya?</summary>
+              <div class="a"><p>Cukup chat WhatsApp ke <strong>+62 878-9273-9547</strong>, ceritakan kebutuhan Anda dan perkiraan jumlah perangkat / pengguna. Dari situ kita lanjut ke survei dan penawaran — konsultasi awalnya gratis, tanpa kewajiban lanjut.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA PENUTUP + KONTAK -->
+      <section class="block" id="kontak" style="padding-top: 0;">
+        <div class="wrap">
+          <div class="closing">
+            <h2>Jaringan Anda Berikutnya, Dirapikan Sekarang</h2>
+            <p>Ceritakan kondisi jaringan Anda saat ini — kos, kantor, atau tempat usaha — dan apa yang ingin diperbaiki. Saya balas dengan langkah dan estimasi yang jelas.</p>
+            <div class="cta-row">
+              <a class="btn btn-wa" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20konsultasi%20soal%20jaringan." target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+                Chat WhatsApp — +62 878-9273-9547
+              </a>
+            </div>
+            <div class="contact-grid">
+              <a class="contact-item" href="mailto:mfaridikrom@gmail.com">
+                <span class="ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+                </span>
+                <span><span class="lbl">Email</span><br /><span class="val">mfaridikrom@gmail.com</span></span>
+              </a>
+              <a class="contact-item" href="https://github.com/mfaridikrom" target="_blank" rel="noopener">
+                <span class="ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </span>
+                <span><span class="lbl">GitHub</span><br /><span class="val">github.com/mfaridikrom</span></span>
+              </a>
+              <div class="contact-item">
+                <span class="ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-11.5a7 7 0 1 0-14 0c0 5.4 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                </span>
+                <span><span class="lbl">Lokasi</span><br /><span class="val">Mataram, Indonesia</span></span>
+              </div>
+              <a class="contact-item" href="https://knoxweb.biz.id/" target="_blank" rel="noopener">
+                <span class="ic">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+                </span>
+                <span><span class="lbl">Portofolio</span><br /><span class="val">knoxweb.biz.id</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap footer-in">
+        <span>© 2026 M Farid Ikrom — Jasa Jaringan Mataram</span>
+        <span>
+          <a href="https://knoxweb.biz.id/">Portofolio</a> ·
+          <a href="https://knoxweb.biz.id/subnet-calculator/">Subnet Calculator</a> ·
+          <a href="https://knoxweb.biz.id/mikrotik-config-generator/">MikroTik Generator</a>
+        </span>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/6287892739547?text=Halo%20Farid%2C%20saya%20mau%20konsultasi%20soal%20jaringan." target="_blank" rel="noopener" aria-label="Chat WhatsApp dengan Farid">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+    </a>
+
+  </body>
+</html>

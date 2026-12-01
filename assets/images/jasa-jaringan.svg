@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" aria-label="Ilustrasi Jasa Jaringan Mataram">
+  <rect width="480" height="300" fill="#1B1F27"/>
+  <rect x="24" y="24" width="432" height="252" rx="16" fill="#12151B" stroke="rgba(255,255,255,0.14)"/>
+  <text x="48" y="66" font-family="monospace" font-size="15" fill="#9AA0AB">Jasa Jaringan · Mataram</text>
+  <text x="48" y="92" font-family="monospace" font-size="11" fill="#6B7280">MIKROTIK · WIFI · KOS / KANTOR / UMKM</text>
+  <g font-family="monospace" font-size="12">
+    <rect x="48" y="112" width="384" height="34" rx="8" fill="#232833" stroke="rgba(255,255,255,0.10)"/>
+    <text x="64" y="134" fill="#E8EAEE">Setup MikroTik</text>
+    <text x="330" y="134" fill="#C9CDD4">DHCP · NAT</text>
+    <rect x="48" y="156" width="384" height="34" rx="8" fill="#232833" stroke="rgba(255,255,255,0.10)"/>
+    <text x="64" y="178" fill="#E8EAEE">WiFi Kos / Kantor</text>
+    <text x="330" y="178" fill="#C9CDD4">Coverage</text>
+    <rect x="48" y="200" width="384" height="34" rx="8" fill="#232833" stroke="rgba(255,255,255,0.10)"/>
+    <text x="64" y="222" fill="#E8EAEE">Konsultasi WhatsApp</text>
+    <text x="330" y="222" fill="#C9CDD4">Gratis</text>
+  </g>
+  <g fill="#C9CDD4">
+    <rect x="48" y="250" width="150" height="6" rx="3" opacity="0.9"/>
+    <rect x="206" y="250" width="110" height="6" rx="3" opacity="0.55"/>
+    <rect x="324" y="250" width="100" height="6" rx="3" opacity="0.35"/>
+  </g>
+</svg>
