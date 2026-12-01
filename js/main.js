@@ -201,66 +201,71 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // 5. ANIMASI 2: INTERACTIVE NETWORK NODE CANVAS (HERO BACKGROUND)
+  // 5. ANIMASI 2: INTERACTIVE NETWORK NODE CANVAS (FULL-PAGE BACKGROUND)
   // --------------------------------------------------------------------------
   const canvas = document.getElementById('network-canvas');
   const heroSection = document.getElementById('beranda');
 
-  if (canvas && heroSection && !prefersReducedMotion) {
+  if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
     let width = 0;
     let height = 0;
     let nodes = [];
-    let heroVisible = true;
+    let pageVisible = !document.hidden;
     const pointer = { x: null, y: null, radius: 150 };
 
     const initNodes = () => {
-      width = canvas.width = heroSection.offsetWidth;
-      height = canvas.height = heroSection.offsetHeight;
-      const isMobile = window.innerWidth < 768;
-      const count = isMobile ? 16 : 42;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      // Jumlah node mengikuti luas viewport, dibatasi agar tetap ringan
+      const count = Math.min(70, Math.max(24, Math.floor((width * height) / 26000)));
       nodes = [];
       for (let i = 0; i < count; i++) {
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.42,
-          vy: (Math.random() - 0.5) * 0.42,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: (Math.random() - 0.5) * 0.38,
           r: Math.random() * 1.6 + 1.1
         });
       }
     };
 
     initNodes();
-    window.addEventListener('resize', initNodes, { passive: true });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initNodes, 150);
+    }, { passive: true });
 
     if (isFinePointer) {
-      heroSection.addEventListener('mousemove', (e) => {
-        const rect = heroSection.getBoundingClientRect();
-        pointer.x = e.clientX - rect.left;
-        pointer.y = e.clientY - rect.top;
+      window.addEventListener('mousemove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
       }, { passive: true });
 
-      heroSection.addEventListener('mouseleave', () => {
+      document.documentElement.addEventListener('mouseleave', () => {
+        pointer.x = null;
+        pointer.y = null;
+      });
+
+      window.addEventListener('blur', () => {
         pointer.x = null;
         pointer.y = null;
       });
     }
 
-    if ('IntersectionObserver' in window) {
-      const heroObs = new IntersectionObserver(
-        (entries) => { heroVisible = entries[0].isIntersecting; },
-        { threshold: 0.02 }
-      );
-      heroObs.observe(heroSection);
-    }
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+    });
 
     const drawNetwork = () => {
-      if (heroVisible && ctx) {
+      if (pageVisible && ctx) {
         ctx.clearRect(0, 0, width, height);
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         const rgb = isLight ? '35, 40, 51' : '201, 205, 212';
-        const maxDist = window.innerWidth < 768 ? 95 : 130;
+        const maxDist = window.innerWidth < 768 ? 100 : 135;
 
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
