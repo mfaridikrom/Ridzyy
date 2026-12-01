@@ -1066,10 +1066,10 @@ ul {
   width: 140px;
 }
 
-/* Grid 3 Kartu Karya */
+/* Grid Kartu Karya (2x2 untuk 4 proyek) */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 28px;
 }
 
