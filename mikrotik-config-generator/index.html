@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>MikroTik Config Generator — M Farid Ikrom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151B; --elev:#1B1F27; --elev2:#232833; --text:#E8EAEE; --muted:#9AA0AB; --muted2:#6B7280;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --silver1:#FFFFFF; --silver2:#C9CED6; --silver3:#8A919C;
+    --ok:#34D399; --warn:#FBBF24; --err:#F87171; --info:#93C5FD;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],select,input{font-family:inherit}
+  button,select,input[type="text"],input[type="number"]{min-height:44px}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(18,21,27,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fff,#9AA0AB);color:#12151B;display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.04em;flex-shrink:0}
+  .brand-text{line-height:1.2}
+  .brand-text strong{display:block;font-size:13.5px;letter-spacing:.02em}
+  .brand-text span{font-size:12px;color:var(--muted)}
+  .backlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--silver2);text-decoration:none;border:1px solid var(--line2);padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.03);min-height:40px}
+  .backlink:hover{background:rgba(255,255,255,.08);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+  /* Hero */
+  .hero{padding:18px 0 8px}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(42px,10vw,84px);line-height:.92;letter-spacing:.015em;margin:10px 0 6px;overflow-wrap:break-word}
+  h1 .grad{background:linear-gradient(100deg,#fff 10%,#C9CED6 45%,#7E8590 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:680px;margin:8px 0 0;font-size:15.5px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .pill{font-size:12px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--silver2);padding:7px 12px;border-radius:999px}
+  .pill a{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4)}
+  /* Presets */
+  .presets{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 20px}
+  .presets .plabel{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .preset-btn{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--silver2);font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+  .preset-btn:hover{background:rgba(255,255,255,.09);color:#fff}
+  /* Layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .form-col,.out-col{min-width:0}
+  @media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+  /* Cards */
+  .card{background:linear-gradient(180deg,rgba(35,40,51,.72),rgba(27,31,39,.78));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card + .card{margin-top:16px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .card h2{font-size:16px;margin:0 0 4px;letter-spacing:.01em}
+  .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .card-head .sub{margin-bottom:0}
+  .card-body{margin-top:16px}
+  label.flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .field-row{display:flex;gap:12px;flex-wrap:wrap}
+  .field{flex:1 1 180px;min-width:0;margin-bottom:14px}
+  .field.small{flex:0 1 130px}
+  .field.grow2{flex:2 1 220px}
+  input[type="text"],input[type="number"],select{width:100%;background:#0F1218;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 14px;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:rgba(255,255,255,.45);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+  input.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+  input.invalid{border-color:rgba(248,113,113,.6)}
+  .hint{font-size:12.5px;color:var(--muted2);margin-top:6px}
+  /* Toggle switch — the checkbox itself is rendered as the switch */
+  .switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex-shrink:0;padding:6px 0;min-height:44px}
+  .switch input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line2);cursor:pointer;margin:0;position:relative;transition:background .15s;flex-shrink:0;min-height:28px}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#C9CED6;transition:transform .15s,background .15s}
+  .switch input:checked{background:linear-gradient(135deg,#fff,#AEB5C0)}
+  .switch input:checked::after{transform:translateX(20px);background:#12151B}
+  .switch input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  /* Checkboxes (bridge ports, options) */
+  .checks{display:flex;gap:8px;flex-wrap:wrap}
+  .check{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;color:var(--silver2);cursor:pointer;min-height:44px}
+  .check input{width:17px;height:17px;accent-color:#E8EAEE;cursor:pointer;flex-shrink:0}
+  .check:has(input:checked){background:rgba(255,255,255,.09);color:#fff;border-color:var(--line2)}
+  /* Radio pills */
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radio{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--silver2);cursor:pointer;min-height:44px}
+  .radio input{width:17px;height:17px;accent-color:#E8EAEE;cursor:pointer;flex-shrink:0}
+  .radio:has(input:checked){background:rgba(255,255,255,.09);color:#fff;border-color:var(--line2)}
+  .hidden{display:none !important}
+  /* Queue rows */
+  .q-head,.q-row{display:grid;grid-template-columns:1.2fr 1.3fr .8fr .8fr 44px;gap:8px;align-items:center}
+  .q-head{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .q-row{margin-bottom:10px}
+  .q-row input{font-size:13.5px;padding:10px 11px}
+  @media(max-width:560px){
+    .q-head{display:none}
+    .q-row{grid-template-columns:1fr 1fr 44px;grid-template-areas:"name name del" "target target target" "up down del2"}
+    .q-row .qn{grid-area:name}.q-row .qt{grid-area:target}.q-row .qu{grid-area:up}.q-row .qd{grid-area:down}.q-row .qdel{grid-area:del}
+  }
+  .icon-btn{width:44px;height:44px;border-radius:11px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.08);color:#FCA5A5;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
+  .icon-btn:hover{background:rgba(248,113,113,.16)}
+  /* Buttons */
+  .btn{border:0;cursor:pointer;font-weight:800;font-size:14px;border-radius:12px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,#fff,#AEB5C0);color:#12151B}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .btn-sm{min-height:44px;padding:9px 15px;font-size:13px;border-radius:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  /* Errors / notes */
+  .error{display:none;margin-top:16px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#FECACA;padding:14px 16px;border-radius:12px;font-size:14px}
+  .error.show{display:block}
+  .error strong{display:block;margin-bottom:6px;color:#FCA5A5}
+  .error ul{margin:0;padding-left:18px}
+  .error li{margin:3px 0}
+  .note{margin-top:14px;background:rgba(147,197,253,.08);border:1px solid rgba(147,197,253,.25);color:#BFDBFE;padding:12px 14px;border-radius:12px;font-size:13.5px}
+  .warnbox{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);color:#FDE68A;padding:14px 16px;border-radius:12px;font-size:13.5px}
+  .warnbox strong{color:#FCD34D}
+  .warnbox ul{margin:8px 0 0;padding-left:18px}
+  .warnbox li{margin:4px 0}
+  /* Output */
+  .output-card{position:sticky;top:84px}
+  @media(max-width:920px){.output-card{position:static}}
+  .out-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .out-head h2{margin:0}
+  .linecount{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .codebox{background:#0B0E13;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:560px}
+  .codebox pre{margin:0;padding:18px;font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:1.65;color:#D6DAE1;white-space:pre}
+  .codebox .placeholder{color:var(--muted2);font-style:italic}
+  .toast{display:none;margin-top:12px;font-size:13.5px;font-weight:700;color:#6EE7B7}
+  .toast.show{display:block}
+  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted2);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--silver2);text-decoration:none;font-weight:600}
+  footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-text">
+        <strong>M Farid Ikrom</strong>
+        <span>Network Engineer</span>
+      </div>
+    </div>
+    <a class="backlink" href="https://knoxweb.biz.id/">&larr; Kembali ke Portofolio</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kicker">Tools Jaringan &middot; RouterOS</div>
+    <h1>MikroTik Config<br><span class="grad">Generator</span></h1>
+    <p>Isi form di bawah, lalu salin script RouterOS (.rsc) yang dihasilkan secara otomatis &mdash; lengkap dengan DHCP server, NAT, firewall dasar, dan Simple Queue. Semua proses berjalan di browser kamu, tidak ada data yang dikirim ke mana pun.</p>
+    <div class="hero-meta">
+      <span class="pill">RouterOS v6 &amp; v7</span>
+      <span class="pill">Live update saat form diubah</span>
+      <span class="pill">Butuh hitung subnet dulu? <a href="https://knoxweb.biz.id/subnet-calculator/">Buka Subnet Calculator</a></span>
+    </div>
+  </section>
+
+  <div class="presets" role="group" aria-label="Preset konfigurasi">
+    <span class="plabel">Preset 1-Klik:</span>
+    <button type="button" class="preset-btn" data-preset="kantor">Kantor Kecil</button>
+    <button type="button" class="preset-btn" data-preset="kos">Kos / WiFi Bersama</button>
+    <button type="button" class="preset-btn" data-preset="lab">Lab Sekolah</button>
+  </div>
+
+  <div class="layout">
+    <div class="form-col">
+
+      <!-- 1. SETUP DASAR -->
+      <section class="card" aria-labelledby="h-setup">
+        <h2 id="h-setup">1. Setup Dasar</h2>
+        <p class="sub">Identitas router, interface WAN/LAN, alamat IP gateway, dan DNS.</p>
+
+        <div class="field">
+          <label class="flabel" for="identity">Nama Identity Router</label>
+          <input type="text" id="identity" value="Router-Farid" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="flabel" for="wanIf">Interface WAN (Internet)</label>
+            <select id="wanIf">
+              <option selected>ether1</option><option>ether2</option><option>ether3</option>
+              <option>ether4</option><option>ether5</option><option>sfp1</option><option>wlan1</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="flabel">Mode WAN</label>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="wanMode" value="dhcp" checked> DHCP Client</label>
+              <label class="radio"><input type="radio" name="wanMode" value="static"> Static IP</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="wanStaticFields" class="hidden">
+          <div class="field-row">
+            <div class="field grow2">
+              <label class="flabel" for="wanIp">IP WAN</label>
+              <input type="text" class="mono" id="wanIp" value="192.168.1.2" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field small">
+              <label class="flabel" for="wanCidr">CIDR WAN</label>
+              <input type="number" class="mono" id="wanCidr" value="24" min="0" max="32">
+            </div>
+            <div class="field grow2">
+              <label class="flabel" for="wanGw">Gateway WAN</label>
+              <input type="text" class="mono" id="wanGw" value="192.168.1.1" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="flabel">Interface LAN</label>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="lanMode" value="bridge" checked> Bridge (gabung beberapa port)</label>
+            <label class="radio"><input type="radio" name="lanMode" value="single"> Satu interface saja</label>
+          </div>
+        </div>
+
+        <div id="bridgeFields">
+          <div class="field">
+            <label class="flabel" for="bridgeName">Nama Bridge</label>
+            <input type="text" class="mono" id="bridgeName" value="bridge-LAN" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <span class="flabel">Port Anggota Bridge</span>
+            <div class="checks" id="bridgePorts">
+              <label class="check"><input type="checkbox" value="ether2" checked> ether2</label>
+              <label class="check"><input type="checkbox" value="ether3" checked> ether3</label>
+              <label class="check"><input type="checkbox" value="ether4" checked> ether4</label>
+              <label class="check"><input type="checkbox" value="ether5" checked> ether5</label>
+            </div>
+            <p class="hint">Port WAN tidak ikut dimasukkan ke bridge.</p>
+          </div>
+        </div>
+
+        <div id="singleFields" class="hidden">
+          <div class="field">
+            <label class="flabel" for="lanIf">Interface LAN</label>
+            <select id="lanIf">
+              <option>ether1</option><option selected>ether2</option><option>ether3</option>
+              <option>ether4</option><option>ether5</option><option>wlan1</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field grow2">
+            <label class="flabel" for="lanIp">IP LAN Gateway</label>
+            <input type="text" class="mono" id="lanIp" value="192.168.88.1" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field small">
+            <label class="flabel" for="lanCidr">CIDR LAN</label>
+            <input type="number" class="mono" id="lanCidr" value="24" min="0" max="32">
+          </div>
+        </div>
+        <p class="hint" id="lanNetInfo" style="margin-top:-6px"></p>
+
+        <div class="field-row">
+          <div class="field grow2">
+            <label class="flabel" for="dnsServers">DNS Server (pisahkan dengan koma)</label>
+            <input type="text" class="mono" id="dnsServers" value="8.8.8.8,1.1.1.1" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <label class="check" style="margin-bottom:4px">
+          <input type="checkbox" id="dnsRemote" checked>
+          allow-remote-requests (router jadi DNS untuk client LAN)
+        </label>
+      </section>
+
+      <!-- 2. DHCP SERVER -->
+      <section class="card" aria-labelledby="h-dhcp">
+        <div class="card-head">
+          <div>
+            <h2 id="h-dhcp">2. DHCP Server</h2>
+            <p class="sub">Client LAN mendapat IP otomatis dari pool di bawah.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan DHCP Server">
+            <input type="checkbox" id="dhcpOn" checked>
+            
+          </label>
+        </div>
+        <div class="card-body" id="dhcpBody">
+          <div class="field-row">
+            <div class="field">
+              <label class="flabel" for="poolStart">Pool Mulai</label>
+              <input type="text" class="mono" id="poolStart" value="192.168.88.10" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="flabel" for="poolEnd">Pool Selesai</label>
+              <input type="text" class="mono" id="poolEnd" value="192.168.88.200" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field small">
+              <label class="flabel" for="leaseTime">Lease Time</label>
+              <input type="text" class="mono" id="leaseTime" value="1d" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <p class="hint">Pool terisi otomatis mengikuti subnet LAN (default .10&ndash;.200) selama belum kamu ubah manual. Network, gateway, dan DNS DHCP mengikuti IP LAN di Setup Dasar. Format lease time RouterOS: contoh <span class="mono">10m</span>, <span class="mono">12h</span>, <span class="mono">1d</span>.</p>
+        </div>
+      </section>
+
+      <!-- 3. NAT -->
+      <section class="card" aria-labelledby="h-nat">
+        <div class="card-head">
+          <div>
+            <h2 id="h-nat">3. NAT (Masquerade)</h2>
+            <p class="sub">Semua client LAN berbagi satu IP publik lewat interface WAN.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan NAT">
+            <input type="checkbox" id="natOn" checked>
+            
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. FIREWALL -->
+      <section class="card" aria-labelledby="h-fw">
+        <div class="card-head">
+          <div>
+            <h2 id="h-fw">4. Firewall Dasar</h2>
+            <p class="sub">Filter input &amp; forward dengan urutan aman: koneksi established/related diterima, invalid dibuang, akses dari LAN tetap dibuka, sisa trafik dari WAN ditolak.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan Firewall Dasar">
+            <input type="checkbox" id="fwOn" checked>
+            
+          </label>
+        </div>
+      </section>
+
+      <!-- 5. SIMPLE QUEUE -->
+      <section class="card" aria-labelledby="h-queue">
+        <div class="card-head">
+          <div>
+            <h2 id="h-queue">5. Simple Queue</h2>
+            <p class="sub">Batasi bandwidth per client atau per subnet. Max-limit ditulis sebagai upload/download &mdash; kolom pertama <strong>Upload</strong>, kolom kedua <strong>Download</strong>.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan Simple Queue">
+            <input type="checkbox" id="queueOn" checked>
+            
+          </label>
+        </div>
+        <div class="card-body" id="queueBody">
+          <div class="q-head" aria-hidden="true">
+            <span>Nama Queue</span><span>Target (IP / Subnet)</span><span>Upload</span><span>Download</span><span></span>
+          </div>
+          <div id="queueRows"></div>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="addQueue">+ Tambah Baris Queue</button>
+          </div>
+          <p class="hint">Format limit RouterOS: <span class="mono">512k</span>, <span class="mono">2M</span>, <span class="mono">10M</span>, <span class="mono">1G</span>. Target boleh IP tunggal (otomatis jadi /32) atau subnet, mis. <span class="mono">192.168.88.0/24</span>.</p>
+        </div>
+      </section>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+    </div>
+
+    <div class="out-col">
+      <section class="card output-card" aria-labelledby="h-out">
+        <div class="out-head">
+          <h2 id="h-out">Script RouterOS (.rsc)</h2>
+          <span class="linecount" id="lineCount">0 baris</span>
+        </div>
+        <div class="codebox"><pre id="codeOut"></pre></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyBtn">Salin Script</button>
+          <button type="button" class="btn btn-ghost" id="dlBtn">Unduh .rsc</button>
+        </div>
+        <p class="toast" id="toast">Script tersalin ke clipboard.</p>
+
+        <div class="warnbox" style="margin-top:20px">
+          <strong>Catatan keamanan sebelum paste ke router:</strong>
+          <ul>
+            <li>Jangan paste ke router produksi tanpa <strong>backup</strong> dulu: jalankan <span class="mono">/export file=backup</span> dan simpan file-nya di luar router.</li>
+            <li>Uji dulu di lab atau aktifkan <strong>Safe Mode</strong> di WinBox (Ctrl+X) supaya konfigurasi salah bisa rollback sendiri.</li>
+            <li>Periksa lagi <strong>urutan rule firewall</strong> setelah paste &mdash; rule dibaca dari atas ke bawah, dan pastikan akses dari LAN tidak terkunci.</li>
+            <li><strong>Ganti password admin default</strong> router kamu dan nonaktifkan user yang tidak dipakai. Generator ini sengaja tidak membuat password untukmu.</li>
+            <li>Sesuaikan nama interface (ether1, bridge, dll.) dengan perangkatmu bila berbeda.</li>
+          </ul>
+        </div>
+        <div class="note">Rencanakan pembagian subnet sebelum mengatur IP LAN? Pakai <a href="https://knoxweb.biz.id/subnet-calculator/" style="color:#fff;font-weight:700">Subnet &amp; VLSM Calculator</a> untuk menghitung network, broadcast, dan range host.</div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>&copy; M Farid Ikrom &mdash; Mahasiswa Ilmu Komputer, Universitas Bumigora, Mataram.</span>
+    <span><a href="https://knoxweb.biz.id/">knoxweb.biz.id</a> &middot; <a href="https://knoxweb.biz.id/subnet-calculator/">Subnet Calculator</a></span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- IP helpers ---------- */
+  function parseIp(s){
+    if(typeof s !== "string") return null;
+    var parts = s.trim().split(".");
+    if(parts.length !== 4) return null;
+    var n = 0;
+    for(var i=0;i<4;i++){
+      if(!/^\d{1,3}$/.test(parts[i])) return null;
+      var v = parseInt(parts[i],10);
+      if(v > 255) return null;
+      n = n*256 + v;
+    }
+    return n >>> 0;
+  }
+  function ipStr(n){
+    return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
+  }
+  function maskFromCidr(c){
+    return c === 0 ? 0 : (0xFFFFFFFF << (32-c)) >>> 0;
+  }
+  function validCidr(v){ return /^\d{1,2}$/.test(String(v).trim()) && +v >= 0 && +v <= 32; }
+  function validLimit(s){ return /^\d+(\.\d+)?\s*[kKmMgG]?$/.test(String(s).trim()); }
+  function validLease(s){ return /^(\d+[wdhms])+$/.test(String(s).trim()); }
+  function cleanName(s){ return String(s).replace(/["\\]/g,"").trim(); }
+
+  /* ---------- State ---------- */
+  var poolDirty = false;
+
+  function addQueueRow(name, target, up, down){
+    var row = document.createElement("div");
+    row.className = "q-row";
+    row.innerHTML =
+      '<input type="text" class="qn" placeholder="Nama" aria-label="Nama queue">' +
+      '<input type="text" class="qt mono" placeholder="192.168.88.10/32" aria-label="Target queue">' +
+      '<input type="text" class="qu mono" placeholder="Upload, mis. 5M" aria-label="Max-limit upload">' +
+      '<input type="text" class="qd mono" placeholder="Download, mis. 10M" aria-label="Max-limit download">' +
+      '<button type="button" class="icon-btn qdel" aria-label="Hapus baris queue">&times;</button>';
+    row.querySelector(".qn").value = name || "";
+    row.querySelector(".qt").value = target || "";
+    row.querySelector(".qu").value = up || "";
+    row.querySelector(".qd").value = down || "";
+    row.querySelector(".qdel").addEventListener("click", function(){
+      row.remove();
+      generate();
+    });
+    $("queueRows").appendChild(row);
+  }
+
+  /* ---------- Read form ---------- */
+  function readForm(){
+    var lanMode = document.querySelector('input[name="lanMode"]:checked').value;
+    var wanMode = document.querySelector('input[name="wanMode"]:checked').value;
+    var ports = [];
+    var cbs = $("bridgePorts").querySelectorAll("input[type=checkbox]");
+    for(var i=0;i<cbs.length;i++){ if(cbs[i].checked) ports.push(cbs[i].value); }
+    var queues = [];
+    var rows = $("queueRows").querySelectorAll(".q-row");
+    for(var j=0;j<rows.length;j++){
+      queues.push({
+        name: rows[j].querySelector(".qn").value,
+        target: rows[j].querySelector(".qt").value,
+        up: rows[j].querySelector(".qu").value,
+        down: rows[j].querySelector(".qd").value
+      });
+    }
+    return {
+      identity: $("identity").value,
+      wanIf: $("wanIf").value,
+      wanMode: wanMode,
+      wanIp: $("wanIp").value, wanCidr: $("wanCidr").value, wanGw: $("wanGw").value,
+      lanMode: lanMode,
+      bridgeName: $("bridgeName").value,
+      bridgePorts: ports,
+      lanIf: $("lanIf").value,
+      lanIp: $("lanIp").value, lanCidr: $("lanCidr").value,
+      dns: $("dnsServers").value,
+      dnsRemote: $("dnsRemote").checked,
+      dhcpOn: $("dhcpOn").checked,
+      poolStart: $("poolStart").value, poolEnd: $("poolEnd").value, lease: $("leaseTime").value,
+      natOn: $("natOn").checked,
+      fwOn: $("fwOn").checked,
+      queueOn: $("queueOn").checked,
+      queues: queues
+    };
+  }
+
+  function lanInterface(f){
+    return f.lanMode === "bridge" ? cleanName(f.bridgeName) : f.lanIf;
+  }
+
+  /* ---------- Validation ---------- */
+  function validate(f){
+    var errs = [];
+    function bad(id, on){ var el = $(id); if(el) el.classList.toggle("invalid", !!on); }
+
+    if(!cleanName(f.identity)) errs.push("Nama identity router tidak boleh kosong.");
+    bad("identity", !cleanName(f.identity));
+
+    var lanN = parseIp(f.lanIp), lanCok = validCidr(f.lanCidr);
+    if(lanN === null) errs.push("IP LAN gateway tidak valid. Contoh format yang benar: 192.168.88.1");
+    if(!lanCok) errs.push("CIDR LAN harus berupa angka 0\u201332, misalnya 24.");
+    bad("lanIp", lanN === null); bad("lanCidr", !lanCok);
+
+    var net = null, bcast = null, cidr = lanCok ? +f.lanCidr : 24;
+    if(lanN !== null && lanCok){
+      var m = maskFromCidr(cidr);
+      net = (lanN & m) >>> 0;
+      bcast = (net | (~m >>> 0)) >>> 0;
+      if(cidr <= 30 && (lanN === net || lanN === bcast))
+        errs.push("IP LAN gateway adalah alamat network/broadcast subnet \u2014 pakai alamat host di antaranya.");
+    }
+
+    if(f.lanMode === "bridge"){
+      if(!cleanName(f.bridgeName)) errs.push("Nama bridge tidak boleh kosong.");
+      bad("bridgeName", !cleanName(f.bridgeName));
+      if(f.bridgePorts.length === 0) errs.push("Pilih minimal satu port anggota bridge LAN.");
+      if(f.bridgePorts.indexOf(f.wanIf) >= 0) errs.push("Port WAN (" + f.wanIf + ") tidak boleh ikut jadi anggota bridge LAN.");
+    } else {
+      if(f.lanIf === f.wanIf) errs.push("Interface LAN tidak boleh sama dengan interface WAN (" + f.wanIf + ").");
+    }
+
+    if(f.wanMode === "static"){
+      if(parseIp(f.wanIp) === null) errs.push("IP WAN statis tidak valid. Contoh: 192.168.1.2");
+      if(!validCidr(f.wanCidr)) errs.push("CIDR WAN harus berupa angka 0\u201332.");
+      if(parseIp(f.wanGw) === null) errs.push("Gateway WAN tidak valid. Contoh: 192.168.1.1");
+      bad("wanIp", parseIp(f.wanIp) === null);
+      bad("wanCidr", !validCidr(f.wanCidr));
+      bad("wanGw", parseIp(f.wanGw) === null);
+    } else { bad("wanIp", false); bad("wanCidr", false); bad("wanGw", false); }
+
+    var dnsList = f.dns.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    var dnsOk = dnsList.length > 0 && dnsList.every(function(s){ return parseIp(s) !== null; });
+    if(!dnsOk) errs.push("DNS server tidak valid. Isi satu atau beberapa IP, pisahkan dengan koma. Contoh: 8.8.8.8,1.1.1.1");
+    bad("dnsServers", !dnsOk);
+
+    if(f.dhcpOn){
+      var ps = parseIp(f.poolStart), pe = parseIp(f.poolEnd);
+      if(ps === null) errs.push("IP awal pool DHCP tidak valid.");
+      if(pe === null) errs.push("IP akhir pool DHCP tidak valid.");
+      bad("poolStart", ps === null); bad("poolEnd", pe === null);
+      if(ps !== null && pe !== null){
+        if(ps > pe) errs.push("Pool DHCP terbalik: IP awal harus lebih kecil dari IP akhir.");
+        if(net !== null && (ps < net || pe > bcast))
+          errs.push("Range pool DHCP harus berada di dalam subnet LAN (" + ipStr(net) + "/" + cidr + ").");
+        if(lanN !== null && ps <= lanN && lanN <= pe)
+          errs.push("Range pool DHCP menabrak IP gateway LAN (" + ipStr(lanN) + "). Geser pool agar tidak mencakup alamat gateway.");
+      }
+      if(!validLease(f.lease)) errs.push("Lease time tidak valid. Gunakan format RouterOS, contoh: 10m, 12h, atau 1d.");
+      bad("leaseTime", !validLease(f.lease));
+    } else { bad("poolStart", false); bad("poolEnd", false); bad("leaseTime", false); }
+
+    if(f.queueOn){
+      if(f.queues.length === 0) errs.push("Simple Queue aktif tapi belum ada baris. Tambah baris atau matikan toggle-nya.");
+      f.queues.forEach(function(q, i){
+        var label = "Queue baris " + (i+1);
+        if(!cleanName(q.name)) errs.push(label + ": nama queue tidak boleh kosong.");
+        var t = q.target.trim();
+        var tParts = t.split("/");
+        var tIp = parseIp(tParts[0]);
+        var tOk = tIp !== null && (tParts.length === 1 || (tParts.length === 2 && validCidr(tParts[1])));
+        if(!tOk) errs.push(label + ": target tidak valid. Contoh: 192.168.88.10 atau 192.168.88.0/24.");
+        if(!validLimit(q.up)) errs.push(label + ": limit upload tidak valid. Contoh: 512k, 5M, 10M.");
+        if(!validLimit(q.down)) errs.push(label + ": limit download tidak valid. Contoh: 512k, 5M, 10M.");
+      });
+    }
+    return errs;
+  }
+
+  /* ---------- Script generation ---------- */
+  function buildScript(f){
+    var lanN = parseIp(f.lanIp), cidr = +f.lanCidr;
+    var m = maskFromCidr(cidr);
+    var net = (lanN & m) >>> 0;
+    var lanIfName = lanInterface(f);
+    var dnsList = f.dns.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    var L = [];
+    L.push("# ============================================================");
+    L.push("#  MikroTik Config Generator - knoxweb.biz.id");
+    L.push("#  Script RouterOS (.rsc) untuk: " + cleanName(f.identity));
+    L.push("# ============================================================");
+    L.push("#  PERINGATAN - baca dulu sebelum paste ke router:");
+    L.push("#  1. Backup konfigurasi lama: /export file=backup-sebelum");
+    L.push("#  2. Uji di lab, atau aktifkan Safe Mode di WinBox (Ctrl+X)");
+    L.push("#     supaya konfigurasi yang salah bisa rollback sendiri.");
+    L.push("#  3. Sesuaikan nama interface (WAN/LAN) dengan routermu.");
+    L.push("#  4. Ganti password admin default setelah konfigurasi selesai.");
+    L.push("# ============================================================");
+    L.push("");
+    L.push("# === 1. IDENTITY ROUTER ===");
+    L.push('/system identity set name="' + cleanName(f.identity) + '"');
+    L.push("");
+    if(f.lanMode === "bridge"){
+      L.push("# === 2. BRIDGE LAN ===");
+      L.push("/interface bridge add name=" + lanIfName);
+      f.bridgePorts.forEach(function(p){
+        L.push("/interface bridge port add bridge=" + lanIfName + " interface=" + p);
+      });
+      L.push("");
+    }
+    L.push("# === " + (f.lanMode === "bridge" ? "3" : "2") + ". ALAMAT IP ===");
+    L.push('/ip address add address=' + ipStr(lanN) + "/" + cidr + " interface=" + lanIfName + ' comment="LAN Gateway"');
+    if(f.wanMode === "static"){
+      L.push("/ip address add address=" + ipStr(parseIp(f.wanIp)) + "/" + (+f.wanCidr) + " interface=" + f.wanIf + ' comment="WAN Static"');
+    }
+    L.push("");
+    var sec = f.lanMode === "bridge" ? 4 : 3;
+    L.push("# === " + sec + ". KONEKSI WAN ===");
+    if(f.wanMode === "dhcp"){
+      L.push("/ip dhcp-client add interface=" + f.wanIf + " disabled=no");
+    } else {
+      L.push("/ip route add gateway=" + ipStr(parseIp(f.wanGw)) + ' comment="Default route WAN"');
+    }
+    L.push("");
+    sec++;
+    L.push("# === " + sec + ". DNS ===");
+    L.push("/ip dns set servers=" + dnsList.join(",") + " allow-remote-requests=" + (f.dnsRemote ? "yes" : "no"));
+    L.push("");
+    if(f.dhcpOn){
+      sec++;
+      L.push("# === " + sec + ". DHCP SERVER ===");
+      L.push("/ip pool add name=pool-LAN ranges=" + ipStr(parseIp(f.poolStart)) + "-" + ipStr(parseIp(f.poolEnd)));
+      L.push("/ip dhcp-server add name=dhcp-LAN interface=" + lanIfName + " address-pool=pool-LAN lease-time=" + f.lease.trim() + " disabled=no");
+      var dhcpDns = f.dnsRemote ? ipStr(lanN) : dnsList.join(",");
+      L.push("/ip dhcp-server network add address=" + ipStr(net) + "/" + cidr + " gateway=" + ipStr(lanN) + " dns-server=" + dhcpDns);
+      L.push("");
+    }
+    if(f.natOn){
+      sec++;
+      L.push("# === " + sec + ". NAT ===");
+      L.push('/ip firewall nat add chain=srcnat out-interface=' + f.wanIf + ' action=masquerade comment="NAT Internet"');
+      L.push("");
+    }
+    if(f.fwOn){
+      sec++;
+      L.push("# === " + sec + ". FIREWALL DASAR ===");
+      L.push("# -- Chain input (trafik menuju router) --");
+      L.push('/ip firewall filter add chain=input connection-state=established,related action=accept comment="Accept established/related"');
+      L.push('/ip firewall filter add chain=input connection-state=invalid action=drop comment="Drop invalid"');
+      L.push("/ip firewall filter add chain=input in-interface=" + lanIfName + ' action=accept comment="Accept dari LAN"');
+      L.push("/ip firewall filter add chain=input in-interface=" + f.wanIf + ' action=drop comment="Drop sisa input dari WAN"');
+      L.push("# -- Chain forward (trafik melewati router) --");
+      L.push('/ip firewall filter add chain=forward connection-state=established,related action=accept comment="Accept established/related"');
+      L.push('/ip firewall filter add chain=forward connection-state=invalid action=drop comment="Drop invalid"');
+      L.push("/ip firewall filter add chain=forward in-interface=" + lanIfName + " out-interface=" + f.wanIf + ' action=accept comment="LAN ke Internet"');
+      L.push('/ip firewall filter add chain=forward action=drop comment="Drop sisa forward"');
+      L.push("");
+    }
+    if(f.queueOn && f.queues.length){
+      sec++;
+      L.push("# === " + sec + ". SIMPLE QUEUE (max-limit = upload/download) ===");
+      f.queues.forEach(function(q){
+        var t = q.target.trim();
+        if(t.indexOf("/") < 0) t += "/32";
+        L.push('/queue simple add name="' + cleanName(q.name) + '" target=' + t + " max-limit=" + q.up.trim().replace(/\s+/g,"") + "/" + q.down.trim().replace(/\s+/g,""));
+      });
+      L.push("");
+    }
+    L.push("# === SELESAI ===");
+    return L.join("\n");
+  }
+
+  /* ---------- Render ---------- */
+  var currentScript = "";
+  function generate(){
+    var f = readForm();
+
+    /* Info subnet LAN */
+    var lanN = parseIp(f.lanIp);
+    if(lanN !== null && validCidr(f.lanCidr)){
+      var cidr = +f.lanCidr, m = maskFromCidr(cidr);
+      var net = (lanN & m) >>> 0, bcast = (net | (~m >>> 0)) >>> 0;
+      $("lanNetInfo").textContent = "Subnet LAN: " + ipStr(net) + "/" + cidr + " \u00B7 broadcast " + ipStr(bcast);
+      /* Pool otomatis mengikuti subnet selama belum diedit manual */
+      if(f.dhcpOn && !poolDirty){
+        var ps = (net + 10) >>> 0, pe = (net + 200) >>> 0;
+        if(pe > bcast) pe = bcast > net ? bcast - 1 : net;
+        if(ps < bcast){ $("poolStart").value = ipStr(ps); $("poolEnd").value = ipStr(pe); f.poolStart = ipStr(ps); f.poolEnd = ipStr(pe); }
+      }
+    } else {
+      $("lanNetInfo").textContent = "";
+    }
+
+    var errs = validate(f);
+    var box = $("errorBox");
+    if(errs.length){
+      box.innerHTML = "<strong>Periksa lagi input berikut:</strong><ul>" +
+        errs.map(function(e){ return "<li>" + e + "</li>"; }).join("") + "</ul>";
+      box.classList.add("show");
+      currentScript = "";
+      $("codeOut").innerHTML = '<span class="placeholder"># Script belum dibuat \u2014 perbaiki dulu input yang ditandai merah di form.</span>';
+      $("lineCount").textContent = "0 baris";
+      $("copyBtn").disabled = true;
+      $("dlBtn").disabled = true;
+      return;
+    }
+    box.classList.remove("show");
+    box.innerHTML = "";
+    currentScript = buildScript(f);
+    $("codeOut").textContent = currentScript;
+    $("lineCount").textContent = currentScript.split("\n").length + " baris";
+    $("copyBtn").disabled = false;
+    $("dlBtn").disabled = false;
+  }
+
+  /* ---------- Visibility of conditional blocks ---------- */
+  function syncVisibility(){
+    var wanMode = document.querySelector('input[name="wanMode"]:checked').value;
+    var lanMode = document.querySelector('input[name="lanMode"]:checked').value;
+    $("wanStaticFields").classList.toggle("hidden", wanMode !== "static");
+    $("bridgeFields").classList.toggle("hidden", lanMode !== "bridge");
+    $("singleFields").classList.toggle("hidden", lanMode !== "single");
+    $("dhcpBody").classList.toggle("hidden", !$("dhcpOn").checked);
+    $("queueBody").classList.toggle("hidden", !$("queueOn").checked);
+  }
+
+  /* ---------- Presets ---------- */
+  var presets = {
+    kantor: {
+      identity: "Router-Kantor", wanIf: "ether1", wanMode: "dhcp",
+      lanMode: "bridge", bridgeName: "bridge-LAN", ports: ["ether2","ether3","ether4","ether5"],
+      lanIp: "192.168.10.1", lanCidr: "24", dns: "8.8.8.8,1.1.1.1", dnsRemote: true,
+      dhcpOn: true, poolStart: "192.168.10.10", poolEnd: "192.168.10.100", lease: "1d",
+      natOn: true, fwOn: true, queueOn: true,
+      queues: [
+        { name: "Server-Kantor", target: "192.168.10.10", up: "10M", down: "20M" },
+        { name: "Staf", target: "192.168.10.0/24", up: "5M", down: "10M" }
+      ]
+    },
+    kos: {
+      identity: "Router-Kos", wanIf: "ether1", wanMode: "dhcp",
+      lanMode: "bridge", bridgeName: "bridge-LAN", ports: ["ether2","ether3","ether4","ether5"],
+      lanIp: "192.168.20.1", lanCidr: "24", dns: "1.1.1.1,8.8.8.8", dnsRemote: true,
+      dhcpOn: true, poolStart: "192.168.20.10", poolEnd: "192.168.20.200", lease: "12h",
+      natOn: true, fwOn: true, queueOn: true,
+      queues: [
+        { name: "Penghuni-Kos", target: "192.168.20.0/24", up: "2M", down: "5M" }
+      ]
+    },
+    lab: {
+      identity: "Router-Lab-Sekolah", wanIf: "ether1", wanMode: "static",
+      wanIp: "192.168.1.2", wanCidr: "24", wanGw: "192.168.1.1",
+      lanMode: "bridge", bridgeName: "bridge-LAN", ports: ["ether2","ether3","ether4","ether5"],
+      lanIp: "10.10.10.1", lanCidr: "24", dns: "8.8.8.8,8.8.4.4", dnsRemote: true,
+      dhcpOn: true, poolStart: "10.10.10.10", poolEnd: "10.10.10.200", lease: "10h",
+      natOn: true, fwOn: true, queueOn: true,
+      queues: [
+        { name: "PC-Guru", target: "10.10.10.5", up: "5M", down: "10M" },
+        { name: "Lab-Komputer", target: "10.10.10.0/24", up: "10M", down: "20M" }
+      ]
+    }
+  };
+
+  function applyPreset(p){
+    $("identity").value = p.identity;
+    $("wanIf").value = p.wanIf;
+    document.querySelector('input[name="wanMode"][value="' + p.wanMode + '"]').checked = true;
+    if(p.wanMode === "static"){
+      $("wanIp").value = p.wanIp; $("wanCidr").value = p.wanCidr; $("wanGw").value = p.wanGw;
+    }
+    document.querySelector('input[name="lanMode"][value="' + p.lanMode + '"]').checked = true;
+    $("bridgeName").value = p.bridgeName;
+    var cbs = $("bridgePorts").querySelectorAll("input[type=checkbox]");
+    for(var i=0;i<cbs.length;i++){ cbs[i].checked = p.ports.indexOf(cbs[i].value) >= 0; }
+    $("lanIp").value = p.lanIp; $("lanCidr").value = p.lanCidr;
+    $("dnsServers").value = p.dns; $("dnsRemote").checked = p.dnsRemote;
+    $("dhcpOn").checked = p.dhcpOn;
+    $("poolStart").value = p.poolStart; $("poolEnd").value = p.poolEnd; $("leaseTime").value = p.lease;
+    poolDirty = true; /* pool preset dianggap diset manual agar tidak ditimpa auto-pool */
+    $("natOn").checked = p.natOn; $("fwOn").checked = p.fwOn; $("queueOn").checked = p.queueOn;
+    $("queueRows").innerHTML = "";
+    p.queues.forEach(function(q){ addQueueRow(q.name, q.target, q.up, q.down); });
+    syncVisibility();
+    generate();
+  }
+
+  /* ---------- Copy & download ---------- */
+  $("copyBtn").addEventListener("click", function(){
+    if(!currentScript) return;
+    function done(){
+      var t = $("toast");
+      t.classList.add("show");
+      setTimeout(function(){ t.classList.remove("show"); }, 2600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentScript).then(done, function(){ fallback(); done(); });
+    } else { fallback(); done(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = currentScript;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("dlBtn").addEventListener("click", function(){
+    if(!currentScript) return;
+    var name = cleanName($("identity").value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "mikrotik-config";
+    var blob = new Blob([currentScript], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name + ".rsc";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  });
+
+  /* ---------- Events ---------- */
+  document.querySelector(".form-col").addEventListener("input", function(e){
+    if(e.target === $("poolStart") || e.target === $("poolEnd")) poolDirty = true;
+    if(e.target === $("lanIp") || e.target === $("lanCidr")) { /* pool auto ikut subnet lagi hanya bila belum pernah diedit */ }
+    generate();
+  });
+  document.querySelector(".form-col").addEventListener("change", function(){
+    syncVisibility();
+    generate();
+  });
+  $("addQueue").addEventListener("click", function(){
+    var lanN = parseIp($("lanIp").value);
+    addQueueRow("", lanN !== null ? ipStr(lanN).replace(/\.\d+$/, ".10") : "", "5M", "10M");
+    generate();
+  });
+  var pbtns = document.querySelectorAll(".preset-btn");
+  for(var i=0;i<pbtns.length;i++){
+    pbtns[i].addEventListener("click", function(){ applyPreset(presets[this.getAttribute("data-preset")]); });
+  }
+
+  /* ---------- Init ---------- */
+  addQueueRow("Limit-Client", "192.168.88.10", "5M", "10M");
+  syncVisibility();
+  generate();
+})();
+</script>
+</body>
+</html>
