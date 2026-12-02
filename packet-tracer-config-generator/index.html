@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Cisco Packet Tracer Config Generator — M Farid Ikrom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151B; --elev:#1B1F27; --elev2:#232833; --text:#E8EAEE; --muted:#9AA0AB; --muted2:#6B7280;
+    --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+    --silver1:#FFFFFF; --silver2:#C9CED6; --silver3:#8A919C;
+    --ok:#34D399; --warn:#FBBF24; --err:#F87171; --info:#93C5FD;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button,[role="button"],select,input{font-family:inherit}
+  button,select,input[type="text"],input[type="number"]{min-height:44px}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(18,21,27,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#fff,#9AA0AB);color:#12151B;display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:.04em;flex-shrink:0}
+  .brand-text{line-height:1.2}
+  .brand-text strong{display:block;font-size:13.5px;letter-spacing:.02em}
+  .brand-text span{font-size:12px;color:var(--muted)}
+  .backlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--silver2);text-decoration:none;border:1px solid var(--line2);padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.03);min-height:40px}
+  .backlink:hover{background:rgba(255,255,255,.08);color:#fff}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+  /* Hero */
+  .hero{padding:18px 0 8px}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(42px,10vw,84px);line-height:.92;letter-spacing:.015em;margin:10px 0 6px;overflow-wrap:break-word}
+  h1 .grad{background:linear-gradient(100deg,#fff 10%,#C9CED6 45%,#7E8590 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:680px;margin:8px 0 0;font-size:15.5px}
+  .hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .pill{font-size:12px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--silver2);padding:7px 12px;border-radius:999px}
+  .pill a{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4)}
+  /* Presets */
+  .presets{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 20px}
+  .presets .plabel{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .preset-btn{border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--silver2);font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+  .preset-btn:hover{background:rgba(255,255,255,.09);color:#fff}
+  /* Layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .form-col,.out-col{min-width:0}
+  @media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr)}}
+  /* Cards */
+  .card{background:linear-gradient(180deg,rgba(35,40,51,.72),rgba(27,31,39,.78));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card + .card{margin-top:16px}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .card h2{font-size:16px;margin:0 0 4px;letter-spacing:.01em}
+  .card .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .card-head .sub{margin-bottom:0}
+  .card-body{margin-top:16px}
+  label.flabel{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .field-row{display:flex;gap:12px;flex-wrap:wrap}
+  .field{flex:1 1 180px;min-width:0;margin-bottom:14px}
+  .field.small{flex:0 1 130px}
+  .field.grow2{flex:2 1 220px}
+  input[type="text"],input[type="number"],input[type="password"],select{width:100%;background:#0F1218;border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:11px 14px;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:rgba(255,255,255,.45);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+  input.mono{font-family:"JetBrains Mono",monospace;font-size:14px}
+  input.invalid{border-color:rgba(248,113,113,.6)}
+  .hint{font-size:12.5px;color:var(--muted2);margin-top:6px}
+  /* Toggle switch — the checkbox itself is rendered as the switch */
+  .switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;flex-shrink:0;padding:6px 0;min-height:44px}
+  .switch input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line2);cursor:pointer;margin:0;position:relative;transition:background .15s;flex-shrink:0;min-height:28px}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#C9CDD6;transition:transform .15s,background .15s}
+  .switch input:checked{background:linear-gradient(135deg,#fff,#AEB5C0)}
+  .switch input:checked::after{transform:translateX(20px);background:#12151B}
+  .switch input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  /* Checkboxes (options) */
+  .checks{display:flex;gap:8px;flex-wrap:wrap}
+  .check{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 13px;font-size:13.5px;font-weight:600;color:var(--silver2);cursor:pointer;min-height:44px}
+  .check input{width:17px;height:17px;accent-color:#E8EAEE;cursor:pointer;flex-shrink:0}
+  .check:has(input:checked){background:rgba(255,255,255,.09);color:#fff;border-color:var(--line2)}
+  /* Radio pills */
+  .radios{display:flex;gap:8px;flex-wrap:wrap}
+  .radio{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--silver2);cursor:pointer;min-height:44px}
+  .radio input{width:17px;height:17px;accent-color:#E8EAEE;cursor:pointer;flex-shrink:0}
+  .radio:has(input:checked){background:rgba(255,255,255,.09);color:#fff;border-color:var(--line2)}
+  .hidden{display:none !important}
+  /* VLAN rows */
+  .v-head,.v-row{display:grid;grid-template-columns:.55fr 1fr 1.3fr 44px;gap:8px;align-items:center}
+  .v-head{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .v-row{margin-bottom:10px}
+  .v-row input{font-size:13.5px;padding:10px 11px}
+  .v-table.l3 .v-head,.v-table.l3 .v-row{grid-template-columns:.5fr .8fr 1.1fr .95fr .5fr 44px}
+  @media(max-width:560px){
+    .v-head{display:none}
+    .v-row{grid-template-columns:1fr 1fr 44px;grid-template-areas:"id name del" "ports ports ports"}
+    .v-row .vid{grid-area:id}.v-row .vname{grid-area:name}.v-row .vports{grid-area:ports}.v-row .vdel{grid-area:del}
+    .v-table.l3 .v-row{grid-template-columns:1fr 1fr 44px;grid-template-areas:"id name del" "ports ports ports" "svi cidr cidr"}
+    .v-table.l3 .v-row .vsvi{grid-area:svi}.v-table.l3 .v-row .vcidr{grid-area:cidr}
+  }
+  .icon-btn{width:44px;height:44px;border-radius:11px;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.08);color:#FCA5A5;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0}
+  .icon-btn:hover{background:rgba(248,113,113,.16)}
+  /* Buttons */
+  .btn{border:0;cursor:pointer;font-weight:800;font-size:14px;border-radius:12px;padding:12px 20px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,#fff,#AEB5C0);color:#12151B}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--line2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.09)}
+  .btn-sm{min-height:44px;padding:9px 15px;font-size:13px;border-radius:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  /* Errors / notes */
+  .error{display:none;margin-top:16px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);color:#FECACA;padding:14px 16px;border-radius:12px;font-size:14px}
+  .error.show{display:block}
+  .error strong{display:block;margin-bottom:6px;color:#FCA5A5}
+  .error ul{margin:0;padding-left:18px}
+  .error li{margin:3px 0}
+  .note{margin-top:14px;background:rgba(147,197,253,.08);border:1px solid rgba(147,197,253,.25);color:#BFDBFE;padding:12px 14px;border-radius:12px;font-size:13.5px}
+  .warnbox{background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.28);color:#FDE68A;padding:14px 16px;border-radius:12px;font-size:13.5px}
+  .warnbox strong{color:#FCD34D}
+  .warnbox ul{margin:8px 0 0;padding-left:18px}
+  .warnbox li{margin:4px 0}
+  .steps{margin:0;padding-left:20px;font-size:14px;color:var(--silver2)}
+  .steps li{margin:7px 0}
+  .steps .mono{color:#fff}
+  /* Output */
+  .output-card{position:sticky;top:84px}
+  @media(max-width:920px){.output-card{position:static}}
+  .out-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .out-head h2{margin:0}
+  .linecount{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .codebox{background:#0B0E13;border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:560px}
+  .codebox pre{margin:0;padding:18px;font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:1.65;color:#D6DAE1;white-space:pre}
+  .codebox .placeholder{color:var(--muted2);font-style:italic}
+  .toast{display:none;margin-top:12px;font-size:13.5px;font-weight:700;color:#6EE7B7}
+  .toast.show{display:block}
+  footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted2);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--silver2);text-decoration:none;font-weight:600}
+  footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-text">
+        <strong>M Farid Ikrom</strong>
+        <span>Network Engineer</span>
+      </div>
+    </div>
+    <a class="backlink" href="https://knoxweb.biz.id/">&larr; Kembali ke Portofolio</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="kicker">Tools Jaringan &middot; Cisco IOS</div>
+    <h1>Cisco Packet Tracer<br><span class="grad">Config Generator</span></h1>
+    <p>Isi form di bawah, lalu salin konfigurasi Cisco IOS yang dihasilkan secara otomatis &mdash; router, switch Layer 2/Layer 3, VLAN, DHCP, NAT, OSPF, dan SSH — siap paste ke tab CLI di Cisco Packet Tracer. Semua proses berjalan di browser kamu, tidak ada data yang dikirim ke mana pun.</p>
+    <div class="hero-meta">
+      <span class="pill">Cisco IOS &middot; Packet Tracer</span>
+      <span class="pill">Live update saat form diubah</span>
+      <span class="pill">Butuh hitung subnet dulu? <a href="https://knoxweb.biz.id/subnet-calculator/">Buka Subnet Calculator</a></span>
+    </div>
+  </section>
+
+  <div class="presets" role="group" aria-label="Preset konfigurasi">
+    <span class="plabel">Preset 1-Klik:</span>
+    <button type="button" class="preset-btn" data-preset="lab">Lab Sekolah</button>
+    <button type="button" class="preset-btn" data-preset="kantor">Kantor Kecil</button>
+    <button type="button" class="preset-btn" data-preset="kampus">Kampus Mini</button>
+  </div>
+
+  <div class="layout">
+    <div class="form-col">
+
+      <!-- 1. JENIS PERANGKAT -->
+      <section class="card" aria-labelledby="h-device">
+        <h2 id="h-device">1. Jenis Perangkat</h2>
+        <p class="sub">Pilih perangkat yang mau dikonfigurasi. Form di bawah menyesuaikan dengan pilihan ini.</p>
+        <div class="radios" role="radiogroup" aria-label="Jenis perangkat">
+          <label class="radio"><input type="radio" name="deviceType" value="router" checked> Router</label>
+          <label class="radio"><input type="radio" name="deviceType" value="switch-l2"> Switch Layer 2</label>
+          <label class="radio"><input type="radio" name="deviceType" value="switch-l3"> Switch Layer 3</label>
+        </div>
+        <p class="hint">Router: cocok untuk Cisco 2911 / 4321. Switch Layer 2: Cisco 2960. Switch Layer 3: Cisco 3560 / 3650 (mendukung <span class="mono">ip routing</span> dan SVI per VLAN).</p>
+      </section>
+
+      <!-- 2. SETUP DASAR -->
+      <section class="card" aria-labelledby="h-setup">
+        <h2 id="h-setup">2. Setup Dasar &amp; Keamanan</h2>
+        <p class="sub">Hostname, password, dan akses SSH. Password di sini hanya contoh untuk lab — jangan pakai password asli.</p>
+
+        <div class="field-row">
+          <div class="field grow2">
+            <label class="flabel" for="hostname">Hostname</label>
+            <input type="text" id="hostname" value="Router-Lab" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field grow2">
+            <label class="flabel" for="domainName">Domain Name (untuk SSH)</label>
+            <input type="text" class="mono" id="domainName" value="lab.local" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="flabel" for="enableSecret">Enable Secret Password</label>
+            <input type="password" class="mono" id="enableSecret" value="cisco123" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label class="flabel" for="consolePass">Console Password</label>
+            <input type="password" class="mono" id="consolePass" value="cisco123" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label class="flabel" for="vtyPass">VTY / SSH Password (user admin)</label>
+            <input type="password" class="mono" id="vtyPass" value="cisco123" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">Opsi Dasar</span>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="optNoLookup" checked> no ip domain-lookup</label>
+            <label class="check"><input type="checkbox" id="optEncrypt" checked> service password-encryption</label>
+            <label class="check"><input type="checkbox" id="optBanner" checked> Banner MOTD</label>
+          </div>
+        </div>
+
+        <div class="field" id="bannerField">
+          <label class="flabel" for="bannerText">Teks Banner MOTD</label>
+          <input type="text" id="bannerText" value="Selamat datang di Lab Jaringan - akses terbatas untuk praktikum" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <span class="flabel">Akses Jarak Jauh</span>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="sshOn" checked> Aktifkan SSH (ip domain-name + crypto key rsa 1024 + transport input ssh)</label>
+          </div>
+          <p class="hint">SSH butuh domain-name dan kunci RSA. Di Packet Tracer, perintah <span class="mono">crypto key generate rsa</span> perlu dijawab modulusnya saat paste (generator sudah menulis <span class="mono">1024</span> di perintahnya).</p>
+        </div>
+      </section>
+
+      <!-- 3. ROUTER -->
+      <section class="card" id="routerCard" aria-labelledby="h-router">
+        <h2 id="h-router">3. Router — Interface, DHCP, NAT &amp; Routing</h2>
+        <p class="sub">Alamat IP LAN/WAN, DHCP pool untuk client, NAT PAT, dan pilihan routing statis atau OSPF.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="flabel" for="lanIf">Interface LAN</label>
+            <select id="lanIf">
+              <option selected>GigabitEthernet0/0</option><option>GigabitEthernet0/1</option><option>GigabitEthernet0/2</option><option>FastEthernet0/0</option>
+            </select>
+          </div>
+          <div class="field grow2">
+            <label class="flabel" for="lanIp">IP LAN (Gateway)</label>
+            <input type="text" class="mono" id="lanIp" value="192.168.10.1" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field small">
+            <label class="flabel" for="lanCidr">CIDR LAN</label>
+            <input type="number" class="mono" id="lanCidr" value="24" min="0" max="32">
+          </div>
+        </div>
+        <p class="hint" id="lanNetInfo" style="margin-top:-6px"></p>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="flabel" for="wanIf">Interface WAN</label>
+            <select id="wanIf">
+              <option selected>GigabitEthernet0/1</option><option>GigabitEthernet0/2</option><option>Serial0/0/0</option><option>Serial0/1/0</option>
+            </select>
+          </div>
+          <div class="field grow2">
+            <label class="flabel" for="wanIp">IP WAN</label>
+            <input type="text" class="mono" id="wanIp" value="192.168.1.2" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field small">
+            <label class="flabel" for="wanCidr">CIDR WAN</label>
+            <input type="number" class="mono" id="wanCidr" value="24" min="0" max="32">
+          </div>
+        </div>
+        <p class="hint" id="wanNetInfo" style="margin-top:-6px"></p>
+
+        <div class="field-row">
+          <div class="field grow2">
+            <label class="flabel" for="nextHop">Next-Hop WAN (untuk static route)</label>
+            <input type="text" class="mono" id="nextHop" value="192.168.1.1" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field grow2">
+            <label class="flabel" for="wanDesc">Deskripsi WAN (opsional)</label>
+            <input type="text" id="wanDesc" value="ke ISP / Router ISP" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="flabel">Routing</span>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="routing" value="static" checked> Static — default route ke next-hop</label>
+            <label class="radio"><input type="radio" name="routing" value="ospf"> OSPF — router ospf 1, area 0</label>
+          </div>
+        </div>
+
+        <div class="card-head" style="margin-top:18px">
+          <div>
+            <h2 style="font-size:15px">DHCP Pool LAN</h2>
+            <p class="sub">Client LAN mendapat IP otomatis dari pool ini.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan DHCP Pool">
+            <input type="checkbox" id="dhcpOn" checked>
+          </label>
+        </div>
+        <div class="card-body" id="dhcpBody">
+          <div class="field-row">
+            <div class="field grow2">
+              <label class="flabel" for="dhcpPoolName">Nama Pool</label>
+              <input type="text" class="mono" id="dhcpPoolName" value="POOL-LAN" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field grow2">
+              <label class="flabel" for="dhcpNet">Network Pool (otomatis = subnet LAN)</label>
+              <input type="text" class="mono" id="dhcpNet" value="192.168.10.0" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field small">
+              <label class="flabel" for="dhcpCidr">CIDR Pool</label>
+              <input type="number" class="mono" id="dhcpCidr" value="24" min="0" max="32">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="flabel" for="dhcpRouter">Default-Router (gateway client)</label>
+              <input type="text" class="mono" id="dhcpRouter" value="192.168.10.1" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="flabel" for="dhcpDns">DNS Server</label>
+              <input type="text" class="mono" id="dhcpDns" value="8.8.8.8" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="flabel" for="exclStart">Excluded-Address Mulai</label>
+              <input type="text" class="mono" id="exclStart" value="192.168.10.1" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="flabel" for="exclEnd">Excluded-Address Selesai</label>
+              <input type="text" class="mono" id="exclEnd" value="192.168.10.10" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <p class="hint">Excluded-address dipakai untuk IP statis (gateway, server, printer) supaya tidak dibagikan DHCP. Network dan default-router pool mengikuti subnet LAN selama belum kamu ubah manual.</p>
+        </div>
+
+        <div class="card-head" style="margin-top:18px">
+          <div>
+            <h2 style="font-size:15px">NAT PAT (Overload)</h2>
+            <p class="sub">Semua client LAN berbagi satu IP WAN.</p>
+          </div>
+          <label class="switch" aria-label="Aktifkan NAT PAT">
+            <input type="checkbox" id="natOn" checked>
+          </label>
+        </div>
+      </section>
+
+      <!-- 3. SWITCH -->
+      <section class="card hidden" id="switchCard" aria-labelledby="h-switch">
+        <h2 id="h-switch">3. Switch — VLAN, Trunk &amp; Port Security</h2>
+        <p class="sub">Buat VLAN, tetapkan port access per VLAN, tentukan port trunk, dan (untuk Layer 3) beri IP SVI di tiap VLAN.</p>
+
+        <div class="v-table" id="vlanTable">
+          <div class="v-head" aria-hidden="true">
+            <span>VLAN ID</span><span>Nama VLAN</span><span>Port Access</span><span class="v-svi-head hidden">IP SVI</span><span class="v-svi-head hidden">CIDR</span><span></span>
+          </div>
+          <div id="vlanRows"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="addVlan">+ Tambah VLAN</button>
+        </div>
+        <p class="hint">Contoh port access: <span class="mono">Fa0/1-10</span>, <span class="mono">Fa0/11-20</span>, atau <span class="mono">Gi0/1</span>. Tulis satu range atau beberapa port dipisah koma. VLAN ID 1–4094, tidak boleh ada yang duplikat. Kolom IP SVI hanya muncul untuk Switch Layer 3.</p>
+
+        <div class="field-row" style="margin-top:16px">
+          <div class="field grow2">
+            <label class="flabel" for="trunkPorts">Port Trunk (ke router / switch lain)</label>
+            <input type="text" class="mono" id="trunkPorts" value="GigabitEthernet0/1" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <span class="flabel">Port Security</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="portSecOn" checked> Aktifkan (max 2 MAC, violation shutdown)</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="l2Mgmt">
+          <div class="field-row">
+            <div class="field grow2">
+              <label class="flabel" for="mgmtIp">IP Management (SVI VLAN 1)</label>
+              <input type="text" class="mono" id="mgmtIp" value="192.168.10.2" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field small">
+              <label class="flabel" for="mgmtCidr">CIDR</label>
+              <input type="number" class="mono" id="mgmtCidr" value="24" min="0" max="32">
+            </div>
+            <div class="field grow2">
+              <label class="flabel" for="mgmtGw">Default-Gateway Switch</label>
+              <input type="text" class="mono" id="mgmtGw" value="192.168.10.1" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <p class="hint" id="mgmtNetInfo" style="margin-top:-6px"></p>
+        </div>
+
+        <div id="l3Options" class="hidden">
+          <div class="field">
+            <span class="flabel">Routing Layer 3</span>
+            <div class="checks">
+              <label class="check"><input type="checkbox" id="ipRoutingOn" checked> ip routing (routing antar VLAN aktif)</label>
+              <label class="check"><input type="checkbox" id="l3OspfOn"> OSPF — router ospf 1, area 0 (network SVI)</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARA PAKAI -->
+      <section class="card" aria-labelledby="h-howto">
+        <h2 id="h-howto">Cara Pakai di Packet Tracer</h2>
+        <p class="sub">Ikuti langkah ini setelah config tersalin.</p>
+        <ol class="steps">
+          <li>Drag perangkat ke workspace: <span class="mono">Router 2911</span> untuk Router, <span class="mono">Switch 2960</span> untuk Switch Layer 2, atau <span class="mono">Switch 3560</span> untuk Switch Layer 3.</li>
+          <li>Klik perangkat, lalu buka tab <span class="mono">CLI</span>.</li>
+          <li>Ketik <span class="mono">enable</span> lalu <span class="mono">configure terminal</span>.</li>
+          <li>Paste seluruh config dari generator ini (klik kanan &rarr; Paste, atau Ctrl+V).</li>
+          <li>Ketik <span class="mono">end</span>, lalu simpan dengan <span class="mono">copy running-config startup-config</span> dan tekan Enter dua kali.</li>
+          <li>Uji koneksi: dari PC client, buka Command Prompt lalu <span class="mono">ping</span> ke gateway dan ke perangkat lain.</li>
+        </ol>
+      </section>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
+    </div>
+
+    <div class="out-col">
+      <section class="card output-card" aria-labelledby="h-out">
+        <div class="out-head">
+          <h2 id="h-out">Config Cisco IOS (.txt)</h2>
+          <span class="linecount" id="lineCount">0 baris</span>
+        </div>
+        <div class="codebox"><pre id="codeOut"></pre></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyBtn">Salin Config</button>
+          <button type="button" class="btn btn-ghost" id="dlBtn">Unduh .txt</button>
+        </div>
+        <p class="toast" id="toast">Config tersalin ke clipboard.</p>
+
+        <div class="warnbox" style="margin-top:20px">
+          <strong>Perhatian sebelum paste ke Packet Tracer:</strong>
+          <ul>
+            <li>Config ini dibuat untuk <strong>lab / simulasi di Packet Tracer</strong>. Uji dulu di topologi lab sebelum dipakai di perangkat nyata.</li>
+            <li><strong>Jangan paste password asli</strong> dari perangkat produksi — ganti semua password contoh (cisco123) dengan passwordmu sendiri.</li>
+            <li>Sesuaikan nama interface (<span class="mono">GigabitEthernet0/0</span>, <span class="mono">FastEthernet0/1</span>, dll.) dengan slot interface di perangkat Packet Tracer kamu.</li>
+            <li>Perintah <span class="mono">crypto key generate rsa</span> meminta modulus saat dijalankan — jawab <span class="mono">1024</span> bila ditanya.</li>
+            <li>Simpan dengan <span class="mono">copy running-config startup-config</span> supaya config tidak hilang saat perangkat restart.</li>
+          </ul>
+        </div>
+        <div class="note">Rencanakan pembagian subnet sebelum mengatur IP LAN atau SVI? Pakai <a href="https://knoxweb.biz.id/subnet-calculator/" style="color:#fff;font-weight:700">Subnet &amp; VLSM Calculator</a> untuk menghitung network, broadcast, dan range host.</div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <span>&copy; M Farid Ikrom &mdash; Mahasiswa Ilmu Komputer, Universitas Bumigora, Mataram.</span>
+    <span><a href="https://knoxweb.biz.id/">knoxweb.biz.id</a> &middot; <a href="https://knoxweb.biz.id/subnet-calculator/">Subnet Calculator</a> &middot; <a href="https://knoxweb.biz.id/mikrotik-config-generator/">MikroTik Generator</a></span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- IP helpers ---------- */
+  function parseIp(s){
+    if(typeof s !== "string") return null;
+    var parts = s.trim().split(".");
+    if(parts.length !== 4) return null;
+    var n = 0;
+    for(var i=0;i<4;i++){
+      if(!/^\d{1,3}$/.test(parts[i])) return null;
+      var v = parseInt(parts[i],10);
+      if(v > 255) return null;
+      n = n*256 + v;
+    }
+    return n >>> 0;
+  }
+  function ipStr(n){
+    return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
+  }
+  function maskFromCidr(c){
+    return c === 0 ? 0 : (0xFFFFFFFF << (32-c)) >>> 0;
+  }
+  function wildcardFromCidr(c){
+    return ipStr((~maskFromCidr(c)) >>> 0);
+  }
+  function validCidr(v){ return /^\d{1,2}$/.test(String(v).trim()) && +v >= 0 && +v <= 32; }
+  function cleanName(s){ return String(s).replace(/["\\#]/g,"").trim(); }
+  function cleanPass(s){ return String(s).replace(/["\\\s]/g,"").trim(); }
+  function subnetInfo(ip, cidr){
+    if(ip === null || !validCidr(cidr)) return null;
+    var c = +cidr, m = maskFromCidr(c);
+    var net = (ip & m) >>> 0;
+    var bcast = (net | (~m >>> 0)) >>> 0;
+    return { net: net, bcast: bcast, mask: m, cidr: c };
+  }
+
+  /* ---------- State ---------- */
+  var dhcpDirty = false;
+
+  /* ---------- VLAN rows ---------- */
+  function addVlanRow(id, name, ports, sviIp, sviCidr){
+    var row = document.createElement("div");
+    row.className = "v-row";
+    row.innerHTML =
+      '<input type="number" class="vid mono" placeholder="10" min="1" max="4094" aria-label="VLAN ID">' +
+      '<input type="text" class="vname" placeholder="Lab" aria-label="Nama VLAN">' +
+      '<input type="text" class="vports mono" placeholder="Fa0/1-10" aria-label="Port access">' +
+      '<input type="text" class="vsvi mono hidden" placeholder="192.168.10.1" aria-label="IP SVI">' +
+      '<input type="number" class="vcidr mono hidden" placeholder="24" min="0" max="32" aria-label="CIDR SVI">' +
+      '<button type="button" class="icon-btn vdel" aria-label="Hapus VLAN">&times;</button>';
+    row.querySelector(".vid").value = (id === undefined || id === null) ? "" : id;
+    row.querySelector(".vname").value = name || "";
+    row.querySelector(".vports").value = ports || "";
+    row.querySelector(".vsvi").value = sviIp || "";
+    row.querySelector(".vcidr").value = (sviCidr === undefined || sviCidr === null) ? "" : sviCidr;
+    row.querySelector(".vdel").addEventListener("click", function(){
+      row.remove();
+      generate();
+    });
+    $("vlanRows").appendChild(row);
+    syncVlanColumns();
+  }
+  function readVlans(){
+    var rows = $("vlanRows").querySelectorAll(".v-row");
+    var out = [];
+    for(var i=0;i<rows.length;i++){
+      out.push({
+        id: rows[i].querySelector(".vid").value,
+        name: rows[i].querySelector(".vname").value,
+        ports: rows[i].querySelector(".vports").value,
+        sviIp: rows[i].querySelector(".vsvi").value,
+        sviCidr: rows[i].querySelector(".vcidr").value
+      });
+    }
+    return out;
+  }
+  function syncVlanColumns(){
+    var isL3 = deviceType() === "switch-l3";
+    $("vlanTable").classList.toggle("l3", isL3);
+    var heads = document.querySelectorAll(".v-svi-head");
+    for(var i=0;i<heads.length;i++){ heads[i].classList.toggle("hidden", !isL3); }
+    var rows = $("vlanRows").querySelectorAll(".v-row");
+    for(var j=0;j<rows.length;j++){
+      rows[j].querySelector(".vsvi").classList.toggle("hidden", !isL3);
+      rows[j].querySelector(".vcidr").classList.toggle("hidden", !isL3);
+    }
+  }
+
+  /* ---------- Read form ---------- */
+  function deviceType(){
+    return document.querySelector('input[name="deviceType"]:checked').value;
+  }
+  function routingMode(){
+    return document.querySelector('input[name="routing"]:checked').value;
+  }
+  function readForm(){
+    return {
+      device: deviceType(),
+      hostname: $("hostname").value,
+      domain: $("domainName").value,
+      enableSecret: $("enableSecret").value,
+      consolePass: $("consolePass").value,
+      vtyPass: $("vtyPass").value,
+      noLookup: $("optNoLookup").checked,
+      encrypt: $("optEncrypt").checked,
+      banner: $("optBanner").checked,
+      bannerText: $("bannerText").value,
+      sshOn: $("sshOn").checked,
+      /* Router */
+      lanIf: $("lanIf").value,
+      lanIp: $("lanIp").value, lanCidr: $("lanCidr").value,
+      wanIf: $("wanIf").value,
+      wanIp: $("wanIp").value, wanCidr: $("wanCidr").value,
+      nextHop: $("nextHop").value, wanDesc: $("wanDesc").value,
+      routing: routingMode(),
+      dhcpOn: $("dhcpOn").checked,
+      dhcpPoolName: $("dhcpPoolName").value,
+      dhcpNet: $("dhcpNet").value, dhcpCidr: $("dhcpCidr").value,
+      dhcpRouter: $("dhcpRouter").value, dhcpDns: $("dhcpDns").value,
+      exclStart: $("exclStart").value, exclEnd: $("exclEnd").value,
+      natOn: $("natOn").checked,
+      /* Switch */
+      vlans: readVlans(),
+      trunkPorts: $("trunkPorts").value,
+      portSecOn: $("portSecOn").checked,
+      mgmtIp: $("mgmtIp").value, mgmtCidr: $("mgmtCidr").value, mgmtGw: $("mgmtGw").value,
+      ipRoutingOn: $("ipRoutingOn").checked,
+      l3OspfOn: $("l3OspfOn").checked
+    };
+  }
+
+  /* ---------- Validation ---------- */
+  function validate(f){
+    var errs = [];
+    function bad(id, on){ var el = $(id); if(el) el.classList.toggle("invalid", !!on); }
+
+    if(!cleanName(f.hostname)) errs.push("Hostname tidak boleh kosong.");
+    else if(/\s/.test(f.hostname.trim())) errs.push("Hostname tidak boleh mengandung spasi. Contoh: Router-Lab");
+    bad("hostname", !cleanName(f.hostname) || /\s/.test(f.hostname.trim()));
+
+    if(!cleanPass(f.enableSecret)) errs.push("Enable secret password tidak boleh kosong.");
+    bad("enableSecret", !cleanPass(f.enableSecret));
+    if(!cleanPass(f.consolePass)) errs.push("Console password tidak boleh kosong.");
+    bad("consolePass", !cleanPass(f.consolePass));
+    if(!cleanPass(f.vtyPass)) errs.push("VTY / SSH password tidak boleh kosong.");
+    bad("vtyPass", !cleanPass(f.vtyPass));
+
+    if(f.sshOn && !cleanName(f.domain)) errs.push("Domain name tidak boleh kosong saat SSH aktif.");
+    bad("domainName", f.sshOn && !cleanName(f.domain));
+    if(f.banner && !cleanName(f.bannerText)) errs.push("Teks banner MOTD tidak boleh kosong saat banner aktif.");
+    bad("bannerText", f.banner && !cleanName(f.bannerText));
+
+    var lanInfo = null;
+    if(f.device === "router"){
+      var lanN = parseIp(f.lanIp), lanCok = validCidr(f.lanCidr);
+      if(lanN === null) errs.push("IP LAN tidak valid. Contoh format yang benar: 192.168.10.1");
+      if(!lanCok) errs.push("CIDR LAN harus berupa angka 0\u201332, misalnya 24.");
+      bad("lanIp", lanN === null); bad("lanCidr", !lanCok);
+      lanInfo = subnetInfo(lanN, f.lanCidr);
+      if(lanInfo && lanInfo.cidr <= 30 && (lanN === lanInfo.net || lanN === lanInfo.bcast))
+        errs.push("IP LAN adalah alamat network/broadcast subnet \u2014 pakai alamat host di antaranya.");
+
+      var wanN = parseIp(f.wanIp), wanCok = validCidr(f.wanCidr);
+      if(wanN === null) errs.push("IP WAN tidak valid. Contoh: 192.168.1.2");
+      if(!wanCok) errs.push("CIDR WAN harus berupa angka 0\u201332.");
+      bad("wanIp", wanN === null); bad("wanCidr", !wanCok);
+      var wanInfo = subnetInfo(wanN, f.wanCidr);
+      if(wanInfo && wanInfo.cidr <= 30 && (wanN === wanInfo.net || wanN === wanInfo.bcast))
+        errs.push("IP WAN adalah alamat network/broadcast subnet \u2014 pakai alamat host di antaranya.");
+      if(f.lanIf === f.wanIf) errs.push("Interface LAN tidak boleh sama dengan interface WAN (" + f.lanIf + ").");
+
+      var nh = parseIp(f.nextHop);
+      if(nh === null) errs.push("Next-hop WAN tidak valid. Contoh: 192.168.1.1");
+      bad("nextHop", nh === null);
+      if(nh !== null && wanInfo && (nh < wanInfo.net || nh > wanInfo.bcast))
+        errs.push("Next-hop WAN harus berada di dalam subnet WAN (" + ipStr(wanInfo.net) + "/" + wanInfo.cidr + ").");
+
+      if(f.dhcpOn){
+        if(!cleanName(f.dhcpPoolName)) errs.push("Nama DHCP pool tidak boleh kosong.");
+        bad("dhcpPoolName", !cleanName(f.dhcpPoolName));
+        var pNet = parseIp(f.dhcpNet), pCok = validCidr(f.dhcpCidr);
+        if(pNet === null) errs.push("Network DHCP pool tidak valid. Contoh: 192.168.10.0");
+        if(!pCok) errs.push("CIDR DHCP pool harus berupa angka 0\u201332.");
+        bad("dhcpNet", pNet === null); bad("dhcpCidr", !pCok);
+        var pInfo = subnetInfo(pNet, f.dhcpCidr);
+        if(pInfo && pNet !== pInfo.net)
+          errs.push("Network DHCP pool harus alamat network subnet, bukan alamat host. Contoh: " + ipStr(pInfo.net) + "/" + pInfo.cidr);
+        if(lanInfo && pInfo && (pInfo.net !== lanInfo.net || pInfo.cidr !== lanInfo.cidr))
+          errs.push("Network DHCP pool harus sama dengan subnet LAN (" + ipStr(lanInfo.net) + "/" + lanInfo.cidr + ").");
+        var dr = parseIp(f.dhcpRouter);
+        if(dr === null) errs.push("Default-router DHCP tidak valid. Contoh: 192.168.10.1");
+        bad("dhcpRouter", dr === null);
+        if(dr !== null && lanInfo && (dr < lanInfo.net || dr > lanInfo.bcast))
+          errs.push("Default-router DHCP harus berada di dalam subnet LAN (" + ipStr(lanInfo.net) + "/" + lanInfo.cidr + ").");
+        var dns = parseIp(f.dhcpDns);
+        if(dns === null) errs.push("DNS server DHCP tidak valid. Contoh: 8.8.8.8");
+        bad("dhcpDns", dns === null);
+        var es = parseIp(f.exclStart), ee = parseIp(f.exclEnd);
+        if(es === null) errs.push("Excluded-address mulai tidak valid.");
+        if(ee === null) errs.push("Excluded-address selesai tidak valid.");
+        bad("exclStart", es === null); bad("exclEnd", ee === null);
+        if(es !== null && ee !== null){
+          if(es > ee) errs.push("Excluded-address terbalik: IP mulai harus lebih kecil dari IP selesai.");
+          if(lanInfo && (es < lanInfo.net || ee > lanInfo.bcast))
+            errs.push("Excluded-address harus berada di dalam subnet LAN (" + ipStr(lanInfo.net) + "/" + lanInfo.cidr + ").");
+        }
+      } else {
+        bad("dhcpPoolName", false); bad("dhcpNet", false); bad("dhcpCidr", false);
+        bad("dhcpRouter", false); bad("dhcpDns", false); bad("exclStart", false); bad("exclEnd", false);
+      }
+    }
+
+    if(f.device === "switch-l2" || f.device === "switch-l3"){
+      if(f.vlans.length === 0) errs.push("Tambah minimal satu VLAN, atau pilih perangkat Router.");
+      var seen = {};
+      f.vlans.forEach(function(v, i){
+        var label = "VLAN baris " + (i+1);
+        var idOk = /^\d{1,4}$/.test(String(v.id).trim()) && +v.id >= 1 && +v.id <= 4094;
+        if(!idOk) errs.push(label + ": VLAN ID harus angka 1\u20134094.");
+        else {
+          if(seen[v.id]) errs.push("VLAN ID " + v.id + " duplikat — tiap VLAN ID hanya boleh dipakai sekali.");
+          seen[v.id] = true;
+        }
+        if(!cleanName(v.name)) errs.push(label + ": nama VLAN tidak boleh kosong.");
+        if(!cleanName(v.ports)) errs.push(label + ": port access tidak boleh kosong. Contoh: Fa0/1-10");
+        if(f.device === "switch-l3"){
+          var sIp = parseIp(v.sviIp), sCok = validCidr(v.sviCidr);
+          if(sIp === null) errs.push(label + ": IP SVI tidak valid. Contoh: 192.168.10.1");
+          if(!sCok) errs.push(label + ": CIDR SVI harus berupa angka 0\u201332.");
+          var sInfo = subnetInfo(sIp, v.sviCidr);
+          if(sInfo && sInfo.cidr <= 30 && (sIp === sInfo.net || sIp === sInfo.bcast))
+            errs.push(label + ": IP SVI adalah alamat network/broadcast subnet \u2014 pakai alamat host di antaranya.");
+        }
+      });
+      if(!cleanName(f.trunkPorts)) errs.push("Port trunk tidak boleh kosong. Contoh: GigabitEthernet0/1");
+      bad("trunkPorts", !cleanName(f.trunkPorts));
+
+      if(f.device === "switch-l2"){
+        var mN = parseIp(f.mgmtIp), mCok = validCidr(f.mgmtCidr);
+        if(mN === null) errs.push("IP management (SVI VLAN 1) tidak valid. Contoh: 192.168.10.2");
+        if(!mCok) errs.push("CIDR management harus berupa angka 0\u201332.");
+        bad("mgmtIp", mN === null); bad("mgmtCidr", !mCok);
+        var mInfo = subnetInfo(mN, f.mgmtCidr);
+        if(mInfo && mInfo.cidr <= 30 && (mN === mInfo.net || mN === mInfo.bcast))
+          errs.push("IP management adalah alamat network/broadcast subnet \u2014 pakai alamat host di antaranya.");
+        var gw = parseIp(f.mgmtGw);
+        if(gw === null) errs.push("Default-gateway switch tidak valid. Contoh: 192.168.10.1");
+        bad("mgmtGw", gw === null);
+        if(gw !== null && mInfo && (gw < mInfo.net || gw > mInfo.bcast))
+          errs.push("Default-gateway switch harus berada di dalam subnet management (" + ipStr(mInfo.net) + "/" + mInfo.cidr + ").");
+      } else {
+        bad("mgmtIp", false); bad("mgmtCidr", false); bad("mgmtGw", false);
+      }
+    }
+    return errs;
+  }
+
+  /* ---------- Script generation ---------- */
+  function buildScript(f){
+    var host = cleanName(f.hostname);
+    var L = [];
+    L.push("! ============================================================");
+    L.push("!  Cisco Packet Tracer Config Generator - knoxweb.biz.id");
+    L.push("!  Config Cisco IOS untuk: " + host + " (" +
+      (f.device === "router" ? "Router" : f.device === "switch-l2" ? "Switch Layer 2" : "Switch Layer 3") + ")");
+    L.push("! ============================================================");
+    L.push("!  PERINGATAN - baca dulu sebelum paste ke Packet Tracer:");
+    L.push("!  1. Config ini untuk LAB / SIMULASI di Packet Tracer.");
+    L.push("!     Uji dulu di topologi lab sebelum dipakai di perangkat nyata.");
+    L.push("!  2. JANGAN paste password asli dari perangkat produksi.");
+    L.push("!     Ganti semua password contoh (cisco123) dengan passwordmu.");
+    L.push("!  3. Sesuaikan nama interface dengan perangkat Packet Tracer kamu.");
+    L.push("!  4. Setelah selesai, simpan dengan:");
+    L.push("!     copy running-config startup-config");
+    L.push("! ============================================================");
+    L.push("");
+    L.push("enable");
+    L.push("configure terminal");
+    L.push("");
+    L.push("! === 1. HOSTNAME & KEAMANAN DASAR ===");
+    L.push("hostname " + host);
+    L.push("enable secret " + cleanPass(f.enableSecret));
+    if(f.encrypt) L.push("service password-encryption");
+    if(f.noLookup) L.push("no ip domain-lookup");
+    if(f.banner) L.push("banner motd # " + cleanName(f.bannerText) + " #");
+    L.push("line console 0");
+    L.push(" password " + cleanPass(f.consolePass));
+    L.push(" login");
+    L.push(" logging synchronous");
+    L.push(" exit");
+    L.push("");
+    if(f.sshOn){
+      L.push("! === 2. SSH (AKSES JARAK JAUH) ===");
+      L.push("username admin privilege 15 secret " + cleanPass(f.vtyPass));
+      L.push("ip domain-name " + cleanName(f.domain));
+      L.push("crypto key generate rsa modulus 1024");
+      L.push("ip ssh version 2");
+      L.push("line vty 0 4");
+      L.push(" transport input ssh");
+      L.push(" login local");
+      L.push(" logging synchronous");
+      L.push(" exit");
+    } else {
+      L.push("! === 2. VTY (TANPA SSH) ===");
+      L.push("line vty 0 4");
+      L.push(" password " + cleanPass(f.vtyPass));
+      L.push(" login");
+      L.push(" logging synchronous");
+      L.push(" exit");
+    }
+    L.push("");
+
+    if(f.device === "router"){
+      var lanInfo = subnetInfo(parseIp(f.lanIp), f.lanCidr);
+      var wanInfo = subnetInfo(parseIp(f.wanIp), f.wanCidr);
+      L.push("! === 3. INTERFACE LAN & WAN ===");
+      L.push("interface " + f.lanIf);
+      L.push(" description LAN - " + host);
+      L.push(" ip address " + ipStr(parseIp(f.lanIp)) + " " + ipStr(lanInfo.mask));
+      L.push(" no shutdown");
+      L.push(" exit");
+      L.push("interface " + f.wanIf);
+      if(cleanName(f.wanDesc)) L.push(" description " + cleanName(f.wanDesc));
+      L.push(" ip address " + ipStr(parseIp(f.wanIp)) + " " + ipStr(wanInfo.mask));
+      if(f.natOn) L.push(" ip nat outside");
+      L.push(" no shutdown");
+      L.push(" exit");
+      L.push("interface " + f.lanIf);
+      if(f.natOn) L.push(" ip nat inside");
+      L.push(" exit");
+      L.push("");
+      if(f.dhcpOn){
+        L.push("! === 4. DHCP POOL LAN ===");
+        L.push("ip dhcp excluded-address " + ipStr(parseIp(f.exclStart)) + " " + ipStr(parseIp(f.exclEnd)));
+        L.push("ip dhcp pool " + cleanName(f.dhcpPoolName));
+        L.push(" network " + ipStr(parseIp(f.dhcpNet)) + " " + ipStr(subnetInfo(parseIp(f.dhcpNet), f.dhcpCidr).mask));
+        L.push(" default-router " + ipStr(parseIp(f.dhcpRouter)));
+        L.push(" dns-server " + ipStr(parseIp(f.dhcpDns)));
+        L.push(" exit");
+        L.push("");
+      }
+      if(f.natOn){
+        L.push("! === 5. NAT PAT (OVERLOAD) ===");
+        L.push("access-list 1 permit " + ipStr(lanInfo.net) + " " + wildcardFromCidr(lanInfo.cidr));
+        L.push("ip nat inside source list 1 interface " + f.wanIf + " overload");
+        L.push("");
+      }
+      L.push("! === 6. ROUTING ===");
+      if(f.routing === "static"){
+        L.push("ip route 0.0.0.0 0.0.0.0 " + ipStr(parseIp(f.nextHop)));
+      } else {
+        L.push("router ospf 1");
+        L.push(" network " + ipStr(lanInfo.net) + " " + wildcardFromCidr(lanInfo.cidr) + " area 0");
+        L.push(" network " + ipStr(wanInfo.net) + " " + wildcardFromCidr(wanInfo.cidr) + " area 0");
+        L.push(" exit");
+      }
+      L.push("");
+    } else {
+      var isL3 = f.device === "switch-l3";
+      L.push("! === 3. VLAN ===");
+      f.vlans.forEach(function(v){
+        L.push("vlan " + v.id);
+        L.push(" name " + cleanName(v.name));
+        L.push(" exit");
+      });
+      L.push("");
+      L.push("! === 4. PORT ACCESS ===");
+      f.vlans.forEach(function(v){
+        var ports = cleanName(v.ports);
+        var first = ports.split(",")[0].trim();
+        if(ports.indexOf("-") >= 0 && ports.indexOf(",") < 0){
+          var base = first.replace(/-\d+$/, "");
+          var end = first.split("-")[1];
+          L.push("interface range " + base + "-" + end);
+        } else {
+          L.push("interface range " + ports);
+        }
+        L.push(" switchport mode access");
+        L.push(" switchport access vlan " + v.id);
+        if(f.portSecOn){
+          L.push(" switchport port-security");
+          L.push(" switchport port-security maximum 2");
+          L.push(" switchport port-security violation shutdown");
+          L.push(" switchport port-security mac-address sticky");
+        }
+        L.push(" no shutdown");
+        L.push(" exit");
+      });
+      L.push("");
+      L.push("! === 5. PORT TRUNK ===");
+      L.push("interface " + cleanName(f.trunkPorts));
+      L.push(" switchport mode trunk");
+      L.push(" no shutdown");
+      L.push(" exit");
+      L.push("");
+      if(isL3){
+        L.push("! === 6. SVI (INTERFACE VLAN) & IP ROUTING ===");
+        L.push("ip routing");
+        f.vlans.forEach(function(v){
+          var sInfo = subnetInfo(parseIp(v.sviIp), v.sviCidr);
+          L.push("interface vlan " + v.id);
+          L.push(" description SVI " + cleanName(v.name));
+          L.push(" ip address " + ipStr(parseIp(v.sviIp)) + " " + ipStr(sInfo.mask));
+          L.push(" no shutdown");
+          L.push(" exit");
+        });
+        if(f.l3OspfOn){
+          L.push("router ospf 1");
+          f.vlans.forEach(function(v){
+            var sInfo = subnetInfo(parseIp(v.sviIp), v.sviCidr);
+            L.push(" network " + ipStr(sInfo.net) + " " + wildcardFromCidr(sInfo.cidr) + " area 0");
+          });
+          L.push(" exit");
+        }
+        L.push("");
+      } else {
+        var mInfo = subnetInfo(parseIp(f.mgmtIp), f.mgmtCidr);
+        L.push("! === 6. IP MANAGEMENT (SVI VLAN 1) ===");
+        L.push("interface vlan 1");
+        L.push(" ip address " + ipStr(parseIp(f.mgmtIp)) + " " + ipStr(mInfo.mask));
+        L.push(" no shutdown");
+        L.push(" exit");
+        L.push("ip default-gateway " + ipStr(parseIp(f.mgmtGw)));
+        L.push("");
+      }
+    }
+
+    L.push("! === SELESAI ===");
+    L.push("end");
+    L.push("! Simpan konfigurasi (ketik di mode privilege EXEC):");
+    L.push("! copy running-config startup-config");
+    return L.join("\n");
+  }
+
+  /* ---------- Render ---------- */
+  var currentScript = "";
+  function generate(){
+    var f = readForm();
+
+    /* Info subnet LAN */
+    var lanN = parseIp(f.lanIp);
+    if(lanN !== null && validCidr(f.lanCidr)){
+      var info = subnetInfo(lanN, f.lanCidr);
+      $("lanNetInfo").textContent = "Subnet LAN: " + ipStr(info.net) + "/" + info.cidr + " \u00B7 broadcast " + ipStr(info.bcast) + " \u00B7 mask " + ipStr(info.mask);
+      if(f.dhcpOn && !dhcpDirty){
+        $("dhcpNet").value = ipStr(info.net); $("dhcpCidr").value = info.cidr;
+        $("dhcpRouter").value = ipStr(lanN);
+        var es = (info.net + 1) >>> 0, ee = (info.net + 10) >>> 0;
+        if(ee < info.bcast){ $("exclStart").value = ipStr(es); $("exclEnd").value = ipStr(ee); }
+        f.dhcpNet = ipStr(info.net); f.dhcpCidr = String(info.cidr);
+        f.dhcpRouter = ipStr(lanN); f.exclStart = ipStr(es); f.exclEnd = ipStr(ee);
+      }
+    } else {
+      $("lanNetInfo").textContent = "";
+    }
+
+    /* Info subnet WAN */
+    var wanN = parseIp(f.wanIp);
+    if(wanN !== null && validCidr(f.wanCidr)){
+      var winfo = subnetInfo(wanN, f.wanCidr);
+      $("wanNetInfo").textContent = "Subnet WAN: " + ipStr(winfo.net) + "/" + winfo.cidr + " \u00B7 broadcast " + ipStr(winfo.bcast) + " \u00B7 mask " + ipStr(winfo.mask);
+    } else {
+      $("wanNetInfo").textContent = "";
+    }
+
+    /* Info subnet management (L2) */
+    var mgN = parseIp(f.mgmtIp);
+    if(mgN !== null && validCidr(f.mgmtCidr)){
+      var minfo = subnetInfo(mgN, f.mgmtCidr);
+      $("mgmtNetInfo").textContent = "Subnet management: " + ipStr(minfo.net) + "/" + minfo.cidr + " \u00B7 broadcast " + ipStr(minfo.bcast);
+    } else {
+      $("mgmtNetInfo").textContent = "";
+    }
+
+    var errs = validate(f);
+    var box = $("errorBox");
+    if(errs.length){
+      box.innerHTML = "<strong>Periksa lagi input berikut:</strong><ul>" +
+        errs.map(function(e){ return "<li>" + e + "</li>"; }).join("") + "</ul>";
+      box.classList.add("show");
+      currentScript = "";
+      $("codeOut").innerHTML = '<span class="placeholder"># Config belum dibuat \u2014 perbaiki dulu input yang ditandai merah di form.</span>';
+      $("lineCount").textContent = "0 baris";
+      $("copyBtn").disabled = true;
+      $("dlBtn").disabled = true;
+      return;
+    }
+    box.classList.remove("show");
+    box.innerHTML = "";
+    currentScript = buildScript(f);
+    $("codeOut").textContent = currentScript;
+    $("lineCount").textContent = currentScript.split("\n").length + " baris";
+    $("copyBtn").disabled = false;
+    $("dlBtn").disabled = false;
+  }
+
+  /* ---------- Visibility of conditional blocks ---------- */
+  function syncVisibility(){
+    var dev = deviceType();
+    $("routerCard").classList.toggle("hidden", dev === "switch-l2" || dev === "switch-l3");
+    $("switchCard").classList.toggle("hidden", dev === "router");
+    $("dhcpBody").classList.toggle("hidden", !$("dhcpOn").checked);
+    $("bannerField").classList.toggle("hidden", !$("optBanner").checked);
+    $("l2Mgmt").classList.toggle("hidden", dev !== "switch-l2");
+    $("l3Options").classList.toggle("hidden", dev !== "switch-l3");
+    syncVlanColumns();
+  }
+
+  /* ---------- Presets ---------- */
+  var presets = {
+    lab: {
+      device: "switch-l2",
+      hostname: "Switch-Lab", domain: "lab.local",
+      enableSecret: "cisco123", consolePass: "cisco123", vtyPass: "cisco123",
+      noLookup: true, encrypt: true, banner: true, bannerText: "Selamat datang di Lab Sekolah - akses terbatas untuk praktikum", sshOn: true,
+      vlans: [
+        { id: 10, name: "Lab", ports: "Fa0/1-10", sviIp: "192.168.10.1", sviCidr: 24 },
+        { id: 20, name: "Guru", ports: "Fa0/11-20", sviIp: "192.168.20.1", sviCidr: 24 }
+      ],
+      trunkPorts: "GigabitEthernet0/1", portSecOn: true,
+      mgmtIp: "192.168.10.2", mgmtCidr: 24, mgmtGw: "192.168.10.1",
+      ipRoutingOn: false, l3OspfOn: false
+    },
+    kantor: {
+      device: "router",
+      hostname: "Router-Kantor", domain: "kantor.local",
+      enableSecret: "cisco123", consolePass: "cisco123", vtyPass: "cisco123",
+      noLookup: true, encrypt: true, banner: true, bannerText: "Kantor Kecil - akses terbatas, hubungi admin jaringan", sshOn: true,
+      lanIf: "GigabitEthernet0/0", lanIp: "192.168.10.1", lanCidr: 24,
+      wanIf: "GigabitEthernet0/1", wanIp: "192.168.1.2", wanCidr: 24,
+      nextHop: "192.168.1.1", wanDesc: "ke ISP / Router ISP", routing: "ospf",
+      dhcpOn: true, dhcpPoolName: "POOL-LAN", dhcpNet: "192.168.10.0", dhcpCidr: 24,
+      dhcpRouter: "192.168.10.1", dhcpDns: "8.8.8.8",
+      exclStart: "192.168.10.1", exclEnd: "192.168.10.10",
+      natOn: true
+    },
+    kampus: {
+      device: "switch-l3",
+      hostname: "Switch-Kampus", domain: "kampus.local",
+      enableSecret: "cisco123", consolePass: "cisco123", vtyPass: "cisco123",
+      noLookup: true, encrypt: true, banner: true, bannerText: "Kampus Mini - akses terbatas untuk praktikum", sshOn: true,
+      vlans: [
+        { id: 10, name: "Mahasiswa", ports: "Fa0/1-10", sviIp: "192.168.10.1", sviCidr: 24 },
+        { id: 20, name: "Dosen", ports: "Fa0/11-20", sviIp: "192.168.20.1", sviCidr: 24 },
+        { id: 30, name: "Admin", ports: "Fa0/21-24", sviIp: "192.168.30.1", sviCidr: 24 }
+      ],
+      trunkPorts: "GigabitEthernet0/1", portSecOn: true,
+      mgmtIp: "192.168.10.2", mgmtCidr: 24, mgmtGw: "192.168.10.1",
+      ipRoutingOn: true, l3OspfOn: true
+    }
+  };
+
+  function applyPreset(p){
+    document.querySelector('input[name="deviceType"][value="' + p.device + '"]').checked = true;
+    $("hostname").value = p.hostname;
+    $("domainName").value = p.domain;
+    $("enableSecret").value = p.enableSecret;
+    $("consolePass").value = p.consolePass;
+    $("vtyPass").value = p.vtyPass;
+    $("optNoLookup").checked = p.noLookup;
+    $("optEncrypt").checked = p.encrypt;
+    $("optBanner").checked = p.banner;
+    $("bannerText").value = p.bannerText;
+    $("sshOn").checked = p.sshOn;
+
+    if(p.device === "router"){
+      $("lanIf").value = p.lanIf;
+      $("lanIp").value = p.lanIp; $("lanCidr").value = p.lanCidr;
+      $("wanIf").value = p.wanIf;
+      $("wanIp").value = p.wanIp; $("wanCidr").value = p.wanCidr;
+      $("nextHop").value = p.nextHop; $("wanDesc").value = p.wanDesc;
+      document.querySelector('input[name="routing"][value="' + p.routing + '"]').checked = true;
+      $("dhcpOn").checked = p.dhcpOn;
+      $("dhcpPoolName").value = p.dhcpPoolName;
+      $("dhcpNet").value = p.dhcpNet; $("dhcpCidr").value = p.dhcpCidr;
+      $("dhcpRouter").value = p.dhcpRouter; $("dhcpDns").value = p.dhcpDns;
+      $("exclStart").value = p.exclStart; $("exclEnd").value = p.exclEnd;
+      dhcpDirty = true;
+      $("natOn").checked = p.natOn;
+    } else {
+      $("vlanRows").innerHTML = "";
+      p.vlans.forEach(function(v){ addVlanRow(v.id, v.name, v.ports, v.sviIp, v.sviCidr); });
+      $("trunkPorts").value = p.trunkPorts;
+      $("portSecOn").checked = p.portSecOn;
+      $("mgmtIp").value = p.mgmtIp; $("mgmtCidr").value = p.mgmtCidr; $("mgmtGw").value = p.mgmtGw;
+      $("ipRoutingOn").checked = p.ipRoutingOn;
+      $("l3OspfOn").checked = p.l3OspfOn;
+    }
+    syncVisibility();
+    generate();
+  }
+
+  /* ---------- Copy & download ---------- */
+  $("copyBtn").addEventListener("click", function(){
+    if(!currentScript) return;
+    function done(){
+      var t = $("toast");
+      t.classList.add("show");
+      setTimeout(function(){ t.classList.remove("show"); }, 2600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentScript).then(done, function(){ fallback(); done(); });
+    } else { fallback(); done(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = currentScript;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("dlBtn").addEventListener("click", function(){
+    if(!currentScript) return;
+    var name = cleanName($("hostname").value).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cisco-config";
+    var blob = new Blob([currentScript], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name + ".txt";
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  });
+
+  /* ---------- Events ---------- */
+  document.querySelector(".form-col").addEventListener("input", function(e){
+    if(e.target === $("dhcpNet") || e.target === $("dhcpCidr") || e.target === $("dhcpRouter") ||
+       e.target === $("exclStart") || e.target === $("exclEnd")) dhcpDirty = true;
+    generate();
+  });
+  document.querySelector(".form-col").addEventListener("change", function(){
+    syncVisibility();
+    generate();
+  });
+  $("addVlan").addEventListener("click", function(){
+    var vlans = readVlans();
+    var nextId = 10;
+    while(vlans.some(function(v){ return +v.id === nextId; })) nextId += 10;
+    addVlanRow(nextId, "", "", "", 24);
+    generate();
+  });
+  var pbtns = document.querySelectorAll(".preset-btn");
+  for(var i=0;i<pbtns.length;i++){
+    pbtns[i].addEventListener("click", function(){ applyPreset(presets[this.getAttribute("data-preset")]); });
+  }
+
+  /* ---------- Init ---------- */
+  addVlanRow(10, "Lab", "Fa0/1-10", "192.168.10.1", 24);
+  addVlanRow(20, "Guru", "Fa0/11-20", "192.168.20.1", 24);
+  syncVisibility();
+  generate();
+})();
+</script>
+</body>
+</html>
