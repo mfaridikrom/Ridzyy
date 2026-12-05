@@ -1,8 +1,9 @@
 /**
  * ==========================================================================
  * PORTOFOLIO M FARID IKROM — NETWORK ENGINEER
- * 15 Sistem Animasi & Interaktivitas (Pure Vanilla JavaScript, 60fps)
- * Zero Framework, Failsafe Fallbacks, prefers-reduced-motion Support
+ * Gaya hitam + oranye: preloader dua tahap, starfield, typewriter,
+ * kartu ID lanyard berayun (fisika pendulum), coverflow 3D, ikon mengorbit.
+ * Vanilla JavaScript murni, menghormati prefers-reduced-motion.
  * ==========================================================================
  */
 
@@ -12,576 +13,694 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Render semua ikon Lucide bila CDN termuat
+  // Render ikon Lucide bila CDN termuat
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
   }
 
-  // --------------------------------------------------------------------------
-  // 1. ANIMASI 1: PRELOADER SINEMATIK (MAKS 1.2 DETIK) + HERO REVEAL
-  // --------------------------------------------------------------------------
+  /* ========================================================================
+     1. PRELOADER DUA TAHAP (PERSEN → "welcome to my website")
+     ======================================================================== */
   const preloader = document.getElementById('preloader');
-  let heroRevealed = false;
+  const preloaderNum = document.getElementById('preloader-num');
+  const preloaderBar = document.getElementById('preloader-bar');
+  let preloaderDone = false;
+  let preloaderRaf = null;
 
-  function triggerHeroReveal() {
-    if (heroRevealed) return;
-    heroRevealed = true;
+  document.body.classList.add('no-scroll');
 
-    const headlineLines = document.querySelectorAll('.hero-headline-line');
-    const heroFadeItems = document.querySelectorAll('.reveal-hero');
-    const portraitImg = document.querySelector('.hero-portrait-img');
-
-    headlineLines.forEach((line, idx) => {
-      setTimeout(() => line.classList.add('revealed'), idx * 140 + 40);
-    });
-
-    heroFadeItems.forEach((item, idx) => {
-      setTimeout(() => item.classList.add('revealed'), idx * 110 + 260);
-    });
-
-    if (portraitImg) {
-      setTimeout(() => portraitImg.classList.add('is-visible'), 180);
-    }
+  function finishPreloader() {
+    if (preloaderDone) return;
+    preloaderDone = true;
+    if (preloaderRaf) cancelAnimationFrame(preloaderRaf);
+    if (preloader) preloader.classList.add('done');
+    document.body.classList.remove('no-scroll');
+    startHeroTypewriter();
+    // Hapus dari DOM setelah transisi selesai
+    setTimeout(() => { if (preloader) preloader.remove(); }, 700);
   }
 
-  function dismissPreloader() {
-    if (!preloader) {
-      triggerHeroReveal();
-      return;
-    }
-    preloader.classList.add('loaded');
-    document.body.classList.remove('preloading');
-    triggerHeroReveal();
-    setTimeout(() => {
-      preloader.style.display = 'none';
-    }, 680);
-  }
-
-  if (prefersReducedMotion) {
-    if (preloader) preloader.style.display = 'none';
-    document.body.classList.remove('preloading');
-    triggerHeroReveal();
+  if (!preloader || prefersReducedMotion) {
+    finishPreloader();
   } else {
-    document.body.classList.add('preloading');
-    // Maksimal 1.05 detik agar konten tidak tertahan lama
-    setTimeout(dismissPreloader, 1050);
-  }
+    const COUNT_MS = 1150;
+    const WELCOME_MS = 650;
+    const t0 = performance.now();
 
-  // --------------------------------------------------------------------------
-  // 2. THEME TOGGLE (DARK / LIGHT MODE) + LOCALSTORAGE
-  // --------------------------------------------------------------------------
-  const themeToggleBtn = document.getElementById('theme-toggle');
-  const metaThemeColor = document.getElementById('meta-theme-color');
-  const STORAGE_KEY = 'mfi_network_theme';
-
-  const syncThemeUI = (theme) => {
-    const isLight = theme === 'light';
-    if (isLight) {
-      document.documentElement.setAttribute('data-theme', 'light');
-      if (metaThemeColor) metaThemeColor.setAttribute('content', '#F2F3F5');
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute('aria-label', 'Beralih ke mode gelap');
-        themeToggleBtn.setAttribute('title', 'Beralih ke mode gelap');
-      }
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-      if (metaThemeColor) metaThemeColor.setAttribute('content', '#12151B');
-      if (themeToggleBtn) {
-        themeToggleBtn.setAttribute('aria-label', 'Beralih ke mode terang');
-        themeToggleBtn.setAttribute('title', 'Beralih ke mode terang');
+    function countStep(now) {
+      const p = Math.min((now - t0) / COUNT_MS, 1);
+      const eased = 1 - Math.pow(1 - p, 2); // easeOutQuad
+      const val = Math.round(eased * 100);
+      if (preloaderNum) preloaderNum.textContent = String(val);
+      if (preloaderBar) preloaderBar.style.width = val + '%';
+      if (p < 1) {
+        preloaderRaf = requestAnimationFrame(countStep);
+      } else {
+        preloader.classList.add('show-welcome');
+        setTimeout(finishPreloader, WELCOME_MS);
       }
     }
-  };
+    preloaderRaf = requestAnimationFrame(countStep);
 
-  const initialTheme = localStorage.getItem(STORAGE_KEY) || 'dark';
-  syncThemeUI(initialTheme);
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const currentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const nextTheme = currentlyLight ? 'dark' : 'light';
-      localStorage.setItem(STORAGE_KEY, nextTheme);
-      syncThemeUI(nextTheme);
-    });
+    // Klik untuk melewati
+    preloader.addEventListener('click', finishPreloader);
+    // Pengaman: paksa selesai maksimal 3,5 detik
+    setTimeout(finishPreloader, 3500);
   }
 
-  // --------------------------------------------------------------------------
-  // 3. ANIMASI 13: SCROLL PROGRESS BAR, DYNAMIC NAVBAR & SLIDING INDICATOR
-  // --------------------------------------------------------------------------
-  const scrollProgressBar = document.getElementById('scroll-progress-bar');
-  const navbar = document.getElementById('navbar');
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const navIndicator = document.getElementById('nav-indicator');
+  /* ========================================================================
+     2. STARFIELD (LATAR BINTANG + BINTANG JATUH)
+     ======================================================================== */
+  (function initStarfield() {
+    const canvas = document.getElementById('starfield');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, stars = [], shooting = null, nextShootAt = 0, rafId = null;
 
-  const moveNavIndicator = (activeLink) => {
-    if (!navIndicator || window.innerWidth <= 768) return;
-    if (!activeLink) {
-      navIndicator.style.opacity = '0';
-      return;
-    }
-    navIndicator.style.width = `${activeLink.offsetWidth}px`;
-    navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
-    navIndicator.style.opacity = '1';
-  };
-
-  const onScrollUpdate = () => {
-    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-    // Progress Bar
-    if (scrollProgressBar && docHeight > 0) {
-      const percent = Math.min(Math.max((scrollY / docHeight) * 100, 0), 100);
-      scrollProgressBar.style.width = `${percent}%`;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      const count = Math.min(170, Math.floor((W * H) / 11000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.4 + Math.random() * 1.3,
+        base: 0.25 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 1.1
+      }));
+      if (prefersReducedMotion) drawStatic();
     }
 
-    // Dynamic Navbar Glass
-    if (navbar) {
-      navbar.classList.toggle('scrolled', scrollY > 36);
+    function drawStatic() {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        ctx.globalAlpha = s.base;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     }
 
-    // Scrollspy & Sliding Active Indicator
-    let currentActive = null;
-    const offset = 180;
-    sections.forEach((sec) => {
-      const top = sec.offsetTop - offset;
-      const height = sec.offsetHeight;
-      const id = sec.getAttribute('id');
-      const link = document.querySelector(`.nav-link[href="#${id}"]`);
-      if (link) {
-        if (scrollY >= top && scrollY < top + height) {
-          link.classList.add('active');
-          currentActive = link;
-        } else {
-          link.classList.remove('active');
+    function spawnShooting(now) {
+      const fromLeft = Math.random() > 0.5;
+      shooting = {
+        x: fromLeft ? -40 : W * (0.3 + Math.random() * 0.7),
+        y: Math.random() * H * 0.35,
+        vx: (fromLeft ? 1 : -1) * (7 + Math.random() * 4),
+        vy: 3.5 + Math.random() * 2,
+        life: 1
+      };
+      nextShootAt = now + 4000 + Math.random() * 5000;
+    }
+
+    function frame(now) {
+      ctx.clearRect(0, 0, W, H);
+      const t = now / 1000;
+      for (const s of stars) {
+        const tw = s.base * (0.65 + 0.35 * Math.sin(s.phase + t * s.speed));
+        ctx.globalAlpha = Math.max(0.05, tw);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (!shooting && now > nextShootAt) spawnShooting(now);
+      if (shooting) {
+        const sh = shooting;
+        const tailX = sh.x - sh.vx * 9;
+        const tailY = sh.y - sh.vy * 9;
+        const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
+        grad.addColorStop(0, 'rgba(255,255,255,' + (0.9 * sh.life) + ')');
+        grad.addColorStop(0.25, 'rgba(255,150,60,' + (0.55 * sh.life) + ')');
+        grad.addColorStop(1, 'rgba(255,107,0,0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(sh.x, sh.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+        sh.x += sh.vx;
+        sh.y += sh.vy;
+        sh.life -= 0.012;
+        if (sh.life <= 0 || sh.x < -120 || sh.x > W + 120 || sh.y > H + 60) shooting = null;
+      }
+
+      rafId = requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    if (!prefersReducedMotion) {
+      nextShootAt = performance.now() + 2500;
+      rafId = requestAnimationFrame(frame);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!rafId) {
+          rafId = requestAnimationFrame(frame);
         }
-      }
-    });
+      });
+    }
+  })();
 
-    moveNavIndicator(currentActive);
-  };
-
-  window.addEventListener('scroll', onScrollUpdate, { passive: true });
-  window.addEventListener('resize', () => {
-    const activeLink = document.querySelector('.nav-link.active');
-    moveNavIndicator(activeLink);
-  }, { passive: true });
-  onScrollUpdate();
-
-  // --------------------------------------------------------------------------
-  // 4. MOBILE FULLSCREEN MENU
-  // --------------------------------------------------------------------------
-  const hamburgerBtn = document.getElementById('hamburger-btn');
+  /* ========================================================================
+     3. NAVBAR: GLASS SAAT SCROLL, MENU MOBILE, SCROLLSPY
+     ======================================================================== */
+  const navbar = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger-btn');
   const navMenu = document.getElementById('nav-menu');
 
-  const setMobileMenu = (open) => {
-    if (!hamburgerBtn || !navMenu) return;
-    navMenu.classList.toggle('open', open);
-    hamburgerBtn.classList.toggle('active', open);
-    hamburgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
+  function onScrollNav() {
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', onScrollNav, { passive: true });
+  onScrollNav();
 
-  if (hamburgerBtn) {
-    hamburgerBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !navMenu.classList.contains('open');
-      setMobileMenu(willOpen);
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+    navMenu.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
-  navLinks.forEach((link) => {
-    link.addEventListener('click', () => setMobileMenu(false));
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navMenu && navMenu.classList.contains('open')) {
-      setMobileMenu(false);
-    }
-  });
-
-  // --------------------------------------------------------------------------
-  // 5. ANIMASI 2: INTERACTIVE NETWORK NODE CANVAS (FULL-PAGE BACKGROUND)
-  // --------------------------------------------------------------------------
-  const canvas = document.getElementById('network-canvas');
-  const heroSection = document.getElementById('beranda');
-
-  if (canvas && !prefersReducedMotion) {
-    const ctx = canvas.getContext('2d');
-    let width = 0;
-    let height = 0;
-    let nodes = [];
-    let pageVisible = !document.hidden;
-    const pointer = { x: null, y: null, radius: 150 };
-
-    const initNodes = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      // Jumlah node mengikuti luas viewport, dibatasi agar tetap ringan
-      const count = Math.min(70, Math.max(24, Math.floor((width * height) / 26000)));
-      nodes = [];
-      for (let i = 0; i < count; i++) {
-        nodes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.38,
-          vy: (Math.random() - 0.5) * 0.38,
-          r: Math.random() * 1.6 + 1.1
-        });
+  // Scrollspy
+  const spyLinks = document.querySelectorAll('.nav-link[data-spy]');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        spyLinks.forEach((l) => l.classList.toggle('active', l.dataset.spy === entry.target.id));
       }
-    };
+    });
+  }, { rootMargin: '-38% 0px -55% 0px' });
 
-    initNodes();
+  ['beranda', 'tentang', 'portofolio', 'keahlian', 'sertifikat', 'kontak'].forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec) spyObserver.observe(sec);
+  });
 
-    let resizeTimer = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(initNodes, 150);
-    }, { passive: true });
+  /* ========================================================================
+     4. REVEAL SAAT SCROLL
+     ======================================================================== */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-    if (isFinePointer) {
-      window.addEventListener('mousemove', (e) => {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      }, { passive: true });
+  document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-      document.documentElement.addEventListener('mouseleave', () => {
-        pointer.x = null;
-        pointer.y = null;
+  /* ========================================================================
+     5. TYPEWRITER: NAMA HERO, ROTASI PERAN, JUDUL SEKSI
+     ======================================================================== */
+  function typeText(el, text, speed, done) {
+    if (!el) { if (done) done(); return; }
+    if (prefersReducedMotion) {
+      el.textContent = text;
+      if (done) done();
+      return;
+    }
+    let i = 0;
+    el.textContent = '';
+    (function tick() {
+      if (i <= text.length) {
+        el.textContent = text.slice(0, i);
+        i += 1;
+        setTimeout(tick, speed);
+      } else if (done) {
+        done();
+      }
+    })();
+  }
+
+  function deleteText(el, speed, done) {
+    if (!el) { if (done) done(); return; }
+    let text = el.textContent;
+    (function tick() {
+      if (text.length > 0) {
+        text = text.slice(0, -1);
+        el.textContent = text;
+        setTimeout(tick, speed);
+      } else if (done) {
+        done();
+      }
+    })();
+  }
+
+  // Rotasi peran di hero
+  const ROLES = ['Network Engineering Student', 'Cisco & MikroTik', 'Routing & Switching', 'Subnetting & VLSM'];
+  const roleEl = document.getElementById('hero-role-rotator');
+  let roleIdx = 0;
+
+  function cycleRole() {
+    if (!roleEl || prefersReducedMotion) return;
+    const next = ROLES[roleIdx % ROLES.length];
+    roleIdx += 1;
+    typeText(roleEl, next, 55, () => {
+      setTimeout(() => deleteText(roleEl, 28, cycleRole), 1900);
+    });
+  }
+
+  let heroTyped = false;
+  function startHeroTypewriter() {
+    if (heroTyped) return;
+    heroTyped = true;
+    const nameEl = document.getElementById('hero-typewriter');
+    const name = nameEl ? (nameEl.dataset.text || 'M Farid Ikrom') : 'M Farid Ikrom';
+    if (roleEl) roleEl.textContent = '';
+    typeText(nameEl, name, 85, () => {
+      setTimeout(cycleRole, 350);
+    });
+  }
+
+  // Judul seksi: ketik sekali saat masuk viewport
+  const headingObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        typeText(el, el.dataset.typewriter || '', 48);
+        headingObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  document.querySelectorAll('[data-typewriter]').forEach((el) => headingObserver.observe(el));
+
+  /* ========================================================================
+     6. KARTU ID LANYARD — FISIKA PENDULUM (SERET & LEMPAR)
+     Kartu tergantung pada tali dari titik jangkar di atas panggung.
+     Sudut θ diintegrasikan dengan gravitasi + redaman + hembusan halus;
+     kartu mengikuti dengan pegas kedua (lag) agar terasa lentur.
+     ======================================================================== */
+  (function initLanyard() {
+    const stage = document.getElementById('lanyard-stage');
+    const card = document.getElementById('id-card');
+    const strapLeft = document.getElementById('strap-left');
+    const strapRight = document.getElementById('strap-right');
+    const shine = card ? card.querySelector('.id-card-shine') : null;
+    if (!stage || !card) return;
+
+    stage.style.perspective = '1000px';
+
+    const STRAP_LEN = 168;          // jarak jangkar → titik klip (px)
+    const G_OVER_L = 14;            // gravitasi/panjang (periode ±1,7 dtk)
+    const DAMPING = 0.22;           // redaman ayunan
+    const MAX_ANGLE = 1.15;         // batas sudut saat diseret (rad)
+
+    let stageW = 0, stageH = 0, cardW = 0, cardH = 0;
+    let theta = 0.55;               // sudut awal agar langsung berayun
+    let omega = 0;                  // kecepatan sudut
+    let cardAngle = theta;          // sudut kartu (dengan lag pegas)
+    let cardVel = 0;
+    let dragging = false;
+    let lastPointerAngle = theta;
+    let lastPointerTime = 0;
+    let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+    let shineStart = performance.now() + 1800;
+    let lastT = performance.now();
+    let rafId = null;
+
+    function measure() {
+      stageW = stage.clientWidth;
+      stageH = stage.clientHeight;
+      cardW = card.offsetWidth;
+      cardH = card.offsetHeight;
+    }
+
+    function anchor() {
+      return { x: stageW / 2, y: 0 };
+    }
+
+    function strapPath(x1, y1, x2, y2, sag) {
+      const mx = (x1 + x2) / 2 + Math.sin(theta) * 10;
+      const my = (y1 + y2) / 2 + sag;
+      return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+             ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) +
+             ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+    }
+
+    function render(now) {
+      const a = anchor();
+      const clipX = a.x + STRAP_LEN * Math.sin(theta);
+      const clipY = a.y + STRAP_LEN * Math.cos(theta);
+      const halfCard = cardH / 2 + 8;
+      const cx = clipX + halfCard * Math.sin(cardAngle);
+      const cy = clipY + halfCard * Math.cos(cardAngle);
+
+      // Tali bentuk V dari dua titik atas ke klip
+      if (strapLeft) strapLeft.setAttribute('d', strapPath(a.x - 46, 2, clipX, clipY, 12));
+      if (strapRight) strapRight.setAttribute('d', strapPath(a.x + 46, 2, clipX, clipY, 12));
+
+      const deg = cardAngle * (180 / Math.PI);
+      card.style.transform =
+        'translate(' + (cx - cardW / 2).toFixed(1) + 'px,' + (cy - cardH / 2).toFixed(1) + 'px)' +
+        ' rotate(' + deg.toFixed(2) + 'deg)' +
+        ' rotateY(' + tiltY.toFixed(2) + 'deg)' +
+        ' rotateX(' + tiltX.toFixed(2) + 'deg)';
+
+      // Sapuan kilau berkala
+      if (shine && !prefersReducedMotion) {
+        const cycle = 5600, dur = 950;
+        const elapsed = (now - shineStart) % cycle;
+        if (elapsed < dur) {
+          const p = elapsed / dur;
+          shine.style.transform = 'translateX(' + (-120 + p * 240) + '%)';
+        } else {
+          shine.style.transform = 'translateX(-120%)';
+        }
+      }
+    }
+
+    function step(now) {
+      let dt = (now - lastT) / 1000;
+      lastT = now;
+      dt = Math.min(dt, 0.033); // batasi agar stabil
+
+      if (!dragging) {
+        if (prefersReducedMotion) {
+          theta += (0 - theta) * Math.min(1, dt * 6);
+          omega = 0;
+          cardAngle = theta;
+        } else {
+          const breeze = 0.16 * Math.sin(now / 1000 * 0.55 + 1.3);
+          const alpha = -G_OVER_L * Math.sin(theta) - DAMPING * omega + breeze;
+          omega += alpha * dt;
+          theta += omega * dt;
+          // Pegas kedua: kartu mengejar sudut tali dengan sedikit lag
+          const spring = (theta - cardAngle) * 26 - cardVel * 5.2;
+          cardVel += spring * dt;
+          cardAngle += cardVel * dt;
+        }
+      } else {
+        cardAngle = theta;
+        cardVel = 0;
+      }
+
+      // Tilt halus mengikuti kursor (desktop)
+      tiltX += (targetTiltX - tiltX) * Math.min(1, dt * 8);
+      tiltY += (targetTiltY - tiltY) * Math.min(1, dt * 8);
+
+      render(now);
+      rafId = requestAnimationFrame(step);
+    }
+
+    function pointerAngle(e) {
+      const rect = stage.getBoundingClientRect();
+      const a = anchor();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      let ang = Math.atan2(px - a.x, Math.max(py - a.y, 30));
+      return Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, ang));
+    }
+
+    card.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      card.setPointerCapture(e.pointerId);
+      lastPointerAngle = pointerAngle(e);
+      theta = lastPointerAngle;
+      lastPointerTime = performance.now();
+      omega = 0;
+      e.preventDefault();
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      const ang = pointerAngle(e);
+      const dt = Math.max((now - lastPointerTime) / 1000, 0.008);
+      const instOmega = (ang - lastPointerAngle) / dt;
+      omega = omega * 0.55 + instOmega * 0.45; // haluskan kecepatan lemparan
+      theta = ang;
+      lastPointerAngle = ang;
+      lastPointerTime = now;
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      omega = Math.max(-6.5, Math.min(6.5, omega)); // lemparan
+      cardVel = omega * 0.6;
+    }
+    card.addEventListener('pointerup', endDrag);
+    card.addEventListener('pointercancel', endDrag);
+
+    // Tilt 3D mengikuti kursor di area panggung
+    if (isFinePointer && !prefersReducedMotion) {
+      stage.addEventListener('pointermove', (e) => {
+        if (dragging) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        targetTiltY = nx * 14;
+        targetTiltX = -ny * 10;
       });
-
-      window.addEventListener('blur', () => {
-        pointer.x = null;
-        pointer.y = null;
+      stage.addEventListener('pointerleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
       });
+    }
+
+    measure();
+    window.addEventListener('resize', measure);
+    // Ukur ulang setelah font/gambar termuat agar tinggi kartu akurat
+    window.addEventListener('load', measure);
+
+    if (prefersReducedMotion) {
+      theta = 0;
+      cardAngle = 0;
+      render(performance.now());
+      // Tetap izinkan seret manual tanpa ayunan
+      rafId = requestAnimationFrame(step);
+    } else {
+      rafId = requestAnimationFrame(step);
     }
 
     document.addEventListener('visibilitychange', () => {
-      pageVisible = !document.hidden;
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!rafId) {
+        lastT = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    });
+  })();
+
+  /* ========================================================================
+     7. PORTOFOLIO — COVERFLOW 3D
+     ======================================================================== */
+  (function initCoverflow() {
+    const wrap = document.getElementById('coverflow');
+    if (!wrap) return;
+    const cards = Array.from(wrap.querySelectorAll('.cover-card'));
+    const prevBtn = document.getElementById('cover-prev');
+    const nextBtn = document.getElementById('cover-next');
+    const dotsBox = document.getElementById('cover-dots');
+    const n = cards.length;
+    let active = 0;
+
+    // Buat titik indikator
+    const dots = cards.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'cover-dot';
+      d.setAttribute('aria-label', 'Ke kartu ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      if (dotsBox) dotsBox.appendChild(d);
+      return d;
     });
 
-    const drawNetwork = () => {
-      if (pageVisible && ctx) {
-        ctx.clearRect(0, 0, width, height);
-        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-        const rgb = isLight ? '35, 40, 51' : '201, 205, 212';
-        const maxDist = window.innerWidth < 768 ? 100 : 135;
-
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-
-          // Reaksi halus mendekati kursor
-          if (pointer.x !== null && pointer.y !== null) {
-            const dxm = pointer.x - n.x;
-            const dym = pointer.y - n.y;
-            const distM = Math.sqrt(dxm * dxm + dym * dym);
-            if (distM < pointer.radius && distM > 1) {
-              n.x += (dxm / distM) * 0.35;
-              n.y += (dym / distM) * 0.35;
-
-              const pAlpha = (1 - distM / pointer.radius) * 0.35;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(pointer.x, pointer.y);
-              ctx.strokeStyle = `rgba(${rgb}, ${pAlpha})`;
-              ctx.lineWidth = 0.9;
-              ctx.stroke();
-            }
-          }
-
-          n.x += n.vx;
-          n.y += n.vy;
-
-          if (n.x < 0 || n.x > width) n.vx *= -1;
-          if (n.y < 0 || n.y > height) n.vy *= -1;
-
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${rgb}, 0.52)`;
-          ctx.fill();
-
-          for (let j = i + 1; j < nodes.length; j++) {
-            const n2 = nodes[j];
-            const dx = n.x - n2.x;
-            const dy = n.y - n2.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < maxDist) {
-              const alpha = (1 - dist / maxDist) * 0.22;
-              ctx.beginPath();
-              ctx.moveTo(n.x, n.y);
-              ctx.lineTo(n2.x, n2.y);
-              ctx.strokeStyle = `rgba(${rgb}, ${alpha})`;
-              ctx.lineWidth = 0.75;
-              ctx.stroke();
-            }
-          }
-        }
-      }
-      requestAnimationFrame(drawNetwork);
-    };
-
-    requestAnimationFrame(drawNetwork);
-  }
-
-  // --------------------------------------------------------------------------
-  // 6. ANIMASI 5: CURSOR SPOTLIGHT & GLASS CARD HOVER GLOW
-  // --------------------------------------------------------------------------
-  const spotlight = document.getElementById('cursor-spotlight');
-  const glassCards = document.querySelectorAll('.glass-spotlight');
-
-  if (isFinePointer && !prefersReducedMotion) {
-    if (spotlight) {
-      let targetX = window.innerWidth / 2;
-      let targetY = window.innerHeight / 2;
-      let currX = targetX;
-      let currY = targetY;
-      let active = false;
-
-      window.addEventListener('mousemove', (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!active) {
-          spotlight.classList.add('is-active');
-          active = true;
-        }
-      }, { passive: true });
-
-      const loopSpotlight = () => {
-        currX += (targetX - currX) * 0.12;
-        currY += (targetY - currY) * 0.12;
-        spotlight.style.transform = `translate3d(${currX - 280}px, ${currY - 280}px, 0)`;
-        requestAnimationFrame(loopSpotlight);
-      };
-      requestAnimationFrame(loopSpotlight);
+    function signedOffset(i) {
+      let off = i - active;
+      if (off > n / 2) off -= n;
+      if (off < -n / 2) off += n;
+      return off;
     }
 
-    glassCards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      }, { passive: true });
+    function layout() {
+      cards.forEach((card, i) => {
+        const off = signedOffset(i);
+        const abs = Math.abs(off);
+        const x = off * 60;                    // % geser horizontal
+        const z = -abs * 190;                  // kedalaman
+        const rot = off * -40;                 // putar Y
+        const scale = 1 - abs * 0.07;
+        card.style.transform =
+          'translate(-50%, -50%) translateX(' + x + '%) translateZ(' + z + 'px)' +
+          ' rotateY(' + rot + 'deg) scale(' + scale + ')';
+        card.style.zIndex = String(20 - abs);
+        card.style.opacity = abs >= 2 ? '0.35' : '1';
+        card.classList.toggle('is-active', off === 0);
+        card.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
+        const link = card.querySelector('.cover-btn');
+        if (link) link.tabIndex = off === 0 ? 0 : -1;
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === active));
+    }
+
+    function goTo(i) {
+      active = ((i % n) + n) % n;
+      layout();
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(active - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(active + 1));
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', (e) => {
+        if (i !== active) {
+          e.preventDefault();
+          goTo(i);
+        }
+      });
     });
-  }
 
-  // --------------------------------------------------------------------------
-  // 7. ANIMASI 4: HERO PHOTO PARALLAX (MOUSE & SCROLL)
-  // --------------------------------------------------------------------------
-  const photoParallaxEl = document.getElementById('hero-photo-parallax');
-  if (photoParallaxEl && heroSection && isFinePointer && !prefersReducedMotion) {
-    let targetPX = 0;
-    let targetPY = 0;
-    let curPX = 0;
-    let curPY = 0;
+    wrap.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+    });
 
-    heroSection.addEventListener('mousemove', (e) => {
-      const rect = heroSection.getBoundingClientRect();
-      targetPX = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
-      targetPY = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+    // Geser sentuh
+    let touchX = null;
+    wrap.addEventListener('touchstart', (e) => {
+      touchX = e.touches[0].clientX;
+    }, { passive: true });
+    wrap.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 42) goTo(active + (dx < 0 ? 1 : -1));
+      touchX = null;
     }, { passive: true });
 
-    heroSection.addEventListener('mouseleave', () => {
-      targetPX = 0;
-      targetPY = 0;
-    });
+    layout();
+  })();
 
-    const loopParallax = () => {
-      curPX += (targetPX - curPX) * 0.08;
-      curPY += (targetPY - curPY) * 0.08;
-      const scrollShift = Math.min((window.pageYOffset || 0) * 0.06, 48);
-      photoParallaxEl.style.transform = `translate3d(${curPX}px, ${curPY + scrollShift}px, 0)`;
-      requestAnimationFrame(loopParallax);
-    };
-    requestAnimationFrame(loopParallax);
-  }
+  /* ========================================================================
+     8. KEAHLIAN — IKON MENGORBIT (ELIPS MIRING, LABEL TETAP TEGAK)
+     ======================================================================== */
+  (function initOrbit() {
+    const stage = document.getElementById('orbit-stage');
+    if (!stage) return;
+    const items = Array.from(stage.querySelectorAll('[data-orbit]'));
+    if (!items.length) return;
 
-  // --------------------------------------------------------------------------
-  // 8. ANIMASI 6: MAGNETIC BUTTONS
-  // --------------------------------------------------------------------------
-  const magneticBtns = document.querySelectorAll('.btn-magnetic');
-  if (isFinePointer && !prefersReducedMotion) {
-    magneticBtns.forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - rect.left - rect.width / 2) * 0.24;
-        const dy = (e.clientY - rect.top - rect.height / 2) * 0.24;
-        btn.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translate3d(0, 0, 0)';
-      });
-    });
-  }
+    const SPEED = 0.14; // rad/detik
+    let angle = 0;
+    let lastT = performance.now();
+    let paused = false;
+    let rafId = null;
+    let sizes = [];
 
-  // --------------------------------------------------------------------------
-  // 9. ANIMASI 7: 3D TILT + GLARE PADA KARTU KARYA
-  // --------------------------------------------------------------------------
-  const tiltCards = document.querySelectorAll('.project-glass-card');
-  if (isFinePointer && !prefersReducedMotion) {
-    tiltCards.forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rotX = ((y - rect.height / 2) / (rect.height / 2)) * -5.5;
-        const rotY = ((x - rect.width / 2) / (rect.width / 2)) * 5.5;
-        card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-      });
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 10. ANIMASI 8 & 12: SCROLL REVEAL, TITLE LINES & TOOLS WAVE STAGGER
-  // --------------------------------------------------------------------------
-  const revealEls = document.querySelectorAll('.reveal');
-  const titleLines = document.querySelectorAll('.section-title-line');
-  const toolsGrid = document.getElementById('tools-grid');
-  const toolTiles = document.querySelectorAll('.tool-tile');
-
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const revObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '0px 0px -40px 0px', threshold: 0.1 }
-    );
-    revealEls.forEach((el) => revObserver.observe(el));
-
-    const lineObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('drawn');
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    titleLines.forEach((line) => lineObserver.observe(line));
-
-    // Tools Wave Stagger
-    if (toolsGrid) {
-      const toolsObserver = new IntersectionObserver(
-        (entries, obs) => {
-          if (entries[0].isIntersecting) {
-            toolTiles.forEach((tile, idx) => {
-              setTimeout(() => tile.classList.add('is-visible'), idx * 65);
-            });
-            obs.unobserve(toolsGrid);
-          }
-        },
-        { threshold: 0.18 }
-      );
-      toolsObserver.observe(toolsGrid);
-    }
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-    titleLines.forEach((line) => line.classList.add('drawn'));
-    toolTiles.forEach((tile) => tile.classList.add('is-visible'));
-  }
-
-  // --------------------------------------------------------------------------
-  // 11. ANIMASI 10: STATISTIK COUNT-UP + PULSE ICON
-  // --------------------------------------------------------------------------
-  const statsBar = document.querySelector('.stats-glass-bar');
-  const statValues = document.querySelectorAll('.stat-num-value[data-target]');
-
-  const animateCount = (el) => {
-    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
-    const col = el.closest('.stat-col');
-
-    if (prefersReducedMotion || target <= 0) {
-      el.textContent = target;
-      return;
+    function measure() {
+      sizes = items.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight }));
     }
 
-    const duration = 1400;
-    const startTime = performance.now();
+    function place() {
+      const W = stage.clientWidth;
+      const H = stage.clientHeight;
+      const cx = W / 2;
+      const cy = H / 2;
+      const rx = W * 0.40;
+      const ry = H * 0.33;
+      items.forEach((el, i) => {
+        const a = angle + (i * Math.PI * 2) / items.length;
+        const x = cx + rx * Math.cos(a);
+        const y = cy + ry * Math.sin(a);
+        const depth = (Math.sin(a) + 1) / 2; // 0 belakang, 1 depan
+        const scale = 0.7 + depth * 0.42;
+        const w = sizes[i] ? sizes[i].w : 110;
+        const h = sizes[i] ? sizes[i].h : 38;
+        el.style.transform =
+          'translate(' + (x - w / 2).toFixed(1) + 'px,' + (y - h / 2).toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+        el.style.opacity = (0.4 + depth * 0.6).toFixed(2);
+        el.style.zIndex = String(2 + Math.round(depth * 8));
+      });
+    }
 
-    const step = (now) => {
-      const p = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.floor(eased * target);
-      if (p < 1) {
-        requestAnimationFrame(step);
-      } else {
-        el.textContent = target;
-        if (col) col.classList.add('counted');
-      }
-    };
-    requestAnimationFrame(step);
-  };
+    function step(now) {
+      const dt = Math.min((now - lastT) / 1000, 0.05);
+      lastT = now;
+      if (!paused) angle += SPEED * dt;
+      place();
+      rafId = requestAnimationFrame(step);
+    }
 
-  if (statsBar && 'IntersectionObserver' in window) {
-    let statsDone = false;
-    const statsObs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !statsDone) {
-          statsDone = true;
-          statValues.forEach((el) => animateCount(el));
-          statsObs.unobserve(statsBar);
+    measure();
+    place();
+    window.addEventListener('resize', () => { measure(); place(); });
+    window.addEventListener('load', () => { measure(); place(); });
+
+    if (!prefersReducedMotion) {
+      stage.addEventListener('mouseenter', () => { paused = true; });
+      stage.addEventListener('mouseleave', () => { paused = false; });
+      rafId = requestAnimationFrame(step);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!rafId) {
+          lastT = performance.now();
+          rafId = requestAnimationFrame(step);
         }
-      },
-      { threshold: 0.25 }
-    );
-    statsObs.observe(statsBar);
-  } else {
-    statValues.forEach((el) => {
-      el.textContent = el.getAttribute('data-target') || '0';
-    });
-  }
-
-  // --------------------------------------------------------------------------
-  // 12. ANIMASI 11: PROSES KERJA SVG DRAW (HORIZONTAL & VERTICAL)
-  // --------------------------------------------------------------------------
-  const workflowSection = document.getElementById('proses');
-  const lineH = document.getElementById('workflow-line-h');
-  const lineV = document.getElementById('workflow-line-v');
-  const workflowSteps = document.querySelectorAll('.workflow-step-item');
-
-  if (workflowSection && !prefersReducedMotion) {
-    const updateWorkflow = () => {
-      const rect = workflowSection.getBoundingClientRect();
-      const winH = window.innerHeight;
-      const start = winH * 0.82;
-      const span = rect.height + winH * 0.25;
-      const progress = Math.max(0, Math.min(1, (start - rect.top) / span));
-
-      if (lineH) {
-        lineH.style.strokeDashoffset = `${1000 - progress * 1000}`;
-      }
-      if (lineV) {
-        lineV.style.height = `${progress * 100}%`;
-      }
-
-      const thresholds = [0.08, 0.26, 0.46, 0.66, 0.84];
-      workflowSteps.forEach((step, idx) => {
-        step.classList.toggle('active', progress >= thresholds[idx]);
       });
-    };
+    }
+  })();
 
-    window.addEventListener('scroll', updateWorkflow, { passive: true });
-    updateWorkflow();
-  } else {
-    workflowSteps.forEach((step) => step.classList.add('active'));
-  }
+  /* ========================================================================
+     9. FORM KONTAK → WHATSAPP
+     ======================================================================== */
+  (function initContactForm() {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    const errorBox = document.getElementById('form-error');
 
-  // --------------------------------------------------------------------------
-  // 13. TOMBOL KEMBALI KE ATAS
-  // --------------------------------------------------------------------------
-  const backToTopBtn = document.getElementById('back-to-top');
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('form-nama').value.trim();
+      const email = document.getElementById('form-email').value.trim();
+      const pesan = document.getElementById('form-pesan').value.trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!nama || !emailOk || !pesan) {
+        if (errorBox) errorBox.hidden = false;
+        return;
+      }
+      if (errorBox) errorBox.hidden = true;
+
+      const text = 'Halo Farid, saya ' + nama + ' (' + email + ').\n\n' + pesan;
+      const url = 'https://wa.me/6287892739547?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener');
+    });
+  })();
+
+  /* ========================================================================
+     10. TOMBOL KEMBALI KE ATAS
+     ======================================================================== */
+  const backTop = document.getElementById('back-to-top');
+  if (backTop) {
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+    backTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     });
   }
 });

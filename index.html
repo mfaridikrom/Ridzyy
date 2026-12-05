@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO & Meta Tags Network Engineer -->
+  <!-- SEO & Meta Tags -->
   <title>M Farid Ikrom | Portofolio Network Engineer (Mahasiswa Ilmu Komputer)</title>
   <meta name="description" content="Portofolio pribadi M Farid Ikrom, mahasiswa S1 Ilmu Komputer Universitas Bumigora. Fokus di bidang Network Engineer: perancangan topologi, routing & switching, serta pengelolaan jaringan komputer.">
   <meta name="author" content="M Farid Ikrom">
   <meta name="keywords" content="M Farid Ikrom, Network Engineer, Jaringan Komputer, Cisco Packet Tracer, MikroTik, Universitas Bumigora, Ilmu Komputer, Mataram">
-  <meta name="theme-color" content="#12151B" id="meta-theme-color">
+  <meta name="theme-color" content="#050505">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -20,649 +20,157 @@
   <meta property="og:description" content="Mahasiswa Ilmu Komputer Universitas Bumigora dengan fokus bidang Network Engineer — membangun dan mengelola jaringan komputer yang stabil, aman, dan efisien.">
   <meta property="og:image" content="assets/images/profile.png">
 
-  <!-- Anti-FOUC: Terapkan tema tersimpan sebelum halaman dirender -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('mfi_network_theme');
-        if (saved === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          var meta = document.getElementById('meta-theme-color');
-          if (meta) meta.setAttribute('content', '#F2F3F5');
-        }
-      } catch (e) {}
-    })();
-  </script>
-
-  <!-- Google Fonts: Bebas Neue (Headline Perak) & Plus Jakarta Sans (Body & UI) -->
+  <!-- Google Fonts: Poppins (Heading), Inter (Body), JetBrains Mono (Label) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Lucide Icons (CDN Ikon Garis Tipis Seragam) -->
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 
-  <!-- Stylesheet Utama (Path Relatif untuk GitHub Pages) -->
+  <!-- Stylesheet Utama -->
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Fallback jika JavaScript dimatikan -->
   <noscript>
     <style>
       #preloader { display: none !important; }
-      .hero-headline-line, .hero-portrait-img, .reveal, .tool-tile {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .section-title-line { width: 120px !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .typewriter-text::after { content: attr(data-text); }
     </style>
   </noscript>
 </head>
 <body>
 
   <!-- ========================================================================
-       ANIMASI 13: SCROLL PROGRESS BAR
+       PRELOADER DUA TAHAP: PERSEN ORANYE + "welcome to my website"
        ======================================================================== -->
-  <div id="scroll-progress-bar" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       ANIMASI 5: CURSOR SPOTLIGHT GLOW (DESKTOP ONLY)
-       ======================================================================== -->
-  <div id="cursor-spotlight" aria-hidden="true"></div>
-
-  <!-- ========================================================================
-       ANIMASI 2: INTERACTIVE NETWORK NODE CANVAS (FULL-PAGE BACKGROUND)
-       ======================================================================== -->
-  <canvas id="network-canvas" aria-hidden="true"></canvas>
-
-  <!-- ========================================================================
-       ANIMASI 1: PRELOADER SINEMATIK (MAKSIMAL 1.2 DETIK)
-       ======================================================================== -->
-  <div id="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-name-mask">
-        <span class="preloader-name">M FARID IKROM</span>
+  <div id="preloader" role="status" aria-label="Memuat halaman">
+    <div class="preloader-stage preloader-stage-count" id="preloader-count-stage">
+      <span class="preloader-percent"><span id="preloader-num">0</span><span class="preloader-percent-sign">%</span></span>
+      <div class="preloader-bar-track">
+        <div class="preloader-bar-fill" id="preloader-bar"></div>
       </div>
-      <div class="preloader-line-track">
-        <div class="preloader-line-bar"></div>
-      </div>
-      <span class="preloader-role">NETWORK ENGINEER</span>
+      <span class="preloader-hint">KLIK UNTUK LEWATI</span>
+    </div>
+    <div class="preloader-stage preloader-stage-welcome" id="preloader-welcome-stage" aria-hidden="true">
+      <span class="preloader-welcome-text">welcome to my website</span>
     </div>
   </div>
 
   <!-- ========================================================================
-       1. NAVBAR (STICKY, BERSIH & MINIMALIS)
+       LATAR BINTANG (STARFIELD CANVAS, FULL-PAGE)
+       ======================================================================== -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       NAVBAR PILL KACA MELAYANG
        ======================================================================== -->
   <header class="navbar" id="navbar">
-    <div class="container">
+    <div class="nav-pill">
+      <a href="#beranda" class="nav-logo" aria-label="Beranda M Farid Ikrom">&lt;Farid<span class="logo-dot">.</span>&gt;</a>
 
-      <!-- Kiri: Nama Bersih Tanpa Logo/Monogram -->
-      <a href="#beranda" class="nav-brand" aria-label="Beranda M Farid Ikrom">
-        M Farid Ikrom
-      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigasi Utama">
+        <a href="#beranda" class="nav-link active" data-spy="beranda">Beranda</a>
+        <a href="#tentang" class="nav-link" data-spy="tentang">Tentang</a>
+        <a href="#portofolio" class="nav-link" data-spy="portofolio">Portofolio</a>
+        <a href="#keahlian" class="nav-link" data-spy="keahlian">Keahlian</a>
+        <a href="#sertifikat" class="nav-link" data-spy="sertifikat">Sertifikat</a>
+        <a href="#kontak" class="nav-link" data-spy="kontak">Kontak</a>
+      </nav>
 
-      <!-- Tengah/Kanan: Menu Navigasi Inti + Indikator Geser -->
-      <div class="nav-right-group">
-        <nav id="nav-menu" class="nav-menu" aria-label="Navigasi Utama">
-          <a href="#karya" class="nav-link" data-text="Karya"><span>Karya</span></a>
-          <a href="#kemampuan" class="nav-link" data-text="Kemampuan"><span>Kemampuan</span></a>
-          <a href="#proses" class="nav-link" data-text="Tentang"><span>Tentang</span></a>
-          <a href="#kontak" class="nav-link" data-text="Kontak"><span>Kontak</span></a>
-          <span class="nav-active-indicator" id="nav-indicator" aria-hidden="true"></span>
-        </nav>
-
-        <!-- Toggle Tema (Dark / Light) -->
-        <button id="theme-toggle" class="theme-toggle-btn" type="button" aria-label="Beralih ke mode terang" title="Ganti Mode Tampilan">
-          <i data-lucide="sun" class="icon-sun" aria-hidden="true"></i>
-          <i data-lucide="moon" class="icon-moon" aria-hidden="true"></i>
-        </button>
-
-        <!-- Hamburger Mobile -->
-        <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <div class="nav-socials">
+        <a href="https://github.com/mfaridikrom" target="_blank" rel="noopener noreferrer" aria-label="GitHub M Farid Ikrom" title="GitHub">
+          <i data-lucide="github" aria-hidden="true"></i>
+        </a>
+        <a href="https://instagram.com/riidzz._" target="_blank" rel="noopener noreferrer" aria-label="Instagram M Farid Ikrom" title="Instagram">
+          <i data-lucide="instagram" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:mfaridikrom@gmail.com" aria-label="Email M Farid Ikrom" title="Email">
+          <i data-lucide="mail" aria-hidden="true"></i>
+        </a>
       </div>
 
+      <button class="hamburger-btn" id="hamburger-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
   <main>
     <!-- ======================================================================
-         2. HERO SECTION (MIN 100VH DESKTOP, BERSIH & FOKUS)
+         HERO: TYPEWRITER + KARTU ID LANYARD BERAYUN
          ====================================================================== -->
-    <section class="hero-section" id="beranda" aria-labelledby="hero-title">
-
+    <section class="hero" id="beranda" aria-labelledby="hero-name">
       <div class="container hero-grid">
 
-        <!-- Kolom Kiri: Headline Raksasa, Deskripsi, Aksi -->
+        <!-- Kiri: teks -->
         <div class="hero-content">
-          <!-- Animasi 3: Masked Headline Reveal + Metallic Silver Shimmer -->
-          <h1 class="hero-headline-group" id="hero-title">
-            <span class="headline-mask">
-              <span class="hero-headline-line headline-network">NETWORK</span>
-            </span>
-            <span class="headline-mask">
-              <span class="hero-headline-line headline-engineer">ENGINEER</span>
-            </span>
+          <span class="hero-badge reveal">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            TERBUKA UNTUK FREELANCE &amp; MAGANG
+          </span>
+
+          <p class="hero-eyebrow reveal">HALO, SAYA</p>
+
+          <h1 class="hero-name" id="hero-name">
+            <span class="typewriter-text" id="hero-typewriter" data-text="M Farid Ikrom"></span><span class="type-cursor" aria-hidden="true"></span>
           </h1>
 
-          <p class="hero-bio-p reveal-hero">
+          <p class="hero-role reveal">
+            <span class="role-prefix">&gt;</span>
+            <span id="hero-role-rotator">Network Engineering Student</span><span class="type-cursor role-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-bio reveal">
             Fokus membangun dan mengelola jaringan komputer yang stabil, aman, dan efisien. Sebagai mahasiswa Ilmu Komputer, saya terus mengasah kemampuan praktik di bidang routing, switching, dan arsitektur jaringan modern.
           </p>
 
-          <div class="hero-cta-group reveal-hero">
-            <!-- Animasi 6: Magnetic Button + Sheen Sweep -->
-            <a href="#karya" class="btn-magnetic">
-              <span>Lihat Karya</span>
+          <div class="hero-cta reveal">
+            <a href="#portofolio" class="btn btn-orange">
+              <span>Lihat Tools</span>
               <i data-lucide="arrow-down-right" aria-hidden="true"></i>
             </a>
-
-            <a href="assets/CV_M_Farid_Ikrom.pdf" download="CV_M_Farid_Ikrom.pdf" target="_blank" rel="noopener noreferrer" class="link-download-cv" title="Unduh Curriculum Vitae">
+            <a href="assets/CV_M_Farid_Ikrom.pdf" download="CV_M_Farid_Ikrom.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               <i data-lucide="download" aria-hidden="true"></i>
-              <span class="link-roll" data-text="Unduh CV"><span>Unduh CV</span></span>
+              <span>Unduh CV</span>
             </a>
           </div>
+
+          <p class="hero-drag-hint reveal">
+            <i data-lucide="move" aria-hidden="true"></i>
+            Psst — kartu ID di samping bisa kamu seret &amp; lempar.
+          </p>
         </div>
 
-        <!-- Kolom Kanan: Animasi 4 Foto Potret Cutout, Floating, Parallax & Arc -->
-        <div class="hero-visual-area">
-          <div class="hero-photo-wrapper" id="hero-photo-parallax">
-            <!-- Ambient Radial Silver Glow -->
-            <div class="hero-photo-glow" aria-hidden="true"></div>
-
-            <!-- Rotating Orbital Arc Rings -->
-            <div class="rotating-arc arc-outer" aria-hidden="true"></div>
-            <div class="rotating-arc arc-inner" aria-hidden="true"></div>
-
-            <!-- Subtle Twinkling Star -->
-            <span class="hero-star" aria-hidden="true">✦</span>
-
-            <!--
-              TODO: ganti src jika ingin memakai foto potret cutout baru.
-              Tersedia fallback vektor di assets/images/profile-cutout.svg
-            -->
-            <div class="hero-float-wrap">
-              <img
-                src="assets/images/profile.png"
-                alt="Potret M Farid Ikrom — Network Engineer"
-                class="hero-portrait-img"
-                width="440"
-                height="560"
-                onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';"
-              >
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         3. KARYA PILIHAN (KARTU GLASS BESAR + 3D TILT & GLARE)
-         ====================================================================== -->
-    <section class="section" id="karya" aria-labelledby="karya-heading">
-      <div class="container">
-
-        <div class="section-head-editorial reveal">
-          <div>
-            <div class="section-tag-row">
-              <span class="section-prefix-num">01 /</span>
-              <span class="section-small-badge">KARYA PILIHAN</span>
-            </div>
-            <h2 class="section-main-title" id="karya-heading">TOOLS JARINGAN</h2>
-          </div>
-          <div class="section-title-line" aria-hidden="true"></div>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- ================================================================
-               KARTU KARYA — SUBNET & VLSM CALCULATOR (LIVE DEMO)
-               ================================================================ -->
-          <article class="project-glass-card glass-spotlight reveal stagger-1">
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="project-card-media">
-              <img
-                src="assets/images/subnet-calculator.svg"
-                alt="Subnet dan VLSM Calculator — tool web interaktif untuk perencanaan IPv4"
-                class="project-card-img"
-                width="480"
-                height="300"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';"
-              >
-            </div>
-
-            <div class="project-card-content">
-              <span class="project-type-tag">WEB TOOL &amp; JAVASCRIPT</span>
-              <h3 class="project-title">Subnet &amp; VLSM Calculator</h3>
-              <p class="project-desc-text">
-                Tool web interaktif untuk menghitung subnet IPv4 dan merencanakan alokasi VLSM: network, broadcast, range host, hingga tabel pembagian jaringan per segmen yang siap disalin.
-              </p>
-
-              <div class="project-bottom-row">
-                <div class="project-tech-badges">
-                  <span class="proto-badge">Subnetting</span>
-                  <span class="proto-badge">VLSM</span>
-                  <span class="proto-badge">CIDR</span>
-                </div>
-
-                <a href="subnet-calculator/" class="btn-circle-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buka live demo Subnet dan VLSM Calculator">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               KARTU KARYA — MIKROTIK CONFIG GENERATOR (LIVE DEMO)
-               ================================================================ -->
-          <article class="project-glass-card glass-spotlight reveal stagger-2">
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="project-card-media">
-              <img
-                src="assets/images/mikrotik-config-generator.svg"
-                alt="MikroTik Config Generator — pembuat script RouterOS untuk DHCP, NAT, firewall, dan Simple Queue"
-                class="project-card-img"
-                width="480"
-                height="300"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';"
-              >
-            </div>
-
-            <div class="project-card-content">
-              <span class="project-type-tag">ROUTEROS &amp; JAVASCRIPT</span>
-              <h3 class="project-title">MikroTik Config Generator</h3>
-              <p class="project-desc-text">
-                Generator script RouterOS siap salin dan unduh (.rsc): setup gateway, DHCP server, NAT, firewall dasar, serta limit bandwidth lewat Simple Queue — lengkap dengan preset kantor, kos, dan lab sekolah.
-              </p>
-
-              <div class="project-bottom-row">
-                <div class="project-tech-badges">
-                  <span class="proto-badge">MikroTik</span>
-                  <span class="proto-badge">RouterOS</span>
-                  <span class="proto-badge">DHCP NAT</span>
-                </div>
-
-                <a href="mikrotik-config-generator/" class="btn-circle-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buka live demo MikroTik Config Generator">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               KARTU KARYA — LANDING PAGE JASA JARINGAN (LIVE DEMO)
-               ================================================================ -->
-          <article class="project-glass-card glass-spotlight reveal stagger-3">
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="project-card-media">
-              <img
-                src="assets/images/jasa-jaringan.svg"
-                alt="Landing Page Jasa Jaringan — layanan setting MikroTik dan WiFi untuk kos, kantor, dan UMKM di Mataram"
-                class="project-card-img"
-                width="480"
-                height="300"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';"
-              >
-            </div>
-
-            <div class="project-card-content">
-              <span class="project-type-tag">LANDING PAGE &amp; JASA</span>
-              <h3 class="project-title">Jasa Jaringan Mataram</h3>
-              <p class="project-desc-text">
-                Landing page layanan setting MikroTik dan WiFi untuk kos, kantor, dan UMKM di Mataram: daftar layanan, paket, cara kerja, dan konsultasi langsung via WhatsApp.
-              </p>
-
-              <div class="project-bottom-row">
-                <div class="project-tech-badges">
-                  <span class="proto-badge">MikroTik</span>
-                  <span class="proto-badge">WiFi</span>
-                  <span class="proto-badge">Landing Page</span>
-                </div>
-
-                <a href="jasa-jaringan/" class="btn-circle-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buka live demo Jasa Jaringan Mataram">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               KARTU KARYA — CISCO PACKET TRACER CONFIG GENERATOR (LIVE DEMO)
-               ================================================================ -->
-          <article class="project-glass-card glass-spotlight reveal stagger-4">
-            <div class="card-glare" aria-hidden="true"></div>
-            <div class="project-card-media">
-              <img
-                src="assets/images/packet-tracer-config-generator.svg"
-                alt="Cisco Packet Tracer Config Generator — generator config Cisco IOS untuk router, switch, VLAN, dan OSPF"
-                class="project-card-img"
-                width="480"
-                height="300"
-                loading="lazy"
-                onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';"
-              >
-            </div>
-
-            <div class="project-card-content">
-              <span class="project-type-tag">CISCO IOS &amp; JAVASCRIPT</span>
-              <h3 class="project-title">Cisco Packet Tracer Config Generator</h3>
-              <p class="project-desc-text">
-                Generator config Cisco IOS siap salin untuk Packet Tracer — router, switch L2/L3, VLAN, DHCP, NAT, OSPF dan SSH, lengkap dengan preset lab, kantor, dan kampus.
-              </p>
-
-              <div class="project-bottom-row">
-                <div class="project-tech-badges">
-                  <span class="proto-badge">Cisco</span>
-                  <span class="proto-badge">Packet Tracer</span>
-                  <span class="proto-badge">VLAN OSPF</span>
-                </div>
-
-                <a href="packet-tracer-config-generator/" class="btn-circle-arrow" target="_blank" rel="noopener noreferrer" aria-label="Buka live demo Cisco Packet Tracer Config Generator">
-                  <i data-lucide="arrow-up-right" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         5. KEMAMPUAN & TOOLS (2 KOLOM DESKTOP, BERTUMPUK DI MOBILE)
-         ====================================================================== -->
-    <section class="section" id="kemampuan" aria-labelledby="kemampuan-heading">
-      <div class="container">
-
-        <div class="section-head-editorial reveal">
-          <div>
-            <div class="section-tag-row">
-              <span class="section-prefix-num">02 /</span>
-              <span class="section-small-badge">KOMPETENSI &amp; ALAT</span>
-            </div>
-            <h2 class="section-main-title" id="kemampuan-heading">KEMAMPUAN &amp; TOOLS</h2>
-          </div>
-          <div class="section-title-line" aria-hidden="true"></div>
-        </div>
-
-        <div class="skills-two-col">
-
-          <!-- Kiri: 6 Kemampuan Inti -->
-          <div class="skills-left-col">
-            <h3 class="subhead-editorial reveal">
-              <i data-lucide="layers" aria-hidden="true"></i>
-              <span>Kemampuan Inti</span>
-            </h3>
-
-            <div class="core-skills-grid">
-              <div class="core-skill-card glass-spotlight reveal stagger-1">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="globe" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Dasar Jaringan Komputer</h4>
-                <p class="core-skill-desc">
-                  Memahami cara kerja komunikasi data, arsitektur TCP/IP, dan pemetaan 7 lapisan model OSI.
-                </p>
-              </div>
-
-              <div class="core-skill-card glass-spotlight reveal stagger-2">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="git-fork" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Routing &amp; Switching</h4>
-                <p class="core-skill-desc">
-                  Berlatih konfigurasi static routing, dasar routing dinamis, serta segmentasi VLAN dan trunking.
-                </p>
-              </div>
-
-              <div class="core-skill-card glass-spotlight reveal stagger-3">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="binary" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Subnetting &amp; IP Addressing</h4>
-                <p class="core-skill-desc">
-                  Menghitung pembagian blok jaringan IPv4 memakai FLSM, VLSM, dan notasi CIDR secara terstruktur — termasuk lewat Subnet &amp; VLSM Calculator interaktif yang saya bangun.
-                </p>
-              </div>
-
-              <div class="core-skill-card glass-spotlight reveal stagger-1">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Konfigurasi Perangkat Jaringan</h4>
-                <p class="core-skill-desc">
-                  Mempelajari pengaturan dasar router, managed switch, dan access point baik lewat CLI maupun GUI — termasuk lewat MikroTik Config Generator yang saya bangun untuk script RouterOS.
-                </p>
-              </div>
-
-              <div class="core-skill-card glass-spotlight reveal stagger-2">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="shield-check" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Keamanan Jaringan Dasar</h4>
-                <p class="core-skill-desc">
-                  Menerapkan aturan firewall filter dasar, pembatasan akses port, dan pengamanan kredensial perangkat.
-                </p>
-              </div>
-
-              <div class="core-skill-card glass-spotlight reveal stagger-3">
-                <div class="skill-ic-wrap">
-                  <i data-lucide="activity" aria-hidden="true"></i>
-                </div>
-                <h4 class="core-skill-title">Troubleshooting Jaringan</h4>
-                <p class="core-skill-desc">
-                  Melacak sumber gangguan koneksi menggunakan ping, traceroute, pemeriksaan routing table, dan log.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Kanan: Tools & Teknologi + Pendidikan & Sertifikat -->
-          <div class="skills-right-col">
-
-            <!-- Tools & Teknologi (Animasi 12: Wave Stagger & Float Hover) -->
-            <div class="tools-glass-panel glass-spotlight reveal">
-              <h3 class="subhead-editorial">
-                <i data-lucide="wrench" aria-hidden="true"></i>
-                <span>Tools &amp; Teknologi</span>
-              </h3>
-
-              <!-- TODO: sesuaikan daftar tools sesuai yang kamu gunakan -->
-              <div class="tools-tiles-grid" id="tools-grid">
-                <div class="tool-tile">
-                  <i data-lucide="network" aria-hidden="true"></i>
-                  <span class="tool-tile-name">Packet Tracer</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="router" aria-hidden="true"></i>
-                  <span class="tool-tile-name">MikroTik</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="terminal" aria-hidden="true"></i>
-                  <span class="tool-tile-name">Linux</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="git-branch" aria-hidden="true"></i>
-                  <span class="tool-tile-name">Git &amp; GitHub</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="code-2" aria-hidden="true"></i>
-                  <span class="tool-tile-name">VS Code</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="file-code-2" aria-hidden="true"></i>
-                  <span class="tool-tile-name">Python</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="braces" aria-hidden="true"></i>
-                  <span class="tool-tile-name">JavaScript</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="file-code" aria-hidden="true"></i>
-                  <span class="tool-tile-name">HTML</span>
-                </div>
-                <div class="tool-tile">
-                  <i data-lucide="palette" aria-hidden="true"></i>
-                  <span class="tool-tile-name">CSS</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pendidikan -->
-            <div class="edu-cert-glass-panel glass-spotlight reveal stagger-2">
-              <h3 class="subhead-editorial">
-                <i data-lucide="book-open" aria-hidden="true"></i>
-                <span>Pendidikan</span>
-              </h3>
-
-              <!-- Baris 1: Pendidikan Dasar -->
-              <div class="edu-row">
-                <div class="edu-row-icon">
-                  <i data-lucide="book-marked" aria-hidden="true"></i>
-                </div>
-                <div class="edu-row-content">
-                  <span class="edu-row-period">2011 &mdash; 2017</span>
-                  <h4 class="edu-row-title">SDN 1 Suka Makmur</h4>
-                </div>
-              </div>
-
-              <!-- Baris 2: Pendidikan Menengah -->
-              <div class="edu-row edu-row-divider">
-                <div class="edu-row-icon">
-                  <i data-lucide="school" aria-hidden="true"></i>
-                </div>
-                <div class="edu-row-content">
-                  <span class="edu-row-period">2017 &mdash; 2023</span>
-                  <h4 class="edu-row-title">Nurul Hakim</h4>
-                </div>
-              </div>
-
-              <!-- Baris 3: Perguruan Tinggi -->
-              <div class="edu-row edu-row-divider">
-                <div class="edu-row-icon">
-                  <i data-lucide="graduation-cap" aria-hidden="true"></i>
-                </div>
-                <div class="edu-row-content">
-                  <span class="edu-row-period">2024 &mdash; SEKARANG</span>
-                  <h4 class="edu-row-title">S1 Ilmu Komputer</h4>
-                  <span class="edu-row-sub">Universitas Bumigora &bull; Mataram, Indonesia</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         6. PROSES KERJA ("CARA SAYA BEKERJA" — ANIMASI 11 SVG DRAW)
-         ====================================================================== -->
-    <section class="section" id="proses" aria-labelledby="proses-heading">
-      <div class="container">
-
-        <div class="section-head-editorial reveal">
-          <div>
-            <div class="section-tag-row">
-              <span class="section-prefix-num">03 /</span>
-              <span class="section-small-badge">TENTANG &amp; METODOLOGI</span>
-            </div>
-            <h2 class="section-main-title" id="proses-heading">CARA SAYA BEKERJA</h2>
-          </div>
-          <div class="section-title-line" aria-hidden="true"></div>
-        </div>
-
-        <div class="workflow-glass-panel glass-spotlight reveal">
-
-          <div class="workflow-steps-horizontal">
-
-            <!-- Garis Penghubung SVG Horizontal (Desktop) -->
-            <svg class="workflow-connector-svg" preserveAspectRatio="none" viewBox="0 0 1000 4" aria-hidden="true">
-              <line class="workflow-line-path" x1="0" y1="2" x2="1000" y2="2" />
-              <line class="workflow-line-active" id="workflow-line-h" x1="0" y1="2" x2="1000" y2="2" />
+        <!-- Kanan: kartu ID lanyard berayun (fisika pendulum) -->
+        <div class="hero-lanyard-area">
+          <div class="lanyard-stage" id="lanyard-stage">
+            <svg class="lanyard-strap" id="lanyard-strap" aria-hidden="true">
+              <path id="strap-left" d="" />
+              <path id="strap-right" d="" />
             </svg>
+            <div class="lanyard-anchor" aria-hidden="true"></div>
 
-            <!-- Garis Penghubung Vertikal (Mobile/Tablet) -->
-            <div class="workflow-vertical-track" aria-hidden="true">
-              <div class="workflow-vertical-fill" id="workflow-line-v"></div>
+            <div class="id-card" id="id-card" role="img" aria-label="Kartu identitas M Farid Ikrom, Network Engineering Student, Universitas Bumigora">
+              <div class="id-card-clip" aria-hidden="true"></div>
+              <div class="id-card-hole" aria-hidden="true"></div>
+              <div class="id-card-photo">
+                <img src="assets/images/profile.png" alt="Foto M Farid Ikrom" width="220" height="220"
+                     onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';">
+              </div>
+              <div class="id-card-info">
+                <span class="id-card-name">M FARID IKROM</span>
+                <span class="id-card-role">Network Engineering Student</span>
+                <span class="id-card-org">Universitas Bumigora — Mataram</span>
+              </div>
+              <div class="id-card-strip" aria-hidden="true">
+                <span class="strip-bar"></span>
+                <span class="strip-code">NET-ENG // SEMESTER 5</span>
+              </div>
+              <div class="id-card-shine" aria-hidden="true"></div>
             </div>
-
-            <!-- Langkah 01 -->
-            <div class="workflow-step-item">
-              <div class="step-node-bubble" aria-hidden="true">
-                <i data-lucide="search"></i>
-              </div>
-              <div class="step-text-wrap">
-                <span class="step-seq-num">01</span>
-                <h4 class="step-action-name">Analisis</h4>
-                <p class="step-detail-p">
-                  Memahami kebutuhan jaringan, jumlah perangkat, dan batasan bandwidth yang dibutuhkan.
-                </p>
-              </div>
-            </div>
-
-            <!-- Langkah 02 -->
-            <div class="workflow-step-item">
-              <div class="step-node-bubble" aria-hidden="true">
-                <i data-lucide="drafting-compass"></i>
-              </div>
-              <div class="step-text-wrap">
-                <span class="step-seq-num">02</span>
-                <h4 class="step-action-name">Rancang</h4>
-                <p class="step-detail-p">
-                  Menyusun topologi logis dan fisik serta skema pengalamatan IP yang rapi.
-                </p>
-              </div>
-            </div>
-
-            <!-- Langkah 03 -->
-            <div class="workflow-step-item">
-              <div class="step-node-bubble" aria-hidden="true">
-                <i data-lucide="terminal-square"></i>
-              </div>
-              <div class="step-text-wrap">
-                <span class="step-seq-num">03</span>
-                <h4 class="step-action-name">Konfigurasi</h4>
-                <p class="step-detail-p">
-                  Menerapkan pengaturan IP, routing, VLAN, dan aturan keamanan pada perangkat.
-                </p>
-              </div>
-            </div>
-
-            <!-- Langkah 04 -->
-            <div class="workflow-step-item">
-              <div class="step-node-bubble" aria-hidden="true">
-                <i data-lucide="check-circle-2"></i>
-              </div>
-              <div class="step-text-wrap">
-                <span class="step-seq-num">04</span>
-                <h4 class="step-action-name">Uji</h4>
-                <p class="step-detail-p">
-                  Memverifikasi konektivitas end-to-end serta troubleshooting jika ada kendala.
-                </p>
-              </div>
-            </div>
-
-            <!-- Langkah 05 -->
-            <div class="workflow-step-item">
-              <div class="step-node-bubble" aria-hidden="true">
-                <i data-lucide="file-text"></i>
-              </div>
-              <div class="step-text-wrap">
-                <span class="step-seq-num">05</span>
-                <h4 class="step-action-name">Dokumentasi</h4>
-                <p class="step-detail-p">
-                  Mencatat tabel IP, diagram topologi, dan catatan konfigurasi agar mudah dirawat.
-                </p>
-              </div>
-            </div>
-
           </div>
         </div>
 
@@ -670,123 +178,381 @@
     </section>
 
     <!-- ======================================================================
-         7. BANNER AJAKAN (CTA — ANIMASI 14 METALLIC GRADIENT)
+         TENTANG SAYA
          ====================================================================== -->
-    <section class="section" id="kontak" aria-labelledby="cta-heading">
+    <section class="section" id="tentang" aria-labelledby="tentang-heading">
       <div class="container">
+        <p class="section-eyebrow reveal">// 01 — TENTANG SAYA</p>
+        <h2 class="section-title">
+          <span class="typewriter-text" data-typewriter="Tentang Saya" id="tentang-heading"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h2>
 
-        <div class="cta-banner-panel glass-spotlight reveal">
-
-          <!-- Sisi Kiri: Gradasi Perak Metalik Bergerak Pelan -->
-          <div class="cta-gradient-side">
-            <span class="cta-star-badge" aria-hidden="true">✦</span>
-            <h2 class="cta-headline" id="cta-heading">
-              AYO BANGUN JARINGAN YANG ANDAL
-            </h2>
-          </div>
-
-          <!-- Sisi Tengah: Paragraf Ajakan & Tombol Magnetik -->
-          <div class="cta-center-body">
-            <p class="cta-invite-text">
-              Punya ide simulasi jaringan, ingin diskusi soal routing &amp; switching, atau sekadar kenalan dan bertukar wawasan? Yuk ngobrol santai!
+        <div class="about-grid">
+          <div class="about-main reveal">
+            <p class="about-lead">
+              Halo, saya <strong>M Farid Ikrom</strong> — mahasiswa S1 Ilmu Komputer di Universitas Bumigora, Mataram, yang fokus menekuni <strong>network engineering</strong>: perancangan topologi, routing &amp; switching, serta pengelolaan jaringan komputer.
+            </p>
+            <p>
+              Saya berlatih lewat lab dan simulasi — konfigurasi static &amp; dynamic routing, segmentasi VLAN dan trunking, subnetting FLSM/VLSM/CIDR, sampai troubleshooting memakai ping, traceroute, dan pemeriksaan routing table. Selain praktik di Cisco Packet Tracer dan MikroTik, saya juga membangun tool web interaktif yang bisa langsung dipakai, seperti kalkulator subnet dan generator konfigurasi.
             </p>
 
-            <!-- TODO: pastikan nomor WhatsApp sudah sesuai -->
-            <a href="https://wa.me/6287892739547" target="_blank" rel="noopener noreferrer" class="btn-magnetic">
-              <span>Ayo Kerja Bareng</span>
-              <i data-lucide="send" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <!-- Sisi Kanan: Daftar Kontak Berikon -->
-          <div class="cta-contacts-side">
-
-            <!-- TODO: cek kembali alamat email aktifmu -->
-            <a href="mailto:mfaridikrom@gmail.com" class="cta-contact-entry" title="Kirim Email">
-              <div class="cta-entry-icon">
-                <i data-lucide="mail" aria-hidden="true"></i>
+            <div class="about-labels">
+              <div class="about-label">
+                <span class="label-key">FOKUS</span>
+                <span class="label-val">Routing, Switching &amp; Troubleshooting</span>
               </div>
-              <div class="cta-entry-meta">
-                <span class="cta-entry-type">Email</span>
-                <span class="cta-entry-val">mfaridikrom@gmail.com</span>
+              <div class="about-label">
+                <span class="label-key">JARINGAN</span>
+                <span class="label-val">Cisco IOS, MikroTik RouterOS, VLAN, OSPF</span>
               </div>
-            </a>
-
-            <!-- TODO: cek kembali nomor WhatsApp aktifmu -->
-            <a href="https://wa.me/6287892739547" target="_blank" rel="noopener noreferrer" class="cta-contact-entry" title="Chat WhatsApp">
-              <div class="cta-entry-icon">
-                <i data-lucide="message-circle" aria-hidden="true"></i>
-              </div>
-              <div class="cta-entry-meta">
-                <span class="cta-entry-type">WhatsApp</span>
-                <span class="cta-entry-val">+62 878-9273-9547</span>
-              </div>
-            </a>
-
-            <!-- TODO: cek kembali username GitHub kamu -->
-            <a href="https://github.com/mfaridikrom" target="_blank" rel="noopener noreferrer" class="cta-contact-entry" title="Kunjungi GitHub">
-              <div class="cta-entry-icon">
-                <i data-lucide="github" aria-hidden="true"></i>
-              </div>
-              <div class="cta-entry-meta">
-                <span class="cta-entry-type">GitHub</span>
-                <span class="cta-entry-val">@mfaridikrom</span>
-              </div>
-            </a>
-
-            <!-- Lokasi -->
-            <div class="cta-contact-entry cta-contact-static">
-              <div class="cta-entry-icon">
-                <i data-lucide="map-pin" aria-hidden="true"></i>
-              </div>
-              <div class="cta-entry-meta">
-                <span class="cta-entry-type">Lokasi</span>
-                <span class="cta-entry-val">Mataram, Indonesia</span>
+              <div class="about-label">
+                <span class="label-key">TOOLS</span>
+                <span class="label-val">Packet Tracer, Linux, Wireshark, GitHub</span>
               </div>
             </div>
+          </div>
+
+          <aside class="about-side reveal">
+            <h3 class="about-side-title">
+              <i data-lucide="graduation-cap" aria-hidden="true"></i> Pendidikan
+            </h3>
+            <ul class="edu-list">
+              <li>
+                <span class="edu-period">2024 — SEKARANG</span>
+                <span class="edu-name">S1 Ilmu Komputer</span>
+                <span class="edu-sub">Universitas Bumigora, Mataram</span>
+              </li>
+              <li>
+                <span class="edu-period">2017 — 2023</span>
+                <span class="edu-name">Nurul Hakim</span>
+                <span class="edu-sub">Pendidikan Menengah</span>
+              </li>
+              <li>
+                <span class="edu-period">2011 — 2017</span>
+                <span class="edu-name">SDN 1 Suka Makmur</span>
+                <span class="edu-sub">Pendidikan Dasar</span>
+              </li>
+            </ul>
+            <a href="assets/CV_M_Farid_Ikrom.pdf" download="CV_M_Farid_Ikrom.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+              <i data-lucide="file-text" aria-hidden="true"></i>
+              <span>Lihat CV Lengkap</span>
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PORTOFOLIO: COVERFLOW 3D
+         ====================================================================== -->
+    <section class="section" id="portofolio" aria-labelledby="portofolio-heading">
+      <div class="container">
+        <p class="section-eyebrow reveal">// 02 — KARYA PILIHAN</p>
+        <h2 class="section-title">
+          <span class="typewriter-text" data-typewriter="Tools Jaringan" id="portofolio-heading"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h2>
+        <p class="section-sub reveal">Tool web interaktif yang saya bangun dan bisa langsung kamu coba. Geser, klik kartu samping, atau pakai tombol panah.</p>
+
+        <div class="coverflow-wrap reveal">
+          <div class="coverflow" id="coverflow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Carousel tools jaringan">
+
+            <article class="cover-card" data-index="0">
+              <div class="cover-media">
+                <img src="assets/images/subnet-calculator.svg" alt="Subnet dan VLSM Calculator" width="480" height="300" loading="lazy"
+                     onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';">
+              </div>
+              <div class="cover-body">
+                <span class="cover-tag">WEB TOOL &amp; JAVASCRIPT</span>
+                <h3 class="cover-title">Subnet &amp; VLSM Calculator</h3>
+                <p class="cover-desc">Tool web interaktif untuk menghitung subnet IPv4 dan merencanakan alokasi VLSM: network, broadcast, range host, hingga tabel pembagian jaringan per segmen yang siap disalin.</p>
+                <div class="cover-badges">
+                  <span>Subnetting</span><span>VLSM</span><span>CIDR</span>
+                </div>
+                <a href="subnet-calculator/" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-small cover-btn">
+                  <span>Buka Tool</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="cover-card" data-index="1">
+              <div class="cover-media">
+                <img src="assets/images/mikrotik-config-generator.svg" alt="MikroTik Config Generator" width="480" height="300" loading="lazy"
+                     onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';">
+              </div>
+              <div class="cover-body">
+                <span class="cover-tag">ROUTEROS &amp; JAVASCRIPT</span>
+                <h3 class="cover-title">MikroTik Config Generator</h3>
+                <p class="cover-desc">Generator script RouterOS siap salin dan unduh (.rsc): setup gateway, DHCP server, NAT, firewall dasar, serta limit bandwidth lewat Simple Queue — lengkap dengan preset kantor, kos, dan lab sekolah.</p>
+                <div class="cover-badges">
+                  <span>MikroTik</span><span>RouterOS</span><span>DHCP NAT</span>
+                </div>
+                <a href="mikrotik-config-generator/" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-small cover-btn">
+                  <span>Buka Tool</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="cover-card" data-index="2">
+              <div class="cover-media">
+                <img src="assets/images/packet-tracer-config-generator.svg" alt="Cisco Packet Tracer Config Generator" width="480" height="300" loading="lazy"
+                     onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';">
+              </div>
+              <div class="cover-body">
+                <span class="cover-tag">CISCO IOS &amp; JAVASCRIPT</span>
+                <h3 class="cover-title">Cisco Packet Tracer Config Generator</h3>
+                <p class="cover-desc">Generator config Cisco IOS siap salin untuk Packet Tracer — router, switch L2/L3, VLAN, DHCP, NAT, OSPF dan SSH, lengkap dengan preset lab, kantor, dan kampus.</p>
+                <div class="cover-badges">
+                  <span>Cisco</span><span>Packet Tracer</span><span>VLAN OSPF</span>
+                </div>
+                <a href="packet-tracer-config-generator/" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-small cover-btn">
+                  <span>Buka Tool</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <article class="cover-card" data-index="3">
+              <div class="cover-media">
+                <img src="assets/images/jasa-jaringan.svg" alt="Landing Page Jasa Jaringan Mataram" width="480" height="300" loading="lazy"
+                     onerror="this.onerror=null; this.src='assets/images/profile-cutout.svg';">
+              </div>
+              <div class="cover-body">
+                <span class="cover-tag">LANDING PAGE &amp; JASA</span>
+                <h3 class="cover-title">Jasa Jaringan Mataram</h3>
+                <p class="cover-desc">Landing page layanan setting MikroTik dan WiFi untuk kos, kantor, dan UMKM di Mataram: daftar layanan, paket, cara kerja, dan konsultasi langsung via WhatsApp.</p>
+                <div class="cover-badges">
+                  <span>MikroTik</span><span>WiFi</span><span>Landing Page</span>
+                </div>
+                <a href="jasa-jaringan/" target="_blank" rel="noopener noreferrer" class="btn btn-orange btn-small cover-btn">
+                  <span>Buka Halaman</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
 
           </div>
 
+          <div class="coverflow-controls">
+            <button class="cover-arrow" id="cover-prev" type="button" aria-label="Kartu sebelumnya">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+            <div class="cover-dots" id="cover-dots" role="tablist" aria-label="Pilih kartu"></div>
+            <button class="cover-arrow" id="cover-next" type="button" aria-label="Kartu berikutnya">
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KEAHLIAN: IKON MENGORBIT
+         ====================================================================== -->
+    <section class="section" id="keahlian" aria-labelledby="keahlian-heading">
+      <div class="container">
+        <p class="section-eyebrow reveal">// 03 — KOMPETENSI &amp; ALAT</p>
+        <h2 class="section-title">
+          <span class="typewriter-text" data-typewriter="Keahlian & Tools" id="keahlian-heading"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h2>
+        <p class="section-sub reveal">Perangkat, protokol, dan alat yang saya pakai untuk belajar dan praktik jaringan. Arahkan kursor untuk menghentikan orbit.</p>
+
+        <div class="orbit-wrap reveal">
+          <div class="orbit-stage" id="orbit-stage">
+            <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
+            <div class="orbit-hub" aria-hidden="true">
+              <i data-lucide="network"></i>
+              <span>NETWORK<br>STACK</span>
+            </div>
+
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="network" aria-hidden="true"></i><span>Cisco</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="router" aria-hidden="true"></i><span>MikroTik</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="laptop" aria-hidden="true"></i><span>Packet Tracer</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="route" aria-hidden="true"></i><span>Routing</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="git-fork" aria-hidden="true"></i><span>Switching</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="binary" aria-hidden="true"></i><span>Subnetting/VLSM</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="terminal" aria-hidden="true"></i><span>Linux</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="code-2" aria-hidden="true"></i><span>HTML/CSS/JS</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="github" aria-hidden="true"></i><span>GitHub</span>
+            </div>
+            <div class="orbit-item" data-orbit>
+              <i data-lucide="activity" aria-hidden="true"></i><span>Wireshark</span>
+            </div>
+          </div>
         </div>
 
+        <!-- Kemampuan inti (konten asli situs) -->
+        <div class="core-skills">
+          <div class="core-skill reveal">
+            <i data-lucide="globe" aria-hidden="true"></i>
+            <h3>Dasar Jaringan Komputer</h3>
+            <p>Memahami cara kerja komunikasi data, arsitektur TCP/IP, dan pemetaan 7 lapisan model OSI.</p>
+          </div>
+          <div class="core-skill reveal">
+            <i data-lucide="git-fork" aria-hidden="true"></i>
+            <h3>Routing &amp; Switching</h3>
+            <p>Berlatih konfigurasi static routing, dasar routing dinamis, serta segmentasi VLAN dan trunking.</p>
+          </div>
+          <div class="core-skill reveal">
+            <i data-lucide="binary" aria-hidden="true"></i>
+            <h3>Subnetting &amp; IP Addressing</h3>
+            <p>Menghitung pembagian blok jaringan IPv4 memakai FLSM, VLSM, dan notasi CIDR secara terstruktur — termasuk lewat Subnet &amp; VLSM Calculator interaktif yang saya bangun.</p>
+          </div>
+          <div class="core-skill reveal">
+            <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+            <h3>Konfigurasi Perangkat Jaringan</h3>
+            <p>Mempelajari pengaturan dasar router, managed switch, dan access point baik lewat CLI maupun GUI — termasuk lewat MikroTik Config Generator yang saya bangun untuk script RouterOS.</p>
+          </div>
+          <div class="core-skill reveal">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <h3>Keamanan Jaringan Dasar</h3>
+            <p>Menerapkan aturan firewall filter dasar, pembatasan akses port, dan pengamanan kredensial perangkat.</p>
+          </div>
+          <div class="core-skill reveal">
+            <i data-lucide="activity" aria-hidden="true"></i>
+            <h3>Troubleshooting Jaringan</h3>
+            <p>Melacak sumber gangguan koneksi menggunakan ping, traceroute, pemeriksaan routing table, dan log.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERTIFIKAT
+         ====================================================================== -->
+    <section class="section" id="sertifikat" aria-labelledby="sertifikat-heading">
+      <div class="container">
+        <p class="section-eyebrow reveal">// 04 — PENCAPAIAN</p>
+        <h2 class="section-title">
+          <span class="typewriter-text" data-typewriter="Sertifikat" id="sertifikat-heading"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h2>
+
+        <div class="cert-grid">
+          <article class="cert-card reveal">
+            <div class="cert-icon">
+              <i data-lucide="award" aria-hidden="true"></i>
+            </div>
+            <div class="cert-body">
+              <span class="cert-count">1 SERTIFIKAT</span>
+              <h3 class="cert-title">Sertifikat (1) — detail lengkap ada di CV</h3>
+              <p class="cert-desc">Rincian sertifikat saya tercantum di CV. Silakan unduh untuk melihat detailnya.</p>
+              <a href="assets/CV_M_Farid_Ikrom.pdf" download="CV_M_Farid_Ikrom.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Unduh CV</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KONTAK
+         ====================================================================== -->
+    <section class="section" id="kontak" aria-labelledby="kontak-heading">
+      <div class="container">
+        <p class="section-eyebrow reveal">// 05 — HUBUNGI SAYA</p>
+        <h2 class="section-title">
+          <span class="typewriter-text" data-typewriter="Kontak" id="kontak-heading"></span><span class="type-cursor" aria-hidden="true"></span>
+        </h2>
+        <p class="section-sub reveal">Punya ide simulasi jaringan, ingin diskusi soal routing &amp; switching, atau sekadar kenalan dan bertukar wawasan? Yuk ngobrol santai!</p>
+
+        <div class="contact-grid">
+          <!-- Kiri: info kontak -->
+          <div class="contact-info reveal">
+            <a href="mailto:mfaridikrom@gmail.com" class="contact-entry">
+              <span class="contact-icon"><i data-lucide="mail" aria-hidden="true"></i></span>
+              <span class="contact-meta">
+                <span class="contact-type">EMAIL</span>
+                <span class="contact-val">mfaridikrom@gmail.com</span>
+              </span>
+            </a>
+            <a href="https://wa.me/6287892739547" target="_blank" rel="noopener noreferrer" class="contact-entry">
+              <span class="contact-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+              <span class="contact-meta">
+                <span class="contact-type">WHATSAPP</span>
+                <span class="contact-val">+62 878-9273-9547</span>
+              </span>
+            </a>
+            <div class="contact-entry contact-static">
+              <span class="contact-icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+              <span class="contact-meta">
+                <span class="contact-type">LOKASI</span>
+                <span class="contact-val">Mataram, NTB — Indonesia</span>
+              </span>
+            </div>
+
+            <div class="contact-socials">
+              <span class="contact-socials-label">IKUTI SAYA</span>
+              <div class="social-row">
+                <a href="https://github.com/mfaridikrom" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub @mfaridikrom" title="GitHub @mfaridikrom">
+                  <i data-lucide="github" aria-hidden="true"></i>
+                </a>
+                <a href="https://instagram.com/riidzz._" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram @riidzz._" title="Instagram @riidzz._">
+                  <i data-lucide="instagram" aria-hidden="true"></i>
+                </a>
+                <a href="mailto:mfaridikrom@gmail.com" class="social-btn" aria-label="Email mfaridikrom@gmail.com" title="Email">
+                  <i data-lucide="mail" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanan: form → WhatsApp -->
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="form-nama">Nama Anda</label>
+              <input type="text" id="form-nama" name="nama" placeholder="Tulis nama kamu" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="form-email">Email Anda</label>
+              <input type="email" id="form-email" name="email" placeholder="nama@email.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+              <label for="form-pesan">Pesan Anda</label>
+              <textarea id="form-pesan" name="pesan" rows="5" placeholder="Ceritakan kebutuhan atau pertanyaanmu..." required></textarea>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden>Mohon isi semua kolom dengan benar dulu ya.</p>
+            <button type="submit" class="btn btn-orange btn-submit">
+              <i data-lucide="send" aria-hidden="true"></i>
+              <span>Kirim via WhatsApp</span>
+            </button>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ========================================================================
-       8. FOOTER
+       FOOTER MINIMAL
        ======================================================================== -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-copy-text">
-        &copy; 2026 <strong>M Farid Ikrom</strong>
-      </div>
-
-      <div class="footer-right-actions">
-        <div class="social-circle-links">
-          <!-- TODO: cek tautan GitHub -->
-          <a href="https://github.com/mfaridikrom" target="_blank" rel="noopener noreferrer" class="social-round-btn" aria-label="Profil GitHub" title="GitHub">
-            <i data-lucide="github" aria-hidden="true"></i>
-          </a>
-          <!-- TODO: ganti href dengan profil LinkedIn aslimu -->
-          <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" class="social-round-btn" aria-label="Profil LinkedIn" title="LinkedIn">
-            <i data-lucide="linkedin" aria-hidden="true"></i>
-          </a>
-          <!-- TODO: cek tautan Instagram -->
-          <a href="https://instagram.com/riidzz._" target="_blank" rel="noopener noreferrer" class="social-round-btn" aria-label="Profil Instagram" title="Instagram">
-            <i data-lucide="instagram" aria-hidden="true"></i>
-          </a>
-        </div>
-
-        <button id="back-to-top" class="btn-back-to-top" type="button" aria-label="Kembali ke atas halaman">
-          <span>Ke Atas</span>
-          <i data-lucide="arrow-up" aria-hidden="true"></i>
-        </button>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 M Farid Ikrom. All Rights Reserved.</span>
+      <span class="footer-mono">NETWORK ENGINEERING — MATARAM, NTB</span>
     </div>
   </footer>
 
-  <!-- Script Logika & 15 Sistem Animasi (Vanilla JS Murni) -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas halaman">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Script Logika & Animasi (Vanilla JS) -->
   <script src="js/main.js" defer></script>
 </body>
 </html>
