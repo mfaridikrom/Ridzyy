@@ -45,7 +45,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (!preloader || prefersReducedMotion) {
-    finishPreloader();
+    // Tunda ke tick berikutnya: finishPreloader memanggil startHeroTypewriter
+    // yang membaca const di bawah (roleEl, heroTyped). Dipanggil sinkron di
+    // sini akan kena ReferenceError (TDZ) dan mematikan seluruh script.
+    setTimeout(finishPreloader, 0);
   } else {
     const COUNT_MS = 1150;
     const WELCOME_MS = 650;
