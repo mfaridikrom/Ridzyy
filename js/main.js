@@ -13,6 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // Jalankan tiap modul animasi terpisah: satu modul yang error
+  // (mis. canvas diblokir ekstensi) tidak mematikan modul lainnya.
+  const safe = (fn) => { try { fn(); } catch (e) { /* abaikan, modul lain tetap jalan */ } };
+
   // Render ikon Lucide bila CDN termuat
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
@@ -71,10 +75,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ========================================================================
      2. STARFIELD (LATAR BINTANG + BINTANG JATUH)
      ======================================================================== */
-  (function initStarfield() {
+  safe(function initStarfield() {
     const canvas = document.getElementById('starfield');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let W = 0, H = 0, stars = [], shooting = null, nextShootAt = 0, rafId = null;
 
     function resize() {
@@ -169,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }
-  })();
+  });
 
   /* ========================================================================
      3. NAVBAR: GLASS SAAT SCROLL, MENU MOBILE, SCROLLSPY
@@ -310,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
      Sudut θ diintegrasikan dengan gravitasi + redaman + hembusan halus;
      kartu mengikuti dengan pegas kedua (lag) agar terasa lentur.
      ======================================================================== */
-  (function initLanyard() {
+  safe(function initLanyard() {
     const stage = document.getElementById('lanyard-stage');
     const card = document.getElementById('id-card');
     const strapLeft = document.getElementById('strap-left');
@@ -502,12 +507,12 @@ document.addEventListener('DOMContentLoaded', () => {
         rafId = requestAnimationFrame(step);
       }
     });
-  })();
+  });
 
   /* ========================================================================
      7. PORTOFOLIO — COVERFLOW 3D
      ======================================================================== */
-  (function initCoverflow() {
+  safe(function initCoverflow() {
     const wrap = document.getElementById('coverflow');
     if (!wrap) return;
     const cards = Array.from(wrap.querySelectorAll('.cover-card'));
@@ -591,12 +596,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     layout();
-  })();
+  });
 
   /* ========================================================================
      8. KEAHLIAN — IKON MENGORBIT (ELIPS MIRING, LABEL TETAP TEGAK)
      ======================================================================== */
-  (function initOrbit() {
+  safe(function initOrbit() {
     const stage = document.getElementById('orbit-stage');
     if (!stage) return;
     const items = Array.from(stage.querySelectorAll('[data-orbit]'));
@@ -662,12 +667,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     }
-  })();
+  });
 
   /* ========================================================================
      9. FORM KONTAK → WHATSAPP
      ======================================================================== */
-  (function initContactForm() {
+  safe(function initContactForm() {
     const form = document.getElementById('contact-form');
     if (!form) return;
     const errorBox = document.getElementById('form-error');
@@ -689,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const url = 'https://wa.me/6287892739547?text=' + encodeURIComponent(text);
       window.open(url, '_blank', 'noopener');
     });
-  })();
+  });
 
   /* ========================================================================
      10. TOMBOL KEMBALI KE ATAS
